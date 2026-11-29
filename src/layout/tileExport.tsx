@@ -68,7 +68,7 @@ export interface ExportMenuProps {
 }
 
 const ITEM =
-  'flex w-full items-center rounded-lg px-3 py-[7px] text-left font-body text-sm text-[var(--ink)] hover:bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--brand-text)]'
+  'flex w-full items-center rounded-nested px-3 py-1.5 text-left font-body text-sm text-[var(--ink)] hover:bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--brand-text)]'
 
 /** Scenarios and year that name an export file and fill its footer. */
 export function useExportContext(): { scenarios: string; year: number | undefined } {
@@ -183,12 +183,12 @@ export function ExportMenu({ title, cardRef, tables }: ExportMenuProps) {
         <Download className={cn('size-4', busy && 'animate-pulse')} aria-hidden="true" />
       </button>
       {note && (
-        <span role="status" className="absolute right-0 top-full z-40 mt-1 whitespace-nowrap rounded-lg bg-[var(--ink)] px-3 py-1 font-body text-xs text-[var(--bg)]">
+        <span role="status" className="absolute right-0 top-full z-float mt-1 whitespace-nowrap rounded-lg bg-[var(--ink)] px-3 py-1 font-body text-xs text-[var(--bg)]">
           {note}
         </span>
       )}
       {open && (
-        <div role="menu" aria-label={`Export ${title}`} className="glass absolute right-0 top-full z-40 mt-1 w-[210px] rounded-[16px] p-1.5">
+        <div role="menu" aria-label={`Export ${title}`} className="glass absolute right-0 top-full z-float mt-1 w-52.5 nest-menu p-nest">
           <button role="menuitem" type="button" className={ITEM} disabled={!available} onClick={() => run(csv)}>
             Download data (CSV)
           </button>

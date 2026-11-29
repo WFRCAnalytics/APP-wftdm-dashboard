@@ -33,12 +33,12 @@ export function AssistantButton({ floating }: { floating?: boolean }) {
       data-testid="assistant-button"
       onClick={() => setChatOpen(!chat.open)}
       className={cn(
-        'relative grid size-[38px] shrink-0 place-items-center rounded-full bg-[var(--brand)] text-[var(--primary-foreground)] shadow-[var(--sh1)] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] motion-reduce:transition-none',
+        'relative grid size-9.5 shrink-0 place-items-center rounded-full bg-[var(--brand)] text-[var(--primary-foreground)] shadow-tile transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] motion-reduce:transition-none',
         chat.open && 'brightness-90',
-        floating && 'fixed right-5 top-4 z-40',
+        floating && 'fixed right-5 top-4 z-float',
       )}
     >
-      <Sparkles className="h-[18px] w-[18px]" aria-hidden="true" />
+      <Sparkles className="h-4.5 w-4.5" aria-hidden="true" />
       {chat.run.state === 'running' && (
         <span data-testid="ai-activity" className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-[var(--primary-foreground)] ring-2 ring-[var(--brand)]" />
       )}

@@ -1,5 +1,6 @@
 import { Children, createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
+import { atLeast } from '@/lib/breakpoints'
 import { Info } from 'lucide-react'
 
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
@@ -62,7 +63,7 @@ function InfoButton({ title, text }: { title: string; text: string }) {
         {/* open: a solid circle with the "i" cut out in the surface colour */}
         <Info className="size-4 group-data-[state=open]:fill-[var(--ink)] group-data-[state=open]:stroke-[var(--surface)]" aria-hidden="true" />
       </PopoverTrigger>
-      <PopoverContent align="start" className="glass w-72 rounded-[16px] border-[var(--glass-line)] p-3 text-[12.5px] leading-relaxed text-[var(--ink)]">
+      <PopoverContent align="start" className="glass w-72 rounded-2xl border-[var(--glass-line)] p-3 text-meta leading-relaxed text-[var(--ink)]">
         {prettyOperators(text)}
       </PopoverContent>
     </Popover>
@@ -77,7 +78,7 @@ export function Tile({ title, subtitle, badges, controls, actions, headerItems =
   const exports = useMemo(() => createExportRegistry(), [])
   // Tabbed pages: the tile fills the space it is given, its controls move to a rail beside the chart (wide screens).
   const fill = useFill()
-  const wide = useMediaQuery('(min-width: 1100px)')
+  const wide = useMediaQuery(atLeast('band'))
   // the rail needs room: a half-width tile keeps its controls above the chart
   const [cardWidth, setCardWidth] = useState(0)
   useEffect(() => {
@@ -105,7 +106,7 @@ export function Tile({ title, subtitle, badges, controls, actions, headerItems =
 
   const lead = (
     <>
-      <CardTitle className={cn('text-[15.5px]', (view || headerItems.length > 0 || controlCount > 0) && 'shrink-0')}>{prettyOperators(title)}</CardTitle>
+      <CardTitle className={cn('text-title', (view || headerItems.length > 0 || controlCount > 0) && 'shrink-0')}>{prettyOperators(title)}</CardTitle>
       {subtitle && <InfoButton title={title} text={subtitle} />}
     </>
   )
@@ -116,7 +117,7 @@ export function Tile({ title, subtitle, badges, controls, actions, headerItems =
   // The expanded dialog lays out the same header (every control, no rail), so each one keeps working while expanded.
   const { trigger, body, expanded } = usePanelExpandHost(title, panel, {
     height: fill.active ? '100%' : height,
-    chrome: <>{subtitle && <p className="text-[12.5px] text-[var(--mute)]">{prettyOperators(subtitle)}</p>}<div ref={setDialogLegendEl} data-tile-legend="dialog" className="font-body text-[12.5px] text-[var(--mute)] empty:hidden" /></>,
+    chrome: <>{subtitle && <p className="text-meta text-[var(--mute)]">{prettyOperators(subtitle)}</p>}<div ref={setDialogLegendEl} data-tile-legend="dialog" className="font-body text-meta text-[var(--mute)] empty:hidden" /></>,
     exportMenu: (ref) => <>{actions}<ExportMenu title={title} cardRef={ref} tables={exports.all} /></>,
     header: ({ title: dialogTitle, tools }) => <TileHeader lead={dialogTitle} items={[...headerItems, ...controlList]} view={view} tools={tools} badges={badgeList} />,
   })
@@ -127,7 +128,7 @@ export function Tile({ title, subtitle, badges, controls, actions, headerItems =
     <TileExportContext.Provider value={exports.registry}>
     <Card ref={cardRef} data-export-title={title} data-export-about={subtitle} className="flex h-full flex-col">
       <TileHeader
-        className="px-[18px] pb-0 pt-4"
+        className="px-4.5 pb-0 pt-4"
         lead={lead}
         items={hasPanel ? [...headerItems, ...(rail ? [] : controlList)] : []}
         view={hasPanel ? view : undefined}
@@ -144,11 +145,11 @@ export function Tile({ title, subtitle, badges, controls, actions, headerItems =
         ref={setLegendEl}
         data-testid="tile-legend"
         data-tile-legend={keepScenarioLegend ? 'keep' : 'auto'}
-        className="max-h-[70px] min-h-0 overflow-y-auto px-[18px] pt-2 font-body text-[12.5px] text-[var(--mute)] empty:hidden"
+        className="max-h-17.5 min-h-0 overflow-y-auto px-4.5 pt-2 font-body text-meta text-[var(--mute)] empty:hidden"
       />
       <div className={cn(fill.active && 'flex min-h-0 flex-1 gap-1')}>
-      <CardContent className={cn(fill.active ? 'relative min-h-0 min-w-0 flex-1 p-0' : 'px-[14px] pb-[14px] pt-2')}>
-        <div ref={bodyRef} className={cn(fill.active && 'absolute bottom-[14px] left-[14px] right-[14px] top-2 overflow-hidden')}>
+      <CardContent className={cn(fill.active ? 'relative min-h-0 min-w-0 flex-1 p-0' : 'px-3.5 pb-3.5 pt-2')}>
+        <div ref={bodyRef} className={cn(fill.active && 'absolute bottom-3.5 left-3.5 right-3.5 top-2 overflow-hidden')}>
         <TileLegendContext.Provider value={expanded && dialogLegendEl ? dialogLegendEl : legendEl}>
           {fill.active && fill.height === undefined ? null : errorMessage ? (
             <PanelErrorState message={errorMessage} />
@@ -165,7 +166,7 @@ export function Tile({ title, subtitle, badges, controls, actions, headerItems =
         </div>
       </CardContent>
       {rail && (
-        <aside aria-label={`${title} controls`} data-export-skip="" className="flex w-[232px] shrink-0 flex-col gap-3 overflow-y-auto border-l border-[var(--line)] px-4 pb-4 pt-3">
+        <aside aria-label={`${title} controls`} data-export-skip="" className="flex w-58 shrink-0 flex-col gap-3 overflow-y-auto border-l border-[var(--line)] px-4 pb-4 pt-3">
           <RailContext.Provider value={true}>{controls}</RailContext.Provider>
         </aside>
       )}

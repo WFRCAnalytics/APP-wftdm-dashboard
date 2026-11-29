@@ -57,8 +57,8 @@ const THEME_GLYPH: Record<ThemeMode, ReactNode> = {
 const THEME_ICON: Record<ThemeMode, ReactNode> = Object.fromEntries(
   (Object.keys(THEME_GLYPH) as ThemeMode[]).map((m) => [
     m,
-    <span key={m} className="pill-track -m-[8px] grid h-[36px] w-[36px] shrink-0 place-items-center rounded-full">
-      <span className="pill-on grid h-[30px] w-[30px] place-items-center rounded-full">{THEME_GLYPH[m]}</span>
+    <span key={m} className="pill-track -m-2 grid h-9 w-9 shrink-0 place-items-center rounded-full">
+      <span className="pill-on grid h-7.5 w-7.5 place-items-center rounded-full">{THEME_GLYPH[m]}</span>
     </span>,
   ]),
 ) as Record<ThemeMode, ReactNode>
@@ -73,9 +73,9 @@ const THEME_PILL_OPTIONS: SegmentedOption[] = (['system', 'light', 'dark'] as Th
 const MENU_MARK = (
   <span
     aria-hidden="true"
-    className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[13px] bg-[var(--brand)] shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_6px_14px_-6px_var(--brand)]"
+    className="grid h-9.5 w-9.5 shrink-0 place-items-center rounded-xl bg-[var(--brand)] shadow-brand-mark"
   >
-    <Menu className="h-[19px] w-[19px] text-[var(--primary-foreground)]" strokeWidth={2.4} />
+    <Menu className="h-4.5 w-4.5 text-[var(--primary-foreground)]" strokeWidth={2.4} />
   </span>
 )
 const MENU_LABEL = (
@@ -105,15 +105,15 @@ export function FloatingNav({ tabs, activeIndex, onTabChange, branding, mobile =
 
   return (
     <>
-      {mobile && <div className="fixed inset-0 z-40 bg-[rgba(5,7,10,0.62)] backdrop-blur-[6px]" onClick={onClose} aria-hidden="true" />}
+      {mobile && <div className="fixed inset-0 z-float bg-[var(--scrim)] backdrop-blur-scrim" onClick={onClose} aria-hidden="true" />}
       <nav
         aria-label="Dashboard"
         data-sidebar="sidebar"
         data-state={expanded ? 'expanded' : 'collapsed'}
         className={cn(
-          'group/nav glass fixed bottom-[14px] left-[14px] top-[14px] z-40 flex flex-col overflow-hidden rounded-[24px] px-[10px] py-3 transition-[width] duration-[220ms]',
-          expanded ? 'w-[248px]' : 'w-[68px]',
-          mobile && 'w-[min(300px,calc(100vw-28px))]',
+          'group/nav glass fixed bottom-3.5 left-3.5 top-3.5 z-float flex flex-col overflow-hidden nest-rail p-nest transition-[width] duration-[220ms]',
+          expanded ? 'w-62' : 'w-17',
+          mobile && 'w-[min(--spacing(75),calc(100vw---spacing(7)))]',
         )}
         // Only keyboard focus expands the nav: a mouse press also focuses the button, and expanding then would insert the
         // sub-list between mousedown and mouseup and shift the target out from under the click.
@@ -127,8 +127,8 @@ export function FloatingNav({ tabs, activeIndex, onTabChange, branding, mobile =
         {/* Branding, all deployer-configured (dashboard-config.yaml: `logo`, `mark`). Collapsed shows the abbreviated mark (markUrl);
             expanded replaces it with the full logo (logoUrl). The mark never sits beside the logo. Where either is unset or fails to
             load, a hamburger tile (collapsed) or a short "Menu" label (expanded) stands in. */}
-        <div className="mb-[14px] min-h-[46px] overflow-hidden px-[3px]">
-          <div className="grid min-h-[46px] items-center">
+        <div className="mb-3.5 min-h-11.5 overflow-hidden px-0.5">
+          <div className="grid min-h-11.5 items-center">
             <div
               aria-hidden={expanded}
               className={cn('col-start-1 row-start-1 flex items-center transition-opacity duration-150', expanded ? 'pointer-events-none opacity-0' : 'opacity-100')}
@@ -187,7 +187,7 @@ export function FloatingNav({ tabs, activeIndex, onTabChange, branding, mobile =
               ref={(el) => { if (el) el.inert = !showThemePill }}
               className={cn(
                 'absolute inset-y-0 left-1 flex items-center transition-opacity',
-                mobile ? 'right-1' : 'w-[220px]',
+                mobile ? 'right-1' : 'w-55',
                 showThemePill ? 'opacity-100 delay-75 duration-200' : 'pointer-events-none opacity-0 duration-100',
               )}
             >
@@ -195,7 +195,7 @@ export function FloatingNav({ tabs, activeIndex, onTabChange, branding, mobile =
                 label="Theme"
                 fill
                 // each part 30px tall, the same as the collapsed rail's filled bubble, so the selected mode is one size in both states
-                className="[&>button]:h-[30px] [&>button]:py-0"
+                className="[&>button]:h-7.5 [&>button]:py-0"
                 options={THEME_PILL_OPTIONS}
                 value={themeMode}
                 onChange={(id) => setMode(id as ThemeMode)}

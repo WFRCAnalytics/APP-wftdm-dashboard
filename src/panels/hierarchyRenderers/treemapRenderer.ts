@@ -154,7 +154,7 @@ function buildGroup(
     rect.setAttribute('height', String(h))
     const diffColor = !child.children && ctx.leafColor ? ctx.leafColor(leafKey(child)) : undefined
     rect.setAttribute('fill', diffColor ?? colorFor(child, ctx.resolveColor))
-    rect.setAttribute('stroke', 'var(--card, #fff)')
+    rect.setAttribute('stroke', 'var(--card)')
     rect.setAttribute('stroke-width', '1')
     nodeGroup.appendChild(rect)
 

@@ -52,40 +52,40 @@ export function FlowFilterLegend({ scale, magnitudes, colorAt, bounds, onChange 
 
   return (
     <div
-      className="absolute bottom-2.5 left-2.5 z-[2] w-[244px] rounded-xl border border-border/70 bg-card/90 px-3 pb-2.5 pt-2.5 font-body text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.06),0_4px_14px_rgb(0_0_0/0.08)] backdrop-blur-md"
+      className="absolute bottom-2.5 left-2.5 z-[2] w-61 rounded-xl border border-border/70 bg-card/90 px-3 pb-2.5 pt-2.5 font-body text-foreground shadow-tile backdrop-blur-tip"
       data-testid="flow-filter"
       role="group"
       aria-label="Flow volume filter"
     >
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[12.5px] font-semibold leading-5">Flow volume</span>
+        <span className="text-meta font-semibold leading-5">Flow volume</span>
         <button
           type="button"
           onClick={() => onChange({})}
           tabIndex={open ? -1 : undefined}
           aria-hidden={open || undefined}
           className={cn(
-            'rounded text-[11.5px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring',
+            'rounded text-caption text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring',
             open && 'invisible',
           )}
         >
           Reset
         </button>
       </div>
-      <div className="text-[11px] leading-4 tabular-nums text-muted-foreground" aria-live="polite">
+      <div className="text-caption leading-4 tabular-nums text-muted-foreground" aria-live="polite">
         {open ? `All ${exact(magnitudes.length)} lines` : `${exact(shown)} of ${exact(magnitudes.length)} lines`}
       </div>
 
       {/* sizes; bar heights by square root, so a slice with a few lines still shows beside the crowded ones */}
       <div className="mt-2">
-        <div className="flex h-9 items-end gap-[3px]" aria-hidden="true">
+        <div className="flex h-9 items-end gap-0.5" aria-hidden="true">
           {counts.map((n, i) => {
             const centre = ((i + 0.5) / bins) * 100
             return (
               <div
                 key={i}
                 // a hairline in the text colour keeps the palest bars visible on a light card and the darkest on a dark one
-                className="flex-1 rounded-t-[2px] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_15%,transparent)] transition-opacity duration-150"
+                className="flex-1 rounded-t-xs shadow-inset-line transition-opacity duration-150"
                 style={{
                   height: n === 0 ? 0 : `${Math.max(8, Math.sqrt(n / peak) * 100)}%`,
                   background: barColors[i],
@@ -106,12 +106,12 @@ export function FlowFilterLegend({ scale, magnitudes, colorAt, bounds, onChange 
           thumbLabels={['Smallest line shown', 'Largest line shown']}
           className="h-4"
           parts={{
-            track: 'h-1.5 rounded-[2px] bg-transparent',
+            track: 'h-1.5 rounded-xs bg-transparent',
             trackStyle: { background: gradient },
             range: 'bg-transparent',
             // a small upright tab, square-cornered like the bars it stands under
             thumb:
-              'h-4 w-2 rounded-[2px] border border-foreground/55 bg-card shadow-[0_1px_2px_rgb(0_0_0/0.2)] transition-colors hover:border-foreground focus-visible:border-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-card',
+              'h-4 w-2 rounded-xs border border-foreground/55 bg-card shadow-sm transition-colors hover:border-foreground focus-visible:border-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-card',
           }}
           track={
             <>
@@ -122,7 +122,7 @@ export function FlowFilterLegend({ scale, magnitudes, colorAt, bounds, onChange 
         />
       </div>
 
-      <div className="mt-1.5 flex justify-between text-[11px] font-medium tabular-nums">
+      <div className="mt-1.5 flex justify-between text-caption font-medium tabular-nums">
         <span>{label(bounds.lo ?? scale.min)}</span>
         <span>{label(bounds.hi ?? scale.max)}</span>
       </div>

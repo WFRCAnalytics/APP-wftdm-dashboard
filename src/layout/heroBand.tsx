@@ -23,16 +23,16 @@ export function HeroBand({ rowName, panels, sectionId, nameReference = true }: {
   return (
     <div
       id={sectionId ? `section-${sectionId}` : undefined}
-      className="flex shrink-0 scroll-mt-24 flex-col rounded-[26px] border border-[var(--glass-line)] bg-[var(--tile-hi)] p-[6px] shadow-[var(--sh1)]"
+      className="flex shrink-0 scroll-mt-24 flex-col rounded-3xl border border-[var(--glass-line)] bg-[var(--tile-hi)] p-1.5 shadow-tile"
     >
       {named && nameReference && (
-        <p className="flex items-center gap-2 px-5 pb-0 pt-3 font-body text-[12.5px] text-[var(--mute)]" data-testid="hero-reference">
-          <i aria-hidden="true" className="inline-block h-0 w-[16px] border-t-2 border-dashed border-[var(--ink)]" />
+        <p className="flex items-center gap-2 px-5 pb-0 pt-3 font-body text-meta text-[var(--mute)]" data-testid="hero-reference">
+          <i aria-hidden="true" className="inline-block h-0 w-4 border-t-2 border-dashed border-[var(--ink)]" />
           Changes are against <strong className="font-semibold text-[var(--ink)]">{prettyOperators(referenceLabel)}</strong>
         </p>
       )}
       {/* the row's test id is on the grid, so its children are the cells, as for every other row */}
-      <div data-testid={rowName} className="grid grid-cols-[repeat(var(--n),minmax(0,1fr))] max-[1100px]:grid-cols-2" style={{ '--n': panels.length } as React.CSSProperties}>
+      <div data-testid={rowName} className="grid grid-cols-[repeat(var(--n),minmax(0,1fr))] max-band:grid-cols-2" style={{ '--n': panels.length } as React.CSSProperties}>
         <HeroReferenceNamedContext.Provider value={named}>
           {panels.map((panel, index) => (
             <HeroCell key={`${rowName}-${index}`} config={panel} />

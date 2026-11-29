@@ -33,7 +33,7 @@ function MiniPill({ pressed, label, onClick, children }: { pressed: boolean; lab
       aria-label={label}
       onClick={onClick}
       className={cn(
-        'h-7 rounded-full border px-[11px] font-body text-[12.5px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
+        'h-7 rounded-full border px-2.5 font-body text-meta transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
         pressed ? 'pill-on border-transparent' : 'pill-off border-[var(--glass-line)]',
       )}
     >
@@ -215,18 +215,18 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
           data-testid="scenario-picker-add"
           onClick={() => setOpen((o) => !o)}
           className={cn(
-            'shrink-0 items-center font-body text-[13px] text-[var(--mute)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
+            'shrink-0 items-center font-body text-meta text-[var(--mute)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
             addRow
-              ? 'flex h-10 w-full gap-3 rounded-[15px] px-[14px] text-left hover:bg-[color-mix(in_srgb,var(--ink)_7%,transparent)]'
+              ? 'flex h-10 w-full gap-3 rounded-2xl px-3.5 text-left hover:bg-[color-mix(in_srgb,var(--ink)_7%,transparent)]'
               : 'inline-flex h-8 gap-2 rounded-full border border-dashed border-[var(--glass-line)] px-3',
           )}
         >
           {addRow ? (
             <span className="flex size-5 shrink-0 items-center justify-center" aria-hidden="true">
-              <SlidersHorizontal className="size-[15px]" />
+              <SlidersHorizontal className="size-3.5" />
             </span>
           ) : (
-            <SlidersHorizontal className="size-[14px]" aria-hidden="true" />
+            <SlidersHorizontal className="size-3.5" aria-hidden="true" />
           )}
           {addLabel ?? (compareOn ? 'Add or remove' : 'Change')}
         </button>
@@ -239,7 +239,7 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
         aria-expanded={open}
         data-testid="scenario-picker-button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-[38px] min-w-0 items-center gap-2 max-[640px]:basis-full rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] pl-[12px] pr-[6px] font-body text-sm text-[var(--ink)] shadow-[inset_0_1px_0_var(--hi)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
+        className="inline-flex h-9.5 min-w-0 items-center gap-2 max-phone:basis-full rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] pl-3 pr-1.5 font-body text-sm text-[var(--ink)] shadow-inset-hi focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
       >
         <span className="inline-flex shrink-0" aria-hidden="true">
           {compareOn ? (
@@ -247,26 +247,26 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
               <i
                 key={d.alt}
                 className="inline-block rounded-full border-2 border-[var(--tile-hi)]"
-                style={{ background: d.color ?? 'var(--mute)', marginLeft: i === 0 ? 0 : -4, width: 14, height: 14, boxSizing: 'content-box' }}
+                style={{ background: d.color ?? 'var(--mute)', marginLeft: i === 0 ? 0 : -4, width: 'calc(var(--spacing) * 3.5)', height: 'calc(var(--spacing) * 3.5)', boxSizing: 'content-box' }}
               />
             ))
           ) : (
-            <i className="inline-block size-[14px] rounded-full" style={{ background: focusColor ?? 'var(--mute)' }} />
+            <i className="inline-block size-3.5 rounded-full" style={{ background: focusColor ?? 'var(--mute)' }} />
           )}
         </span>
-        <span className="min-w-0 max-w-[170px] truncate font-medium" data-testid="scenario-chip-focus">{focusLabel}</span>
+        <span className="min-w-0 max-w-42.5 truncate font-medium" data-testid="scenario-chip-focus">{focusLabel}</span>
         {compareOn && others > 0 && (
-          <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--ink)_10%,transparent)] px-[7px] py-[1px] font-mono text-xs" data-testid="scenario-chip-count">
+          <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--ink)_10%,transparent)] px-1.5 py-px font-body text-xs tabular-nums" data-testid="scenario-chip-count">
             +{others}
           </span>
         )}
         {compareOn && (
-          <span className="hidden shrink-0 truncate text-xs text-[var(--mute)] min-[1500px]:inline" data-testid="scenario-chip-reference">
+          <span className="hidden shrink-0 truncate text-xs text-[var(--mute)] widest:inline" data-testid="scenario-chip-reference">
             <span aria-hidden="true">⇄</span> vs {referenceLabel}
           </span>
         )}
         <span className="grid size-7 shrink-0 place-items-center text-[var(--mute)]" aria-hidden="true">
-          <ChevronUp className={cn('size-[14px] transition-transform', !open && 'rotate-180')} />
+          <ChevronUp className={cn('size-3.5 transition-transform', !open && 'rotate-180')} />
         </span>
       </button>
       )}
@@ -280,9 +280,9 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
           aria-label="Scenarios"
           data-testid="scenario-picker"
           style={pos ? { top: pos.top, bottom: pos.bottom, left: pos.left, maxHeight: pos.maxHeight } : { visibility: 'hidden' }}
-          className="glass fixed z-[45] flex w-[min(580px,calc(100%-24px))] flex-col overflow-hidden rounded-[22px]"
+          className="glass fixed z-picker flex w-[min(--spacing(145),calc(100%---spacing(6)))] flex-col overflow-hidden rounded-3xl"
         >
-          <div className="flex flex-wrap items-center gap-[10px] px-4 pb-[10px] pt-[14px]">
+          <div className="flex flex-wrap items-center gap-2.5 px-4 pb-2.5 pt-3.5">
             <input
               ref={searchRef}
               type="search"
@@ -290,9 +290,9 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
               placeholder={`Search ${rows.length} scenarios${rounds.length ? ` and ${rounds.length} rounds` : ''}`}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="h-9 min-w-[140px] flex-1 rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] px-[14px] font-body text-sm text-[var(--ink)] outline-offset-2 placeholder:text-[var(--mute)] focus-visible:outline-2 focus-visible:outline-[var(--brand-text)]"
+              className="h-9 min-w-35 flex-1 rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] px-3.5 font-body text-sm text-[var(--ink)] outline-offset-2 placeholder:text-[var(--mute)] focus-visible:outline-2 focus-visible:outline-[var(--brand-text)]"
             />
-            <div className="flex gap-[6px]">
+            <div className="flex gap-1.5">
               {(compareOn ? (['All', 'Clear'] as const) : []).map((l) => (
                 <button
                   key={l}
@@ -315,7 +315,7 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
                 }}
                 className="grid h-8 w-8 place-items-center rounded-full border border-[var(--glass-line)] text-[var(--mute)] hover:text-[var(--ink)]"
               >
-                <X className="size-[14px]" />
+                <X className="size-3.5" />
               </button>
             </div>
           </div>
@@ -327,7 +327,7 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
           )}
 
           {(tags.length > 0 || rounds.length > 0) && (
-            <div className="flex flex-wrap gap-[6px] px-4 pb-2" role="group" aria-label="Filter by tag">
+            <div className="flex flex-wrap gap-1.5 px-4 pb-2" role="group" aria-label="Filter by tag">
               {[...tags, ...(rounds.length > 0 ? [ROUND_TAG] : [])].map((t) => (
                 <button
                   key={t}
@@ -335,7 +335,7 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
                   aria-pressed={tagFilter === t}
                   onClick={() => setTagFilter(tagFilter === t ? null : t)}
                   className={cn(
-                    'h-7 rounded-full border px-[11px] font-body text-[12.5px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
+                    'h-7 rounded-full border px-2.5 font-body text-meta transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
                     tagFilter === t ? 'pill-on border-transparent' : 'pill-off border-[var(--glass-line)]',
                   )}
                 >
@@ -354,7 +354,7 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
                   key={r.alt}
                   data-testid={`picker-row-${r.alt}`}
                   className={cn(
-                    'grid items-center gap-3 rounded-xl px-[10px] py-[7px] hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]',
+                    'grid items-center gap-3 rounded-xl px-2.5 py-1.5 hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]',
                     compareOn ? 'grid-cols-[auto_1fr_auto_auto]' : 'grid-cols-[auto_1fr]',
                   )}
                 >
@@ -365,11 +365,11 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
                       aria-checked={r.active}
                       aria-label={`Compare ${r.label}`}
                       onClick={() => setScenarioGroupActive(r.alt, !r.active)}
-                      className="grid size-5 place-items-center rounded-[6px] border-[1.5px] p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
+                      className="grid size-5 place-items-center rounded-sm border-strong p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
                       style={r.active ? { background: r.color, borderColor: r.color } : { borderColor: r.color ?? 'var(--mute)' }}
                     >
                       {r.active && (
-                        <span className="mb-[2px] block h-[5px] w-[9px] -rotate-45 border-b-2 border-l-2 border-[#04161A]" aria-hidden="true" />
+                        <span className="mb-0.5 block h-1 w-2 -rotate-45 border-b-2 border-l-2 border-[var(--on-swatch)]" aria-hidden="true" />
                       )}
                     </button>
                   ) : (
@@ -382,10 +382,10 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
                         setFocus(r.alt)
                         setScenarioGroupActive(r.alt, true)
                       }}
-                      className="grid size-5 place-items-center rounded-full border-[1.5px] p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
+                      className="grid size-5 place-items-center rounded-full border-strong p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
                       style={{ borderColor: r.color ?? 'var(--mute)' }}
                     >
-                      {isFocus && <span className="size-[10px] rounded-full" style={{ background: r.color ?? 'var(--mute)' }} />}
+                      {isFocus && <span className="size-2.5 rounded-full" style={{ background: r.color ?? 'var(--mute)' }} />}
                     </button>
                   )}
                   <span
@@ -437,7 +437,7 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
                   <li
                     key={o.value}
                     data-testid={`picker-ref-${o.value}`}
-                    className="mt-1 grid grid-cols-[auto_1fr_auto_auto] items-center gap-3 rounded-xl px-[10px] py-[7px] hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]"
+                    className="mt-1 grid grid-cols-[auto_1fr_auto_auto] items-center gap-3 rounded-xl px-2.5 py-1.5 hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]"
                   >
                     <span className="size-5" aria-hidden="true" />
                     <span className="min-w-0 truncate font-body text-sm font-medium text-[var(--ink)]">{o.label}</span>
@@ -450,7 +450,7 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
           </ul>
 
           {showRounds && (
-            <div className="border-t border-[var(--line)] px-4 pb-3 pt-[10px]" data-testid="round-strip-block">
+            <div className="border-t border-[var(--line)] px-4 pb-3 pt-2.5" data-testid="round-strip-block">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <b className="font-body text-sm font-semibold text-[var(--ink)]">Calibration rounds</b>
@@ -458,7 +458,7 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
                     {rounds.length} rounds · {selectedRounds.length} selected
                   </small>
                 </div>
-                <div className="flex gap-[6px]">
+                <div className="flex gap-1.5">
                   {(
                     [
                       ['Last', () => [rounds[rounds.length - 1]?.n]],
@@ -474,14 +474,14 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
                         const chosen = new Set(pick().filter((n): n is number => typeof n === 'number'))
                         for (const r of rounds) setScenarioGroupActive(r.alt, chosen.has(r.n))
                       }}
-                      className="h-7 rounded-full border border-[var(--glass-line)] px-[11px] font-body text-[12.5px] text-[var(--mute)] hover:text-[var(--ink)]"
+                      className="h-7 rounded-full border border-[var(--glass-line)] px-2.5 font-body text-meta text-[var(--mute)] hover:text-[var(--ink)]"
                     >
                       {label}
                     </button>
                   ))}
                 </div>
               </div>
-              <div className="mt-2 flex gap-[2px]" role="group" aria-label="Calibration rounds">
+              <div className="mt-2 flex gap-0.5" role="group" aria-label="Calibration rounds">
                 {rounds.map((r) => {
                   const w = worst.get(r.n)
                   const st = w === undefined ? undefined : roundStatus(w)
@@ -494,7 +494,7 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
                       title={w === undefined ? `Round ${r.n}` : `Round ${r.n}: worst error ${w.toFixed(1)}%`}
                       onClick={() => setScenarioGroupActive(r.alt, !r.active)}
                       className={cn(
-                        'h-[30px] min-w-0 flex-1 rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
+                        'h-7.5 min-w-0 flex-1 rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
                         r.active ? 'opacity-100 outline outline-2 outline-[var(--ink)]' : 'opacity-40',
                       )}
                       style={{ background: st === 'ok' ? 'var(--ok)' : st === 'warn' ? 'var(--warn)' : st === 'fail' ? 'var(--fail)' : 'var(--mute)' }}
@@ -521,7 +521,7 @@ export function ScenarioPicker({ variant = 'chip', addLabel, addRow = false }: {
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-[10px] border-t border-[var(--line)] px-4 py-[10px] font-body text-[12.5px] text-[var(--mute)]">
+          <div className="flex items-center justify-between gap-2.5 border-t border-[var(--line)] px-4 py-2.5 font-body text-meta text-[var(--mute)]">
             <span>{compareOn ? `${selected.length + selectedRounds.length} of ${rows.length + rounds.length} compared` : 'Turn on Compare to add more scenarios'}</span>
             <button
               type="button"

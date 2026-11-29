@@ -177,7 +177,7 @@ test.describe('User Story 3 - An analyst sees a real, filter-reactive chart', ()
 
     // 033-shadcn-default-theme: --card dark is #171717 (tokens.css).
     const plotBackground = await svg.evaluate((el) => getComputedStyle(el).getPropertyValue('--plot-background').trim())
-    expect(plotBackground).toBe('#141922')
+    expect(plotBackground).toBe('#252421') // the Paper dark --card
 
     // Text (axis ticks, legend labels) inherits currentColor from the
     // app's own text-foreground class — no separate fix needed for it,
@@ -355,13 +355,13 @@ test.describe('Phase 2 — shell/nav redesign (wftdm-design-system)', () => {
     // Corridor Pro page title: 28px/600 at the top of the page (it turns compact, 21px, after 70px of scroll) — real
     // computed values, not a class-name-string assertion.
     let style = await readStyle()
-    expect(style.fontSize).toBe('40px') // clamp(28px, 3.2vw, 40px) at the test viewport
-    expect(style.fontWeight).toBe('700')
+    expect(parseFloat(style.fontSize)).toBeCloseTo(Math.min(34, Math.max(26, 0.026 * page.viewportSize()!.width)), 1) // --text-page: clamp(26px, 2.6vw, 34px)
+    expect(style.fontWeight).toBe('650') // --heading-weight (Mona Sans expanded)
 
     await page.evaluate(() => document.documentElement.classList.add('dark'))
     style = await readStyle()
-    expect(style.fontSize).toBe('40px') // clamp(28px, 3.2vw, 40px) at the test viewport
-    expect(style.fontWeight).toBe('700')
+    expect(parseFloat(style.fontSize)).toBeCloseTo(Math.min(34, Math.max(26, 0.026 * page.viewportSize()!.width)), 1) // --text-page: clamp(26px, 2.6vw, 34px)
+    expect(style.fontWeight).toBe('650') // --heading-weight (Mona Sans expanded)
   })
 
   test('panel titles render smaller than the page title in both themes — the correct hierarchy, not inverted', async ({
@@ -379,7 +379,7 @@ test.describe('Phase 2 — shell/nav redesign (wftdm-design-system)', () => {
       if (dark) await page.evaluate(() => document.documentElement.classList.add('dark'))
       const [pageSize, panelSize] = await Promise.all([readPx(pageTitle), readPx(panelTitle)])
       expect(pageSize).toBeGreaterThan(panelSize)
-      expect(panelSize).toBe(15.5) // tile title (project-docs/redesign/02-layout-and-components.md section 2)
+      expect(panelSize).toBe(15) // --text-title: tile title (project-docs/redesign/02-layout-and-components.md section 2)
     }
   })
 
@@ -432,11 +432,11 @@ test.describe('Phase 2 — shell/nav redesign (wftdm-design-system)', () => {
     const readSize = () => brandTitle.evaluate((el) => getComputedStyle(el).fontSize)
 
     let size = await readSize()
-    expect(size).toBe('20px')
+    expect(size).toBe('21px') // text-xl folds onto --text-page-compact
 
     await page.evaluate(() => document.documentElement.classList.add('dark'))
     size = await readSize()
-    expect(size).toBe('20px')
+    expect(size).toBe('21px') // text-xl folds onto --text-page-compact
   })
 })
 

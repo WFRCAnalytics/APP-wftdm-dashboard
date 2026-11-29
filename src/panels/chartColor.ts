@@ -168,5 +168,5 @@ export const CATEGORY_TOKEN_VARS: readonly string[] = [
   '--chart-1', '--chart-2', '--chart-3', '--chart-4', '--chart-5', '--chart-6', '--chart-7', '--chart-8',
 ]
 export const CATEGORY_FALLBACK_HEX: readonly string[] = [
-  '#2fa598', '#c28940', '#a781eb', '#78976c', '#b48596', '#6b93c2', '#237c72', '#926730',
+  '#2ea295', '#bf873e', '#a47ee6', '#78976c', '#b48596', '#6b93c2', '#237c72', '#926730',
 ]

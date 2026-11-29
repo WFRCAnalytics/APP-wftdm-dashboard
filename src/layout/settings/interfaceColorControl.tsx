@@ -47,10 +47,10 @@ export function InterfaceColorControl({ role, label }: { role: InterfaceColorRol
         onReset={hasOverride ? () => clearInterfaceColorOverride(role) : undefined}
         label={`Color for ${label}`}
         testId={`interface-color-swatch-${role}`}
-        swatchClassName="h-7 w-[34px] rounded-[9px] border border-[var(--glass-line)]"
+        swatchClassName="h-7 w-8.5 rounded-md border border-[var(--glass-line)]"
       />
-      <span className="text-[12.5px]">{label}</span>
-      <code className="font-mono text-[11px] leading-none text-[var(--mute)]" data-testid={`interface-color-hex-${role}`}>
+      <span className="text-meta">{label}</span>
+      <code className="font-mono text-caption leading-none text-[var(--mute)]" data-testid={`interface-color-hex-${role}`}>
         {toHex(effectiveColor)}
       </code>
     </div>

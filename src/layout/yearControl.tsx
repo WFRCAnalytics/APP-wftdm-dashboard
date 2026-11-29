@@ -22,7 +22,7 @@ export function YearControl({ years, year, onChange }: { years: { year: number; 
         title={only.label ? `${only.year}, ${only.label}` : undefined}
         className="pill-track inline-flex shrink-0 rounded-full p-1"
       >
-        <span className="pill-on rounded-full px-[13px] py-[5px] font-body text-sm leading-[1.45] tabular-nums">{only.year}</span>
+        <span className="pill-on rounded-full px-3 py-1 font-body text-sm leading-normal tabular-nums">{only.year}</span>
       </span>
     )
   }

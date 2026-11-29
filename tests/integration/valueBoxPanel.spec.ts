@@ -92,8 +92,8 @@ test.describe('User Story 2 - Value-box panels adopt a cleaner, more polished me
     // total_households) and the configured icon (`home`) both still
     // render, unaffected by the visual redesign — FR-007/FR-022.
     await expect(card.getByText('5,000')).toBeVisible()
-    // the Summary row is the hero KPI band (`variant: hero`), which draws no icon (063 redesign)
-    await expect(card.locator('svg.lucide-house')).toHaveCount(0)
+    // the Summary row is the hero KPI band (`variant: hero`); it draws the configured icon beside the label
+    await expect(card.locator('svg.lucide-house')).toHaveCount(1)
 
     // The label (config.title) still renders somewhere in the card,
     // above the value visually — FR-005. Real DOM order, not just visual
@@ -125,8 +125,8 @@ test.describe('User Story 2 - Value-box panels adopt a cleaner, more polished me
     // doesn't need).
     const card = panelCard(page, 'Trips')
     await expect(card).toBeVisible()
-    // hero cells carry no icon at all, so there is no empty gap either
-    await expect(card.locator('svg.lucide-map-pin')).toHaveCount(0)
+    // a hero cell draws its configured icon once, beside the label (heroCell.tsx draws nothing when `icon:` is unset)
+    await expect(card.locator('svg.lucide-map-pin')).toHaveCount(1)
     await expect(card.getByText('23,583')).toBeVisible()
   })
 

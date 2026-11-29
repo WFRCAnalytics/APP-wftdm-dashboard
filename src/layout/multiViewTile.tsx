@@ -196,7 +196,7 @@ export function MultiViewTile({ config: rawConfig, tileKey }: { config: MultiVie
         value={resolved.view.id}
         options={resolved.visibleViews.map((v) => {
           const Icon = viewIcon(v)
-          return { id: v.id, label: v.label ?? v.id, icon: <Icon className="size-[15px]" aria-hidden="true" /> }
+          return { id: v.id, label: v.label ?? v.id, icon: <Icon className="size-3.5" aria-hidden="true" /> }
         })}
         onChange={(view) => setTile({ view })}
       />

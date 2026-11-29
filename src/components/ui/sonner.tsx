@@ -18,27 +18,27 @@ export function Toaster(props: ToasterProps) {
       offset={14}
       closeButton
       icons={{
-        success: <CircleCheck className="size-[18px] text-[var(--ok)]" aria-hidden="true" />,
-        error: <CircleAlert className="size-[18px] text-[var(--fail)]" aria-hidden="true" />,
-        warning: <TriangleAlert className="size-[18px] text-[var(--warn)]" aria-hidden="true" />,
-        info: <Info className="size-[18px] text-[var(--brand-text)]" aria-hidden="true" />,
-        loading: <Loader2 className="size-[18px] animate-spin text-[var(--brand-text)] motion-reduce:animate-none" aria-hidden="true" />,
+        success: <CircleCheck className="size-4.5 text-[var(--ok)]" aria-hidden="true" />,
+        error: <CircleAlert className="size-4.5 text-[var(--fail)]" aria-hidden="true" />,
+        warning: <TriangleAlert className="size-4.5 text-[var(--warn)]" aria-hidden="true" />,
+        info: <Info className="size-4.5 text-[var(--brand-text)]" aria-hidden="true" />,
+        loading: <Loader2 className="size-4.5 animate-spin text-[var(--brand-text)] motion-reduce:animate-none" aria-hidden="true" />,
       }}
       toastOptions={{
         unstyled: true,
         classNames: {
           toast:
-            'glass flex w-[min(360px,calc(100vw-28px))] items-center gap-3 rounded-[18px] px-4 py-3 font-body text-sm text-[var(--ink)]',
+            'glass flex w-[min(--spacing(90),calc(100vw---spacing(7)))] items-center gap-3 rounded-2xl px-4 py-3 font-body text-sm text-[var(--ink)]',
           icon: 'flex flex-none items-center justify-center',
           content: 'min-w-0 flex-1',
           title: 'font-medium leading-snug',
-          description: 'mt-0.5 text-[12.5px] leading-snug text-[var(--mute)]',
+          description: 'mt-0.5 text-meta leading-snug text-[var(--mute)]',
           actionButton:
-            'rounded-full bg-[var(--brand-text)] px-3 py-1 text-[12.5px] font-medium text-[var(--primary-foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
+            'rounded-full bg-[var(--brand-text)] px-3 py-1 text-meta font-medium text-[var(--primary-foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
           cancelButton:
-            'rounded-full border border-[var(--glass-line)] px-3 py-1 text-[12.5px] text-[var(--mute)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
+            'rounded-full border border-[var(--glass-line)] px-3 py-1 text-meta text-[var(--mute)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
           closeButton:
-            '!flex !size-5 !items-center !justify-center !rounded-full !p-0 [&>svg]:!size-3 [&>svg]:!block !border-0 !bg-[var(--pill-on-bg)] !text-[var(--pill-on-fg)] !shadow-[var(--pill-on-shadow)] hover:!opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
+            '!flex !size-5 !items-center !justify-center !rounded-full !p-0 [&>svg]:!size-3 [&>svg]:!block !border-0 !bg-[var(--pill-on-bg)] !text-[var(--pill-on-fg)] !shadow-pill hover:!opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
         },
       }}
       {...props}

@@ -25,14 +25,14 @@ export function LayoutMenu({ value, onChange, disabled = false }: { value: TileL
         aria-label={`Layout: ${current.label}`}
         title={disabled ? 'Layout: for side-by-side views' : `Layout: ${current.label}`}
         className={cn(
-          'size-[30px] justify-center rounded-full border-0 !bg-transparent p-0 text-[var(--mute)] shadow-none hover:!bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] hover:text-[var(--ink)] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] [&_svg]:text-current',
+          'size-7.5 justify-center rounded-full border-0 !bg-transparent p-0 text-[var(--mute)] shadow-none hover:!bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] hover:text-[var(--ink)] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] [&_svg]:text-current',
           value !== 'auto' && !disabled && '!bg-[color-mix(in_srgb,var(--brand-text)_14%,transparent)] text-[var(--brand-text)]',
           'disabled:cursor-default disabled:opacity-35 disabled:hover:!bg-transparent disabled:hover:text-[var(--mute)]',
         )}
       >
         <current.Icon className="size-4" aria-hidden="true" />
       </SelectTrigger>
-      <SelectContent position="popper" align="end" sideOffset={8} className="min-w-[8.5rem]">
+      <SelectContent position="popper" align="end" sideOffset={8} className="min-w-34">
         {OPTIONS.map((o) => (
           <SelectItem key={o.id} value={o.id}>
             <span className="flex items-center gap-2">

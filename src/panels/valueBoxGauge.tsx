@@ -90,7 +90,7 @@ export function ValueBoxGauge({
           )}
         </g>
       </svg>
-      <div className="flex w-full justify-between px-1 font-body text-[10px] text-muted-foreground">
+      <div className="flex w-full justify-between px-1 font-body text-caption text-muted-foreground">
         <span>{formatValue(config.min, format)}</span>
         <span>{formatValue(config.max, format)}</span>
       </div>

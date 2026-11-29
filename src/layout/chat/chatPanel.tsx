@@ -63,17 +63,17 @@ export default function ChatPanel() {
       onKeyDown={(e) => {
         if (e.key === 'Escape') setChatOpen(false)
       }}
-      className="fixed inset-y-0 right-0 z-50 flex w-[min(440px,100vw)] flex-col border-l border-[var(--glass-line)] bg-[var(--surface)] font-body text-[var(--ink)] shadow-[var(--sh2)] max-[759px]:w-screen"
+      className="fixed inset-y-0 right-0 z-drawer flex w-[min(--spacing(110),100vw)] flex-col border-l border-[var(--glass-line)] bg-[var(--surface)] font-body text-[var(--ink)] shadow-float max-md:w-screen"
     >
       <header className="flex items-center gap-2 border-b border-[var(--line)] px-4 py-3">
-        <Sparkles className="h-[18px] w-[18px] text-[var(--brand-text)]" aria-hidden="true" />
-        <h2 className="mr-auto font-heading text-[15px] font-semibold">AI assistant</h2>
+        <Sparkles className="h-4.5 w-4.5 text-[var(--brand-text)]" aria-hidden="true" />
+        <h2 className="mr-auto font-heading text-title font-semibold">AI assistant</h2>
         {configured && (
           <>
-            <span className="rounded-full border border-[var(--line)] px-2 py-0.5 text-[11px] text-[var(--mute)]" data-testid="ai-permission-badge">
+            <span className="rounded-full border border-[var(--line)] px-2 py-0.5 text-caption text-[var(--mute)]" data-testid="ai-permission-badge">
               {ai.permission === 'read-only' ? 'Read-Only' : 'Modify'}
             </span>
-            <span className="rounded-full border border-[var(--line)] px-2 py-0.5 text-[11px] text-[var(--mute)]">
+            <span className="rounded-full border border-[var(--line)] px-2 py-0.5 text-caption text-[var(--mute)]">
               {ai.privacy === 'schema-only' ? 'Schema only' : 'Schema + results'}
             </span>
           </>
@@ -110,7 +110,7 @@ export default function ChatPanel() {
               <PillButton onClick={startDemo} data-testid="ai-try-demo">
                 Try the demo
               </PillButton>
-              <p className="max-w-[30ch] text-[11.5px] text-[var(--mute)]">The demo plays scripted questions on the sample data. No key needed.</p>
+              <p className="max-w-[30ch] text-caption text-[var(--mute)]">The demo plays scripted questions on the sample data. No key needed.</p>
             </>
           )}
         </div>
@@ -134,7 +134,7 @@ export default function ChatPanel() {
           </div>
           <div className="border-t border-[var(--line)] p-3">
             {demo && (
-              <p className="mb-2 text-[11.5px] text-[var(--mute)]" data-testid="ai-demo-note">
+              <p className="mb-2 text-caption text-[var(--mute)]" data-testid="ai-demo-note">
                 Demo mode: the question is pre-filled and the replies are scripted. Press Send.{' '}
                 <button type="button" onClick={endDemo} className="underline underline-offset-2 hover:text-[var(--ink)]">
                   Exit demo
@@ -151,7 +151,7 @@ export default function ChatPanel() {
                 rows={2}
                 aria-label="Ask a question"
                 placeholder="Ask a question about the data"
-                className="min-h-[44px] flex-1 resize-none rounded-xl border border-input bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="min-h-11 flex-1 resize-none rounded-xl border border-input bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
               />
               {running ? (
                 <button

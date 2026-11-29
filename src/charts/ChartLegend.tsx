@@ -16,7 +16,7 @@ export interface ChartLegendProps {
 export function ChartLegend({ spec, chartEl, runColors }: ChartLegendProps) {
   return (
     <div
-      className="flex flex-wrap items-center gap-x-[14px] gap-y-1"
+      className="flex flex-wrap items-center gap-x-3.5 gap-y-1"
       data-testid="chart-legend"
       // a key of scenario names only: hidden as a whole while the page lists the scenarios (charts CSS)
       data-only-sc={spec.items.length > 0 && spec.items.every((i) => i.run) && !spec.diverge ? '' : undefined}
@@ -24,7 +24,7 @@ export function ChartLegend({ spec, chartEl, runColors }: ChartLegendProps) {
       {spec.items.map((item) => (
         <span
           key={`${item.label}:${item.run ?? item.mode ?? ''}`}
-          className="inline-flex cursor-default items-center gap-[7px]"
+          className="inline-flex cursor-default items-center gap-1.5"
           data-lm={item.mode}
           data-sc={item.run}
           onMouseEnter={() => {
@@ -37,9 +37,9 @@ export function ChartLegend({ spec, chartEl, runColors }: ChartLegendProps) {
           }}
         >
           {item.dash ? (
-            <i aria-hidden="true" className="inline-block h-0 w-[14px] border-t-2 border-dashed border-[var(--ink)]" />
+            <i aria-hidden="true" className="inline-block h-0 w-3.5 border-t-2 border-dashed border-[var(--ink)]" />
           ) : (
-            <i aria-hidden="true" className="inline-block size-[10px] rounded-full" style={{ background: item.color }} />
+            <i aria-hidden="true" className="inline-block size-2.5 rounded-full" style={{ background: item.color }} />
           )}
           {prettyOperators(item.label)}
         </span>
@@ -49,7 +49,7 @@ export function ChartLegend({ spec, chartEl, runColors }: ChartLegendProps) {
           {spec.diverge.lowLabel}
           <i
             aria-hidden="true"
-            className="inline-block h-2 w-[120px] rounded"
+            className="inline-block h-2 w-30 rounded"
             style={{ background: `linear-gradient(90deg, ${spec.diverge.low}, ${spec.diverge.mid}, ${spec.diverge.high})` }}
           />
           {spec.diverge.highLabel}

@@ -40,7 +40,7 @@ export function Segmented({ label, options, value, onChange, size = 'md', fill =
     <div
       role="group"
       aria-label={label}
-      className={cn('pill-track inline-flex items-stretch rounded-full', size === 'lg' ? 'p-1' : 'p-[3px]', rail && (stacked ? 'flex w-full flex-col items-stretch rounded-[18px]' : 'flex w-full'), fill && 'flex w-full', className)}
+      className={cn('pill-track inline-flex items-stretch rounded-full', size === 'lg' ? 'p-1' : 'p-0.5', rail && (stacked ? 'flex w-full flex-col items-stretch rounded-2xl' : 'flex w-full'), fill && 'flex w-full', className)}
     >
       {options.map((o) => {
         const pressed = o.id === value
@@ -58,15 +58,15 @@ export function Segmented({ label, options, value, onChange, size = 'md', fill =
               // an icon (alone, or with its label) is centred in the pill: on a text line it rides above the middle
               o.icon && 'inline-flex items-center justify-center',
               fill && 'flex flex-1 items-center justify-center',
-              size === 'lg' ? 'px-[13px] py-[5px] text-sm' : 'px-[11px] py-1 text-[12.5px]',
-              'whitespace-nowrap rounded-full font-body leading-[1.45] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] disabled:opacity-40',
+              size === 'lg' ? 'px-3 py-1 text-sm' : 'px-2.5 py-1 text-meta',
+              'whitespace-nowrap rounded-full font-body leading-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] disabled:opacity-40',
               pressed
                 ? 'pill-on'
                 : 'pill-off',
             )}
           >
             {o.icon ?? o.label}
-            {o.count !== undefined && <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-60">{o.count}</span>}
+            {o.count !== undefined && <span className="ml-1.5 font-body text-caption tabular-nums opacity-60">{o.count}</span>}
           </button>
         )
       })}

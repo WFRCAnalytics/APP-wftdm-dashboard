@@ -91,7 +91,7 @@ export function ComboboxInput({ id, value, options, onChange, placeholder, 'aria
           onInteractOutside={(e) => {
             if (e.target === inputRef.current) e.preventDefault()
           }}
-          className="z-[70] max-h-60 w-[var(--radix-popover-trigger-width)] min-w-[180px] overflow-auto rounded-md border border-border bg-popover p-1 font-body text-popover-foreground shadow-md outline-none"
+          className="z-menu max-h-60 w-[var(--radix-popover-trigger-width)] min-w-45 overflow-auto nest-menu border border-border bg-popover p-nest font-body text-popover-foreground shadow-md outline-none"
         >
           <ul id={listId} role="listbox" aria-label={ariaLabel ? `${ariaLabel} suggestions` : 'Suggestions'}>
             {shown.map((o, i) => (
@@ -108,7 +108,7 @@ export function ComboboxInput({ id, value, options, onChange, placeholder, 'aria
                 }}
                 onMouseEnter={() => setActive(i)}
                 className={cn(
-                  'cursor-pointer rounded-sm px-2 py-1.5 text-sm',
+                  'cursor-pointer rounded-nested px-2 py-1.5 text-sm',
                   i === active && 'bg-accent text-accent-foreground',
                   o === value && 'font-medium',
                 )}

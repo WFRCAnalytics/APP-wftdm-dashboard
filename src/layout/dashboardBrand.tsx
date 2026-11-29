@@ -42,7 +42,7 @@ export function DashboardBrand({ branding, fallback }: { branding: DashboardBran
       <img
         src={resolvedLogoUrl}
         alt={branding.title ?? 'Dashboard logo'}
-        className="dashboard-brand-logo h-auto max-h-12 w-full max-w-[222px] object-contain"
+        className="dashboard-brand-logo h-auto max-h-12 w-full max-w-55.5 object-contain"
         onError={() => setFailedUrl(resolvedLogoUrl ?? null)}
       />
     )
@@ -82,7 +82,7 @@ export function DashboardMark({ branding, fallback }: { branding: DashboardBrand
     <img
       src={url}
       alt={branding.title ?? 'Dashboard logo'}
-      className="dashboard-brand-mark h-[30px] w-[42px] object-contain"
+      className="dashboard-brand-mark h-7.5 w-10.5 object-contain"
       onError={() => setFailedUrl(url)}
     />
   )

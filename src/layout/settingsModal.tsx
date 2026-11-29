@@ -74,7 +74,7 @@ export function SettingsModal() {
         <NavButton title="Settings" icon={<Settings className="h-5 w-5" aria-hidden="true" />}>Settings</NavButton>
       </DialogTrigger>
       <DialogPortal>
-        <DialogOverlay className="z-[60] bg-[rgba(5,7,10,0.6)]" />
+        <DialogOverlay className="z-modal bg-[var(--scrim)]" />
         <DialogPrimitive.Content
           onCloseAutoFocus={(e) => {
             const opener = getSettingsOpener()
@@ -84,13 +84,13 @@ export function SettingsModal() {
             }
           }}
           className={cn(
-            'fixed left-1/2 top-1/2 z-[60] -translate-x-1/2 -translate-y-1/2 overflow-hidden outline-none',
-            'h-[min(720px,94vh)] w-[min(1040px,calc(100vw-6vw))] rounded-[26px] border border-[var(--glass-line)] bg-[var(--surface)] font-body text-[var(--ink)] shadow-[var(--sh2)]',
-            'grid grid-cols-[210px_minmax(0,1fr)] max-[900px]:grid-cols-1 max-[900px]:grid-rows-[auto_minmax(0,1fr)]',
+            'fixed left-1/2 top-1/2 z-modal -translate-x-1/2 -translate-y-1/2 overflow-hidden outline-none',
+            'h-[min(--spacing(180),94vh)] w-[min(--spacing(260),calc(100vw-6vw))] nest-panel border border-[var(--glass-line)] bg-[var(--surface)] font-body text-[var(--ink)] shadow-float',
+            'grid grid-cols-[--spacing(52.5)_minmax(0,1fr)] max-nav:grid-cols-1 max-nav:grid-rows-[auto_minmax(0,1fr)]',
           )}
         >
-          <div className="flex min-h-0 flex-col gap-[3px] border-r border-[var(--line)] bg-[var(--tile-hi)] px-3 py-[18px] max-[900px]:flex-row max-[900px]:overflow-x-auto max-[900px]:border-b max-[900px]:border-r-0 max-[900px]:py-3">
-            <DialogTitle className="mx-2 mb-[14px] font-heading text-[17px] font-semibold leading-[1.45] max-[900px]:sr-only">Settings</DialogTitle>
+          <div className="flex min-h-0 flex-col gap-0.5 border-r border-[var(--line)] bg-[var(--tile-hi)] px-nest py-4.5 max-nav:flex-row max-nav:overflow-x-auto max-nav:border-b max-nav:border-r-0 max-nav:py-3">
+            <DialogTitle className="mx-2 mb-3.5 font-heading text-section font-semibold leading-normal max-nav:sr-only">Settings</DialogTitle>
             <DialogDescription className="sr-only">{TABS.map((t) => t.label).join(', ')}.</DialogDescription>
             <div
               ref={railRef}
@@ -98,7 +98,7 @@ export function SettingsModal() {
               aria-label="Settings sections"
               aria-orientation="vertical"
               onKeyDown={onRailKey}
-              className="flex flex-col gap-[3px] max-[900px]:flex-row"
+              className="flex flex-col gap-0.5 max-nav:flex-row"
             >
               {TABS.map(({ id, label, icon: Icon }) => {
                 const selected = ui.tab === id
@@ -113,14 +113,14 @@ export function SettingsModal() {
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setSettingsTab(id)}
                     className={cn(
-                      'flex h-10 items-center gap-2.5 whitespace-nowrap rounded-xl px-3 text-left text-sm transition-colors motion-reduce:transition-none',
+                      'flex h-10 items-center gap-2.5 whitespace-nowrap rounded-nested px-3 text-left text-sm transition-colors motion-reduce:transition-none',
                       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
                       selected
-                        ? 'bg-[var(--surface)] text-[var(--ink)] shadow-[var(--sh1)]'
+                        ? 'bg-[var(--surface)] text-[var(--ink)] shadow-tile'
                         : 'text-[var(--mute)] hover:text-[var(--ink)]',
                     )}
                   >
-                    <Icon className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     {label}
                   </button>
                 )
@@ -129,11 +129,11 @@ export function SettingsModal() {
             <div className="flex-1" />
             <DialogPrimitive.Close
               className={cn(
-                'flex h-10 items-center gap-2.5 whitespace-nowrap rounded-xl px-3 text-left text-sm text-[var(--mute)] transition-colors hover:text-[var(--ink)] motion-reduce:transition-none',
+                'flex h-10 items-center gap-2.5 whitespace-nowrap rounded-nested px-3 text-left text-sm text-[var(--mute)] transition-colors hover:text-[var(--ink)] motion-reduce:transition-none',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
               )}
             >
-              <X className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
+              <X className="h-4 w-4 shrink-0" aria-hidden="true" />
               Close
             </DialogPrimitive.Close>
           </div>

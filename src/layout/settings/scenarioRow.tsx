@@ -46,13 +46,14 @@ export function ScenarioRow({ scenario: s, index, total, baselineName, onMove }:
         ...(failed ? treatment.rowBackgroundStyle : undefined),
       }}
       className={cn(
-        'mb-2 grid grid-cols-[22px_34px_minmax(140px,1fr)_auto_auto_auto] items-center gap-3 rounded-[14px] border border-[var(--line)] bg-[var(--tile-hi)] px-2.5 py-2',
-        'max-[900px]:grid-cols-[22px_34px_minmax(0,1fr)_auto]',
+        'mb-2 grid grid-cols-[--spacing(5.5)_--spacing(8.5)_minmax(--spacing(35),1fr)_auto_auto_auto] items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--tile-hi)] px-2.5 py-2',
+        'max-nav:grid-cols-[--spacing(5.5)_--spacing(8.5)_minmax(0,1fr)_auto]',
         // Only a failed run is flagged on its card; a healthy one looks like any other.
         // The accent border is 4px against the normal 1px, so the row gives back 3px of left padding: its content
         // (swatch, name, controls) stays on the same x as every other row.
-        failed && cn(treatment.rowBorderClassName, 'pl-[7px]'),
-        isDragging && 'relative z-10 bg-[var(--surface)] opacity-90 shadow-[var(--sh1)]',
+        // the 4px status stripe replaces the 1px border, so the padding makes up the rest: 10px + 1px - 4px = 7px
+        failed && cn(treatment.rowBorderClassName, 'pl-1.75'),
+        isDragging && 'relative z-raised bg-[var(--surface)] opacity-90 shadow-tile',
       )}
     >
       {/* Drag handle. Carries the sortable listeners; touch-none so a touch drag doesn't scroll the list. Keyboard: focus
@@ -61,7 +62,7 @@ export function ScenarioRow({ scenario: s, index, total, baselineName, onMove }:
         type="button"
         aria-label={`Reorder ${s.name}`}
         title="Drag to reorder"
-        className="grid h-6 w-[22px] cursor-grab touch-none place-items-center rounded text-[var(--mute)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] active:cursor-grabbing"
+        className="grid h-6 w-5.5 cursor-grab touch-none place-items-center rounded text-[var(--mute)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] active:cursor-grabbing"
         {...attributes}
         {...listeners}
       >
@@ -77,7 +78,7 @@ export function ScenarioRow({ scenario: s, index, total, baselineName, onMove }:
             shows as the placeholder). */}
         <input
           data-testid="scenario-name"
-          className="h-[34px] w-full min-w-0 truncate rounded-[10px] border border-[var(--line)] bg-[var(--surface)] px-2.5 text-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--brand-text)]"
+          className="h-8.5 w-full min-w-0 truncate rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 text-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--brand-text)]"
           value={s.label ?? ''}
           placeholder={s.name}
           aria-label={`Custom label for ${s.name}`}
@@ -87,7 +88,7 @@ export function ScenarioRow({ scenario: s, index, total, baselineName, onMove }:
             else appState.setLabel(s.name, value)
           }}
         />
-        <div className="mt-[3px] flex items-center gap-2 text-xs text-[var(--mute)]">
+        <div className="mt-0.5 flex items-center gap-2 text-xs text-[var(--mute)]">
           {s.status === 'registering' && (
             <span role="status" aria-label={treatment.label} data-testid={`scenario-status-loading-${s.name}`} className="shrink-0">
               {treatment.label}&hellip;
@@ -162,13 +163,13 @@ function BaselineChip({ name, isBaseline, currentBaseline }: { name: string; isB
   }
 
   return (
-    <span data-testid={`baseline-chip-${name}`} className="grid shrink-0 justify-items-start max-[900px]:col-start-3">
+    <span data-testid={`baseline-chip-${name}`} className="grid shrink-0 justify-items-start max-nav:col-start-3">
       <span aria-hidden className="invisible col-start-1 row-start-1">
         <MiniButton tabIndex={-1}>Set as baseline</MiniButton>
       </span>
       <span className="col-start-1 row-start-1">
         {isBaseline ? (
-          <span className="inline-flex h-7 items-center rounded-full border border-[var(--brand-text)] bg-[color-mix(in_srgb,var(--brand)_16%,transparent)] px-3 text-[12.5px] font-medium text-[var(--brand-text)]">
+          <span className="inline-flex h-7 items-center rounded-full border border-[var(--brand-text)] bg-[color-mix(in_srgb,var(--brand)_16%,transparent)] px-3 text-meta font-medium text-[var(--brand-text)]">
             Baseline
           </span>
         ) : (

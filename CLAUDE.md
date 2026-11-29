@@ -79,6 +79,10 @@ story are in `project-docs/IMPLEMENTATION-HISTORY.md` (items 16, 21, 28–31).
   already has (`components/ui/`, `components/`, `lib/`, `charts/lib/`; grep the feature's name) and use or extend it; never write a
   second copy. One colour picker (`components/ui/color-swatch-picker.tsx`, over `color-picker.tsx`), one set of number formats
   (`charts/lib/format.ts`), one `Segmented`/`Slider`/`Select`. If two places already hold the same markup, fold them into one.
+- **Every design value is a token** (text size, spacing, radius, letter spacing, line height, shadow, blur, breakpoint, colour):
+  named once in `src/styles/tokens.css`, exposed by `tailwind.config.js`, used by name everywhere else; nested corners are
+  concentric (`nest-*` containers, `rounded-nested` items). No hand-set `text-[13px]`/`p-[7px]`/hex. Read the
+  `wftdm-design-system` skill first; `tests/unit/designTokens.test.ts` rejects hand-set values.
 - DuckDB-WASM runs in a **Web Worker** — never the main thread
 - One DuckDB instance shared across all panels via `services/duckdb.ts`
   (the old multi-instance loader pool, `duckdbLoaderPool.ts`, was removed
@@ -585,7 +589,7 @@ caches the DuckDB/Parquet assets. The dev server alone sets COOP/COEP, see `vite
   "js-yaml": "latest",
   "maplibre-gl": "^4.7.1",
   "tw-animate-css": "latest",
-  "@fontsource-variable/schibsted-grotesk": "^5.3.0", "@fontsource/dm-mono": "^5.3.0"
+  "@fontsource-variable/hanken-grotesk", "@fontsource-variable/mona-sans", "@fontsource-variable/red-hat-mono"
 }
 ```
 

@@ -61,13 +61,13 @@ function Attempt({ attempt, index }: { attempt: QueryAttempt; index: number }) {
   const o = OUTCOME[attempt.outcome]
   return (
     <details open={attempt.outcome !== 'ok' || index === 0} className="rounded-xl border border-[var(--line)] bg-[var(--tile-hi)]" data-testid="ai-attempt">
-      <summary className="flex cursor-pointer items-center gap-2 px-3 py-2 text-[12.5px]">
+      <summary className="flex cursor-pointer items-center gap-2 px-3 py-2 text-meta">
         <span className="font-medium">Query {index + 1}</span>
-        <span className={cn('text-[11.5px]', o.cls)} data-testid="ai-attempt-outcome">{o.label}</span>
+        <span className={cn('text-caption', o.cls)} data-testid="ai-attempt-outcome">{o.label}</span>
       </summary>
       <div className="px-3 pb-3">
         <div className="relative">
-          <pre className="scrollbar-thin overflow-auto rounded-lg bg-[color-mix(in_srgb,var(--ink)_6%,transparent)] p-2.5 pr-8 font-mono text-[12px] leading-[1.5]" data-testid="ai-sql">
+          <pre className="scrollbar-thin overflow-auto rounded-lg bg-[color-mix(in_srgb,var(--ink)_6%,transparent)] p-2.5 pr-8 font-mono text-meta leading-normal" data-testid="ai-sql">
             <code>
               <SqlCode sql={attempt.sql} />
             </code>
@@ -82,7 +82,7 @@ function Attempt({ attempt, index }: { attempt: QueryAttempt; index: number }) {
           </div>
         )}
         {(attempt.outcome === 'refused' || attempt.outcome === 'error') && (
-          <p className="mt-2 text-[12.5px] text-[var(--mute)]" data-testid="ai-attempt-reason">
+          <p className="mt-2 text-meta text-[var(--mute)]" data-testid="ai-attempt-reason">
             {attempt.reason}
           </p>
         )}
@@ -117,14 +117,14 @@ export function ChatMessageView({
         <Attempt key={i} attempt={a} index={i} />
       ))}
       {running && (
-        <p className="text-[12.5px] text-[var(--mute)]" role="status">
+        <p className="text-meta text-[var(--mute)]" role="status">
           {step}…
         </p>
       )}
-      {message.text && <p className="whitespace-pre-wrap text-sm leading-[1.55]">{message.text}</p>}
-      {message.stopped && <p className="text-[12.5px] text-[var(--mute)]">Stopped.</p>}
+      {message.text && <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.text}</p>}
+      {message.stopped && <p className="text-meta text-[var(--mute)]">Stopped.</p>}
       {message.error && (
-        <p className="text-[12.5px] text-[var(--mute)]" data-testid="ai-error">
+        <p className="text-meta text-[var(--mute)]" data-testid="ai-error">
           {message.error}{' '}
           {onRetry && (
             <button type="button" onClick={onRetry} className="underline underline-offset-2 hover:text-[var(--ink)]">

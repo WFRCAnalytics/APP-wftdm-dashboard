@@ -64,9 +64,9 @@ function useEntries(): { entries: Entry[]; extraReference: string | null } {
 
 function Tag({ kind }: { kind: 'focus' | 'reference' }) {
   return kind === 'focus' ? (
-    <span className="pill-on shrink-0 rounded-full px-[7px] py-[2px] font-body text-[11px] font-semibold">Focus</span>
+    <span className="pill-on shrink-0 rounded-full px-1.5 py-0.5 font-body text-caption font-semibold">Focus</span>
   ) : (
-    <span className="shrink-0 rounded-full border border-dashed border-[var(--mute)] px-[7px] py-[1px] font-body text-[11px] text-[var(--mute)]">Reference</span>
+    <span className="shrink-0 rounded-full border border-dashed border-[var(--mute)] px-1.5 py-px font-body text-caption text-[var(--mute)]">Reference</span>
   )
 }
 
@@ -90,7 +90,7 @@ export function ScenarioList({ orientation }: { orientation: 'vertical' | 'horiz
       className={cn(
         'group/sc relative flex min-w-0 items-center gap-1 pr-1',
         vertical
-          ? cn('rounded-[12px] hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]', e.focus && 'bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]')
+          ? cn('rounded-xl hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]', e.focus && 'bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]')
           : cn('shrink-0 rounded-full border bg-[var(--tile)]', e.reference ? 'border-dashed border-[var(--mute)]' : 'border-[var(--glass-line)]'),
       )}
     >
@@ -103,19 +103,19 @@ export function ScenarioList({ orientation }: { orientation: 'vertical' | 'horiz
           setScenarioGroupActive(e.alt, true)
         }}
         className={cn(
-          'flex min-w-0 flex-1 items-center gap-2 rounded-[12px] text-left font-body text-[13.5px] text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
+          'flex min-w-0 flex-1 items-center gap-2 rounded-xl text-left font-body text-body text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
           // vertical: the rail's columns (icon column 14px in, 20px wide; text 12px after it), like the page items above
-        vertical ? 'gap-3 py-[7px] pl-[14px]' : 'h-8 whitespace-nowrap rounded-full pl-3',
+        vertical ? 'gap-3 py-1.5 pl-3.5' : 'h-8 whitespace-nowrap rounded-full pl-3',
           e.focus ? 'font-semibold' : 'font-medium',
         )}
       >
         {vertical ? (
           // a 20px slot, as tall as the first line, so the dot is centred on the icon column and on the name's first line
-          <span aria-hidden="true" className="flex h-[19px] w-5 shrink-0 items-center justify-center self-start">
-            <i className="inline-block size-[10px] rounded-full" style={{ background: e.color ?? 'var(--mute)' }} />
+          <span aria-hidden="true" className="flex h-4.5 w-5 shrink-0 items-center justify-center self-start">
+            <i className="inline-block size-2.5 rounded-full" style={{ background: e.color ?? 'var(--mute)' }} />
           </span>
         ) : (
-          <i aria-hidden="true" className="inline-block size-[10px] shrink-0 rounded-full" style={{ background: e.color ?? 'var(--mute)' }} />
+          <i aria-hidden="true" className="inline-block size-2.5 shrink-0 rounded-full" style={{ background: e.color ?? 'var(--mute)' }} />
         )}
         {vertical ? (
           // the rail is narrow: the name takes the whole text column (wrapping between words) and the tags go on a line under it
@@ -142,10 +142,10 @@ export function ScenarioList({ orientation }: { orientation: 'vertical' | 'horiz
           className={cn(
             'grid size-6 shrink-0 place-items-center rounded-full text-[var(--mute)] opacity-0 hover:text-[var(--ink)] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[var(--brand-text)] group-hover/sc:opacity-100',
             // in the rail it floats over the end of the row on hover, so it takes no width from the name
-            vertical && 'absolute right-1 top-1/2 -translate-y-1/2 bg-[var(--glass)] shadow-[var(--sh1)]',
+            vertical && 'absolute right-1 top-1/2 -translate-y-1/2 bg-[var(--glass)] shadow-tile',
           )}
         >
-          <X className="size-[13px]" aria-hidden="true" />
+          <X className="size-3" aria-hidden="true" />
         </button>
       )}
     </li>
@@ -155,12 +155,12 @@ export function ScenarioList({ orientation }: { orientation: 'vertical' | 'horiz
     <li
       key="__reference"
       className={cn(
-        'flex items-center gap-2 font-body text-[13px] text-[var(--ink)]',
-        vertical ? 'gap-3 py-[6px] pl-[14px] pr-1' : 'h-8 shrink-0 rounded-full border border-dashed border-[var(--mute)] pl-3 pr-1',
+        'flex items-center gap-2 font-body text-meta text-[var(--ink)]',
+        vertical ? 'gap-3 py-1.5 pl-3.5 pr-1' : 'h-8 shrink-0 rounded-full border border-dashed border-[var(--mute)] pl-3 pr-1',
       )}
     >
       <span aria-hidden="true" className={cn('flex shrink-0 items-center justify-center', vertical && 'w-5')}>
-        <i className="inline-block h-0 w-[12px] border-t-2 border-dashed border-[var(--ink)]" />
+        <i className="inline-block h-0 w-3 border-t-2 border-dashed border-[var(--ink)]" />
       </span>
       <span className="min-w-0 truncate">{prettyOperators(extraReference)}</span>
       <Tag kind="reference" />
@@ -171,11 +171,11 @@ export function ScenarioList({ orientation }: { orientation: 'vertical' | 'horiz
     return (
       <section aria-label="Scenarios" data-testid="scenario-list" data-orientation="vertical" className="flex min-h-0 flex-col gap-1">
         {/* the heading starts on the icon column; the Compare switch ends where the page items do */}
-        <div className="flex items-center justify-between gap-2 pb-1 pl-[14px]">
-          <span className="font-body text-[12.5px] font-semibold text-[var(--mute)]">Scenarios</span>
+        <div className="flex items-center justify-between gap-2 pb-1 pl-3.5">
+          <span className="font-body text-meta font-semibold text-[var(--mute)]">Scenarios</span>
           {showCompare && <CompareToggle compact on={compare} onChange={setCompare} />}
         </div>
-        <ul className="scrollbar-thin flex min-h-0 flex-col gap-[2px] overflow-y-auto">
+        <ul className="scrollbar-thin flex min-h-0 flex-col gap-0.5 overflow-y-auto">
           {entries.map(item)}
           {reference}
         </ul>
@@ -189,8 +189,8 @@ export function ScenarioList({ orientation }: { orientation: 'vertical' | 'horiz
   const shown = entries.slice(0, HEADER_MAX)
   const hidden = entries.length - shown.length
   return (
-    <section aria-label="Scenarios" data-testid="scenario-list" data-orientation="horizontal" className="glass flex min-w-0 flex-wrap items-center gap-2 rounded-[22px] py-[7px] pl-4 pr-2">
-      <span className="mr-1 font-body text-[13px] font-semibold text-[var(--mute)]">Scenarios</span>
+    <section aria-label="Scenarios" data-testid="scenario-list" data-orientation="horizontal" className="glass flex min-w-0 flex-wrap items-center gap-2 rounded-3xl py-1.5 pl-4 pr-2">
+      <span className="mr-1 font-body text-meta font-semibold text-[var(--mute)]">Scenarios</span>
       <ul className="contents">
         {shown.map(item)}
         {reference}

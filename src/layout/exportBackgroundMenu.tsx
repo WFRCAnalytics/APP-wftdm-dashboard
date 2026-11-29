@@ -4,7 +4,7 @@ import { EXPORT_BACKGROUNDS, useExportBackground } from '@/services/exportBackgr
 import { cn } from '@/lib/utils'
 
 const ITEM =
-  'flex w-full items-center gap-2 rounded-lg px-3 py-[6px] text-left font-body text-sm text-[var(--ink)] hover:bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--brand-text)]'
+  'flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left font-body text-sm text-[var(--ink)] hover:bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--brand-text)]'
 
 /** The "Image background" choice at the bottom of an export menu, shared by every export in the app. */
 export function ExportBackgroundChoice({ disabledReason }: { disabledReason?: string }) {

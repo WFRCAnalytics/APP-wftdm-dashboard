@@ -130,29 +130,29 @@ export function HeroKpi({ config }: { config: ValueBoxPanelConfig }) {
   const tone =
     calibrating && delta !== null ? (Math.abs(delta) <= 3 ? 'ok' : Math.abs(delta) <= 5 ? 'warn' : 'fail') : 'info'
 
-  if (state.status === 'error') return <p className="py-3 text-[13px] text-[var(--mute)]">Couldn&rsquo;t load this value</p>
-  if (state.status === 'empty') return <p className="py-3 text-[13px] text-[var(--mute)]">No data for this year</p>
+  if (state.status === 'error') return <p className="py-3 text-meta text-[var(--mute)]">Couldn&rsquo;t load this value</p>
+  if (state.status === 'empty') return <p className="py-3 text-meta text-[var(--mute)]">No data for this year</p>
 
   return (
     <div className="flex flex-col" data-testid="hero-kpi">
       <div className="flex items-end gap-2">
-        <div className="my-2 whitespace-nowrap font-mono text-[clamp(30px,3vw,42px)] font-medium leading-[1.1] tracking-[-0.04em] tabular-nums text-[var(--ink)]">
+        <div className="my-2 whitespace-nowrap font-body text-kpi font-semibold leading-tight tracking-tighter tabular-nums text-[var(--ink)]">
           {state.status === 'loading' ? ' ' : formatValue(state.value, config.format)}
           {config.unit && state.status === 'ready' && (
-            <i className="ml-[6px] font-body text-sm font-normal not-italic tracking-normal text-[var(--mute)]">{config.unit}</i>
+            <i className="ml-1.5 font-body text-sm font-normal not-italic tracking-normal text-[var(--mute)]">{config.unit}</i>
           )}
         </div>
         {config.ring && state.status === 'ready' && state.value !== null && (
           <Ring value={state.value} reference={refRun ? state.reference : null} max={config.ring.max ?? niceRingMax([state.value, refRun ? (state.reference ?? 0) : 0], config.unit === '%')} unit={config.unit} />
         )}
       </div>
-      <div className="flex min-h-[22px] flex-wrap items-center gap-x-2 gap-y-1 font-body text-[12.5px] text-[var(--mute)]">
+      <div className="flex min-h-5.5 flex-wrap items-center gap-x-2 gap-y-1 font-body text-meta text-[var(--mute)]">
         {state.status === 'ready' && refRun && (
           <>
             <span
               data-testid="hero-delta"
               className={cn(
-                'rounded-full px-2 py-[2px] font-mono text-[12.5px] font-medium',
+                'rounded-full px-2 py-0.5 font-body text-meta font-semibold tabular-nums',
                 tone === 'ok' && 'bg-[color-mix(in_srgb,var(--ok)_14%,transparent)] text-[var(--ok)]',
                 tone === 'warn' && 'bg-[color-mix(in_srgb,var(--warn)_15%,transparent)] text-[var(--warn)]',
                 tone === 'fail' && 'bg-[color-mix(in_srgb,var(--fail)_15%,transparent)] text-[var(--fail)]',
@@ -162,7 +162,7 @@ export function HeroKpi({ config }: { config: ValueBoxPanelConfig }) {
               {formatDelta(delta, 'pct')}
             </span>
             {!referenceNamed && <span
-              className="min-w-0 truncate rounded-full bg-[var(--tag-neutral-bg)] px-2 py-[2px] text-[var(--tag-neutral-fg)]"
+              className="min-w-0 truncate rounded-full bg-[var(--tag-neutral-bg)] px-2 py-0.5 text-[var(--tag-neutral-fg)]"
               style={referenceColor ? tagTintStyle(referenceColor, 18) : undefined}
               title={`vs ${referenceLabel}`}
             >

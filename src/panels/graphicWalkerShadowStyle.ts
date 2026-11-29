@@ -33,27 +33,27 @@ const GRAPHIC_WALKER_SHADOW_CSS = `
 /* ── Main frame (the bordered box around the toolbar + shelves) ─────────── */
 .App [class~="p-4"][class~="border-border"][class~="rounded-md"] {
   border-color: var(--glass-line);
-  border-radius: 16px;
+  border-radius: var(--radius-2xl);
 }
 
 /* ── Data / Visualization tabs: a segmented pill, like the app's Segmented ── */
 .App [class~="border-b"][class~="h-9"][class~="space-x-8"] {
   width: fit-content;
   height: auto;
-  margin: 12px 16px 4px;
-  padding: 3px;
-  gap: 2px;
+  margin: calc(var(--spacing) * 3) calc(var(--spacing) * 4) calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 0.5);
+  gap: calc(var(--spacing) * 0.5);
   border-bottom: 0;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   background: var(--pill-track);
 }
 /* colours carry !important: Graphic Walker's own utility classes set text colour with higher specificity */
 .App [class~="border-b"][class~="h-9"][class~="space-x-8"] > button {
   margin: 0;
-  padding: 4px 14px;
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3.5);
   border: 0;
-  border-radius: 9999px;
-  font-size: 13px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-meta);
   color: var(--pill-off-fg) !important;
 }
 .App [class~="border-b"][class~="h-9"][class~="space-x-8"] > button:hover {
@@ -69,14 +69,14 @@ const GRAPHIC_WALKER_SHADOW_CSS = `
 /* ── Chart tabs ("Chart 1", "+ New"): pills instead of folder tabs ───────── */
 .App nav[role="tablist"][aria-label="Tabs"] {
   height: auto;
-  margin-bottom: 8px;
-  gap: 6px;
+  margin-bottom: calc(var(--spacing) * 2);
+  gap: calc(var(--spacing) * 1.5);
 }
 .App nav[role="tablist"][aria-label="Tabs"] > [role="tab"] {
   align-items: center;
-  padding: 3px 12px;
-  border-radius: 9999px;
-  font-size: 13px;
+  padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-meta);
   color: var(--pill-off-fg);
 }
 .App nav[role="tablist"][aria-label="Tabs"] > [role="tab"][class~="border"] {
@@ -92,20 +92,20 @@ const GRAPHIC_WALKER_SHADOW_CSS = `
 
 /* ── Toolbar: one soft rounded bar with round buttons ────────────────────── */
 .App [class~="flex-wrap"][class~="border"][class~="my-1"][class~="rounded"] {
-  padding: 4px;
+  padding: calc(var(--spacing) * 1);
   border-color: var(--glass-line);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   background: var(--tile-hi);
 }
 .App [class~="flex-wrap"][class~="border"][class~="my-1"][class~="rounded"] button {
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
 }
 
 /* ── Shelves, field list and canvas: softer, rounder, with room between ──── */
 .App [class~="my-0.5"][class~="border"] {
-  margin: 4px;
+  margin: calc(var(--spacing) * 1);
   border-color: var(--glass-line);
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
   background: var(--tile-hi);
 }
@@ -116,7 +116,7 @@ const GRAPHIC_WALKER_SHADOW_CSS = `
 /* Shelf titles: the app's small muted label style */
 .App [class~="border-b"][class~="p-2"][class~="select-none"] {
   border-color: var(--glass-line);
-  padding: 8px 12px;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
 }
 .App .fl-header {
   border-color: var(--glass-line);
@@ -124,23 +124,23 @@ const GRAPHIC_WALKER_SHADOW_CSS = `
 .App [class~="border-b"][class~="p-2"][class~="select-none"] h4,
 .App .fl-header h4,
 .App h4[class~="text-xs"] {
-  font-size: 12px;
+  font-size: var(--text-meta);
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--tracking-wide);
   color: var(--mute);
 }
 
 /* Empty drop targets: dashed and quiet instead of a grey slab */
 .App [class~="bg-muted"][class~="border"][class~="grow"] {
   border: 1px dashed var(--glass-line);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: transparent;
   color: var(--mute);
 }
 
 /* Field pills in the lists and shelves */
 .App [data-rbd-draggable-id] {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 `
 

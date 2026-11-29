@@ -37,7 +37,8 @@ test.describe('Settings modal shell', () => {
     const box = await dialog.boundingBox()
     expect(Math.round(box!.width)).toBe(1040)
     expect(Math.round(box!.height)).toBe(720)
-    await expect(dialog).toHaveCSS('border-top-left-radius', '26px')
+    // concentric with its tab buttons: 12px items + 12px inset (nest-panel)
+    await expect(dialog).toHaveCSS('border-top-left-radius', '24px')
 
     const tablist = dialog.getByRole('tablist', { name: 'Settings sections' })
     for (const name of ['Appearance', 'Scenarios', 'Basemap', 'Assistant', 'About']) {
@@ -131,7 +132,7 @@ test.describe('Appearance tab', () => {
     await openSettings(page, 'Appearance')
     const fonts = page.getByRole('radiogroup', { name: 'Font' })
     await expect(fonts.getByRole('radio')).toHaveCount(4)
-    await expect(fonts.getByRole('radio', { name: /Schibsted Grotesk/ })).toHaveAttribute('aria-checked', 'true')
+    await expect(fonts.getByRole('radio', { name: /Hanken Grotesk/ })).toHaveAttribute('aria-checked', 'true')
     await fonts.getByRole('radio', { name: /System UI/ }).click()
     await expect(fonts.getByRole('radio', { name: /System UI/ })).toHaveAttribute('aria-checked', 'true')
     await expect
@@ -147,7 +148,7 @@ test.describe('Appearance tab', () => {
 
     await page.getByRole('button', { name: 'Reset', exact: true }).last().click()
     await expect(page.getByText('100%', { exact: true })).toBeVisible()
-    await expect(fonts.getByRole('radio', { name: /Schibsted Grotesk/ })).toHaveAttribute('aria-checked', 'true')
+    await expect(fonts.getByRole('radio', { name: /Hanken Grotesk/ })).toHaveAttribute('aria-checked', 'true')
   })
 
   test('the colour-blind-safe switch is a labelled switch', async ({ page }) => {

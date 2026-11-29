@@ -101,8 +101,8 @@ export function AiTab() {
         onChange={(id) => setDraftProvider(id as ProviderId)}
         size="lg"
       />
-      <div className="max-w-[680px]">
-        <div className="grid grid-cols-[minmax(0,1fr)_200px] gap-x-3 max-[620px]:grid-cols-1">
+      <div className="max-w-170">
+        <div className="grid grid-cols-[minmax(0,1fr)_--spacing(50)] gap-x-3 max-phone:grid-cols-1">
           <Field label="Server address" htmlFor="ai-base-url">
             <Input
               id="ai-base-url"
@@ -114,7 +114,7 @@ export function AiTab() {
               autoComplete="off"
             />
             {preset.locked && (
-              <p id="ai-base-url-note" className="text-[12.5px] text-[var(--mute)]">
+              <p id="ai-base-url-note" className="text-meta text-[var(--mute)]">
                 Set by this dashboard’s configuration.
               </p>
             )}
@@ -137,7 +137,7 @@ export function AiTab() {
         </Field>
         )}
         {draft.provider === 'ollama' && (
-          <p className="text-[12.5px] text-[var(--mute)]">
+          <p className="text-meta text-[var(--mute)]">
             Use a model that supports tool calling. Ollama must allow this page’s origin (OLLAMA_ORIGINS).
           </p>
         )}
@@ -148,11 +148,11 @@ export function AiTab() {
           <span
             role="status"
             data-testid="ai-status"
-            className={cn('text-sm', s.status === 'error' ? 'text-[var(--destructive,#c0392b)]' : 'text-[var(--mute)]')}
+            className={cn('text-sm', s.status === 'error' ? 'text-[var(--destructive)]' : 'text-[var(--mute)]')}
           >
             {s.statusMessage || (s.saved ? 'Connected.' : '')}
           </span>
-          <span className="text-[12.5px] text-[var(--mute)]">The token is kept only until you close or reload this page.</span>
+          <span className="text-meta text-[var(--mute)]">The token is kept only until you close or reload this page.</span>
         </div>
       </div>
 

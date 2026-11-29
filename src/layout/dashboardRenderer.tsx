@@ -201,7 +201,7 @@ function OrdinaryDashboardRenderer({ tab }: { tab: DashboardTabConfig }) {
   if (plan) return <TabbedPage page={tab.header.tab} plan={plan} rows={rowMap} />
 
   return (
-    <div className="flex flex-col gap-[14px] pb-[60px] pl-[14px] pr-7 pt-2">
+    <div className="flex flex-col gap-3.5 pb-15 pl-3.5 pr-7 pt-2">
       {/* The page title and description now live in the sticky PageHeader (layout/pageHeader.tsx). */}
       {rows.some(([, panels]) => isHeroRow(panels)) && <IdenticalNote />}
       <div className="-mb-1 flex justify-end">
@@ -224,7 +224,7 @@ function OrdinaryDashboardRenderer({ tab }: { tab: DashboardTabConfig }) {
             key={rowName}
             id={sectionId ? `section-${sectionId}` : undefined}
             data-testid={rowName}
-            className={metricStrip ? 'grid scroll-mt-24 grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-[14px]' : 'grid scroll-mt-24 gap-[14px]'}
+            className={metricStrip ? 'grid scroll-mt-24 grid-cols-[repeat(auto-fill,minmax(--spacing(50),1fr))] gap-3.5' : 'grid scroll-mt-24 gap-3.5'}
             style={metricStrip ? undefined : { gridTemplateColumns: panels.map((p) => `${(p.width ?? 1) * 100}fr`).join(' ') }}
           >
             {panels.map((panel, index) => (

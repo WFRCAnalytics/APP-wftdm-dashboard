@@ -76,15 +76,15 @@ export function PageHeader({ title, subtitle, children, onMenu, below }: PageHea
       style={{ marginBottom: -shrink }}
       data-compact={compact ? 'true' : 'false'}
       className={cn(
-        'group/header sticky top-0 z-30 flex items-center justify-between max-[899px]:flex-wrap gap-x-5',
+        'group/header sticky top-0 z-header flex items-center justify-between max-nav:flex-wrap gap-x-5',
         below && 'flex-wrap',
-        ' gap-y-[14px] pl-[14px] pr-7 transition-[padding,background-color,backdrop-filter] duration-[260ms] ease-out',
+        ' gap-y-3.5 pl-3.5 pr-7 transition-[padding,background-color,backdrop-filter] duration-[260ms] ease-out',
         compact
-          ? 'bg-[color-mix(in_srgb,var(--bg)_84%,transparent)] py-[10px] backdrop-blur-[14px]'
-          : 'pb-3 pt-[26px]',
+          ? 'bg-[color-mix(in_srgb,var(--bg)_84%,transparent)] py-2.5 backdrop-blur-tip'
+          : 'pb-3 pt-6.5',
       )}
     >
-      <div className="flex min-w-0 items-center gap-3 min-[900px]:flex-1">
+      <div className="flex min-w-0 items-center gap-3 nav:flex-1">
         {onMenu && (
           <button
             type="button"
@@ -96,7 +96,7 @@ export function PageHeader({ title, subtitle, children, onMenu, below }: PageHea
           </button>
         )}
         <div className="min-w-0">
-          <h1 style={{ lineHeight: 1.08 }} className={cn('line-clamp-2 font-heading font-bold tracking-[-0.025em] text-[var(--title-fg)] transition-[font-size] duration-[260ms] ease-out', compact ? 'text-[21px]' : 'text-[clamp(28px,3.2vw,40px)]')}>{prettyOperators(title)}</h1>
+          <h1 style={{ lineHeight: 1.08 }} className={cn('line-clamp-2 font-heading font-bold tracking-tighter text-[var(--title-fg)] transition-[font-size] duration-[260ms] ease-out', compact ? 'text-page-compact' : 'text-page')}>{prettyOperators(title)}</h1>
           {subtitle && (
             // The subtitle folds away (row height 1fr to 0fr, fading) instead of vanishing, and its top gap lives inside the
             // folding row so the gap closes with it. visibility flips at the end of the fade, so it is also out of the
@@ -109,7 +109,7 @@ export function PageHeader({ title, subtitle, children, onMenu, below }: PageHea
               )}
             >
               <div className="overflow-hidden">
-                <p className="pt-[6px] font-body text-[15px] text-[var(--mute)]">{prettyOperators(subtitle)}</p>
+                <p className="pt-1.5 font-body text-title text-[var(--mute)]">{prettyOperators(subtitle)}</p>
               </div>
             </div>
           )}
@@ -118,7 +118,7 @@ export function PageHeader({ title, subtitle, children, onMenu, below }: PageHea
       {/* Stays at the right at desktop widths in every state: a wide bar (Compare on) wraps inside this area instead of
           dropping under the title. Below 900px there is no room beside the title, so it takes its own row. */}
       {children && (
-        <div className="flex min-w-0 flex-none justify-end max-[899px]:basis-full max-[899px]:justify-start min-[900px]:max-w-[78%]">{children}</div>
+        <div className="flex min-w-0 flex-none justify-end max-nav:basis-full max-nav:justify-start nav:max-w-[78%]">{children}</div>
       )}
       {below && <div className="min-w-0 basis-full">{below}</div>}
     </header>

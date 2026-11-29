@@ -77,7 +77,7 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
       referenceLabel,
       years: getDeployment().years,
       label: (run) => display.get(run)?.label ?? getScenario(run)?.label ?? run,
-      color: (run) => resolveScenarioColor(run, display) ?? '#8a94a6',
+      color: (run) => resolveScenarioColor(run, display) ?? 'var(--mute)',
       scenarioGroupOf: (run) => {
         const s = getScenario(run)
         return s ? scenarioGroupOf(s) : run
@@ -86,7 +86,7 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
       rounds: listScenarios()
         .filter((s) => runKindOf(s) === 'round')
         .sort((a, b) => (a.familyIndex ?? 0) - (b.familyIndex ?? 0))
-        .map((s) => ({ round: s.familyIndex ?? 0, run: s.name, scenarioGroup: scenarioGroupOf(s), label: display.get(s.name)?.label ?? s.name, color: resolveScenarioColor(s.name, display) ?? '#8a94a6' })),
+        .map((s) => ({ round: s.familyIndex ?? 0, run: s.name, scenarioGroup: scenarioGroupOf(s), label: display.get(s.name)?.label ?? s.name, color: resolveScenarioColor(s.name, display) ?? 'var(--mute)' })),
       roundOf: (run) => {
         const s = getScenario(run)
         return s && runKindOf(s) === 'round' ? s.familyIndex : undefined
@@ -249,7 +249,7 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
 
   return (
     <div className="flex flex-col" style={{ height: config.height ?? DEFAULT_HEIGHT }}>
-      {legendNode && (legendSlot ? createPortal(legendNode, legendSlot) : <div className="pb-2 text-[12.5px] text-[var(--mute)]">{legendNode}</div>)}
+      {legendNode && (legendSlot ? createPortal(legendNode, legendSlot) : <div className="pb-2 text-meta text-[var(--mute)]">{legendNode}</div>)}
       {status === 'empty' && <PanelEmptyState icon={ChartNoAxesColumn} message={message || 'No data for this selection'} />}
       {status === 'error' && <PanelErrorState message={message || "Couldn't load this chart"} />}
       {status === 'loading' && <PanelSkeleton shape={skeletonShape(config)} height="auto" label={`Loading ${config.title ?? 'chart'}`} className="min-h-0 flex-1" />}

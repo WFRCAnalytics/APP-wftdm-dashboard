@@ -30,52 +30,52 @@
   --sql-number: #b45309;
   --sql-comment: #5f6b7a;
   /* shadcn semantic roles — light */
-  --background: #e6eaf0;
-  --foreground: #0e131a;
-  --card: #ffffff;
-  --card-foreground: #0e131a;
-  --popover: #ffffff;
-  --popover-foreground: #0e131a;
+  --background: #f4f1ea;
+  --foreground: #24211c;
+  --card: #fdfcf9;
+  --card-foreground: #24211c;
+  --popover: #fdfcf9;
+  --popover-foreground: #24211c;
   --primary: #1b2a47;
   --primary-foreground: #ffffff;
-  --secondary: #f6f8fb;
-  --secondary-foreground: #0e131a;
-  --muted: #f6f8fb;
-  --muted-foreground: #586376;
-  --accent: #e8ecf1;
-  --accent-foreground: #0e131a;
+  --secondary: #f3efe7;
+  --secondary-foreground: #24211c;
+  --muted: #f3efe7;
+  --muted-foreground: #6a6458;
+  --accent: #ebe6dc;
+  --accent-foreground: #24211c;
   --destructive: #d13e3b;
   --destructive-foreground: #ffffff;
   --success: #167a4a;
   --success-foreground: #ffffff;
-  --border: #dbe1e9;
-  --input: #dbe1e9;
+  --border: #e2dccf;
+  --input: #e2dccf;
   --ring: #1b2a47;
   --radius: 0.625rem;
 
   /* shadcn sidebar roles — the redesign's floating navigation uses these */
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0e131a;
+  --sidebar: #fdfcf9;
+  --sidebar-foreground: #24211c;
   --sidebar-primary: #1b2a47;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e8ecf1;
-  --sidebar-accent-foreground: #0e131a;
-  --sidebar-border: #dbe1e9;
+  --sidebar-accent: #ebe6dc;
+  --sidebar-accent-foreground: #24211c;
+  --sidebar-border: #e2dccf;
   --sidebar-ring: #1b2a47;
 
   /* redesign roles — surfaces and text */
-  --bg: #e6eaf0;
-  --bg2: #eef1f6;
-  --surface: #ffffff;
-  --tile: #ffffff;
-  --tile-hi: #f6f8fb;
-  --ink: #0e131a;
-  --mute: #586376;
-  --line: #dbe1e9;
-  --grid: #e8ecf1;
-  --glass: rgba(255, 255, 255, 0.88);
-  --glass-line: rgba(14, 19, 26, 0.1);
-  --hi: rgba(255, 255, 255, 0.9);
+  --bg: #f4f1ea;
+  --bg2: #eeeae1;
+  --surface: #fdfcf9;
+  --tile: #fdfcf9;
+  --tile-hi: #f3efe7;
+  --ink: #24211c;
+  --mute: #6a6458;
+  --line: #e2dccf;
+  --grid: #ebe6dc;
+  --glass: rgba(253, 252, 249, 0.9);
+  --glass-line: rgba(36, 33, 28, 0.1);
+  --hi: rgba(255, 254, 251, 0.85);
 
   /* tab pills (Segmented, tabbed-page tabs, Graphic Walker's tabs): this ONE token is the track behind them. The selected
      pill is derived from existing tokens (see .pill-on below), so nothing else needs tuning. */
@@ -105,17 +105,17 @@
   --fail: #d13e3b;
 
   /* user colors (primary, secondary, tertiary) after light-mode adaptation */
-  --c-1: #2fa598;
-  --c-2: #c28940;
-  --c-3: #a781eb;
+  --c-1: #2ea295;
+  --c-2: #bf873e;
+  --c-3: #a47ee6;
   --brand: #1b2a47;
   --brand-text: #1b2a47;
-  --c-obs: #0e131a;
+  --c-obs: #24211c;
 
   /* categorical series colors derived from the three user colors: cat(0..7), see 01-visual-language.md §5.4 */
-  --chart-1: #2fa598;
-  --chart-2: #c28940;
-  --chart-3: #a781eb;
+  --chart-1: #2ea295;
+  --chart-2: #bf873e;
+  --chart-3: #a47ee6;
   --chart-4: #78976c;
   --chart-5: #b48596;
   --chart-6: #6b93c2;
@@ -129,10 +129,82 @@
 
   color-scheme: light;
 
-  /* typography — Schibsted Grotesk for text, DM Mono for numerals (self-hosted via @fontsource, imported in main.tsx) */
-  --font-body: "Schibsted Grotesk Variable", sans-serif;
-  --font-heading: "Schibsted Grotesk Variable", sans-serif;
-  --font-mono: "DM Mono", monospace;
+  /* typography — Hanken Grotesk for text and numbers, Mona Sans (expanded, see --heading-stretch) for headings, Red Hat Mono
+     for deltas, tooltips and SQL; all self-hosted via @fontsource, imported in main.tsx */
+  --font-body: "Hanken Grotesk Variable", sans-serif;
+  --font-heading: "Mona Sans Variable", sans-serif;
+  --font-mono: "Red Hat Mono Variable", monospace;
+  --heading-stretch: 112%;
+  --heading-weight: 650;
+
+  /* the type scale: every text size in the app is one of these steps (Tailwind text-caption ... text-kpi, tailwind.config.js) */
+  --text-caption: 11.5px; /* axis ticks, chips, counts, uppercase labels */
+  --text-meta: 12.5px; /* secondary lines, legends, notes, table and menu detail */
+  --text-body: 14px; /* running text, controls, navigation */
+  --text-title: 15px; /* tile and panel titles */
+  --text-section: 18px; /* dialog and settings section titles */
+  --text-page-compact: 21px; /* the page title once the header turns compact */
+  --text-page: clamp(26px, 2.6vw, 34px); /* page titles (Mona Sans expanded is wide, so smaller than before) */
+  --text-kpi: clamp(30px, 3vw, 42px); /* KPI values */
+
+  /* spacing: ONE unit, Tailwind's --spacing (0.25rem = 4px). Classes use its steps (p-3, gap-1.5, w-58); plain CSS writes
+     calc(var(--spacing) * N). Steps are half units at most (2px). */
+
+  /* the radius scale: every corner is one of these (Tailwind rounded-xs ... rounded-full) */
+  --radius-xs: 2px; /* swatches, bar ends */
+  --radius-base: 4px; /* small chips, inline code */
+  --radius-sm: 6px; /* inputs inside a control, menu items */
+  --radius-md: 8px; /* buttons, menus, popovers */
+  --radius-lg: var(--radius); /* cards and tiles (10px) */
+  --radius-xl: 12px; /* floating panels */
+  --radius-2xl: 16px; /* navigation buttons, large glass controls */
+  --radius-3xl: 24px; /* the floating rail and control bar */
+  --radius-full: 9999px; /* pills, dots */
+
+  /* blur behind glass surfaces */
+  --blur-glass: 20px; /* navigation, control bar, menus */
+  --blur-tip: 16px; /* tooltips and small floating labels */
+  --blur-scrim: 6px; /* the backdrop behind a dialog */
+
+  /* stroke widths: 1px hairlines are written as 1px; the stronger stroke of a swatch check box */
+  --stroke-strong: 1.5px;
+
+  /* the basemap thumbnails in Settings stand for a dark or a light map, whatever the app theme */
+  --map-thumb-dark-a: #2c3644;
+  --map-thumb-dark-b: #1a212b;
+  --map-thumb-dark-ink: #9fb0c4;
+  --map-thumb-light-a: #eef2f6;
+  --map-thumb-light-b: #d6dee8;
+  --map-thumb-light-ink: #5b6b80;
+
+  /* focus outlines */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* stacking layers, bottom to top (Tailwind z-raised ... z-tooltip). Numbers 1-9 inside one component are local order. */
+  --z-raised: 10; /* above its siblings inside the page */
+  --z-header: 30; /* the page header */
+  --z-float: 40; /* navigation rail, export menus, the assistant button */
+  --z-picker: 45; /* the scenario picker */
+  --z-drawer: 50; /* side panels and plain dialogs */
+  --z-modal: 60; /* Settings and other modal dialogs, with their scrim */
+  --z-menu: 70; /* menus, selects, popovers and tooltips: above any dialog that opens them */
+  --z-tooltip: 300; /* chart tooltips that follow the pointer */
+  --z-cover: 2147483647; /* the full-screen cover while an export renders */
+
+  /* letter spacing */
+  --tracking-tighter: -0.025em; /* page titles */
+  --tracking-tight: -0.015em; /* headings, KPI values */
+  --tracking-normal: 0em;
+  --tracking-wide: 0.02em; /* small column headers */
+  --tracking-wider: 0.06em; /* uppercase labels */
+
+  /* line height */
+  --leading-none: 1;
+  --leading-tight: 1.1; /* titles and KPI values */
+  --leading-snug: 1.3; /* compact rows */
+  --leading-normal: 1.45; /* body text */
+  --leading-relaxed: 1.6; /* long prose */
 
   /* elevation: tier 1 (tiles) and tier 2 (floating glass, modals). The older --shadow-* names stay for existing consumers. */
   --sh1: 0 1px 0 var(--hi) inset, 0 1px 2px rgba(20, 30, 45, 0.08), 0 12px 28px -16px rgba(20, 30, 45, 0.28);
@@ -142,15 +214,68 @@
   --shadow-sm: var(--shadow-ring), 0 1px 3px rgb(var(--shadow-color) / 0.12);
   --shadow-md: var(--sh1);
   --shadow-lg: var(--sh2);
+  /* the dimmed backdrop behind modal dialogs and the mobile navigation */
+  --scrim: rgba(5, 7, 10, 0.6);
+  /* the check mark drawn on a coloured swatch (scenario colour picks) */
+  --on-swatch: #04161a;
+  /* small named shadows (Tailwind shadow-hairline, shadow-inset-hi, shadow-inset-line, shadow-brand-mark) */
+  --shadow-hairline: 0 0 0 1px var(--line);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent); /* focus halo around an input */
+  --shadow-inset-hi: inset 0 1px 0 var(--hi);
+  --shadow-inset-line: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 15%, transparent);
+  --shadow-brand-mark: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 6px 14px -6px var(--brand);
 }
 
 body {
   font-family: var(--font-body);
   /* the prototype's base: 14px on a 1.45 line */
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.45;
   background: var(--background);
   color: var(--foreground);
+}
+
+/* Headings are drawn in Mona Sans expanded (--heading-stretch / --heading-weight). Only real headings: buttons, tabs and
+   navigation items also use font-heading but keep the normal width, so they do not take more room. */
+:is(h1, h2, h3, h4, h5, h6).font-heading,
+.dashboard-brand-title,
+.xb .xtitle h1 {
+  font-stretch: var(--heading-stretch);
+  font-weight: var(--heading-weight);
+}
+
+/* Concentric corners: a container's radius is its children's radius plus the inset between them, so nested corners stay
+   parallel. Each container below names the radius of the items inside it and its inset ONCE; the container's own corner is
+   derived. Inside it, items take `rounded-nested` and the padding that sets the inset takes `p-nest` / `px-nest` / `py-nest`. */
+@utility nest-menu {
+  /* menus, selects, comboboxes, export menus: items 8px, inset 6px, menu 14px */
+  --nest-radius: var(--radius-md);
+  --nest-inset: calc(var(--spacing) * 1.5);
+  border-radius: calc(var(--nest-radius) + var(--nest-inset));
+}
+@utility nest-panel {
+  /* Settings and other large panels: items 12px, inset 12px, panel 24px */
+  --nest-radius: var(--radius-xl);
+  --nest-inset: calc(var(--spacing) * 3);
+  border-radius: calc(var(--nest-radius) + var(--nest-inset));
+}
+@utility nest-rail {
+  /* the floating navigation rail: buttons 16px, inset 10px, rail 26px */
+  --nest-radius: var(--radius-2xl);
+  --nest-inset: calc(var(--spacing) * 2.5);
+  border-radius: calc(var(--nest-radius) + var(--nest-inset));
+}
+@utility rounded-nested {
+  border-radius: var(--nest-radius, var(--radius-md));
+}
+@utility p-nest {
+  padding: var(--nest-inset);
+}
+@utility px-nest {
+  padding-inline: var(--nest-inset);
+}
+@utility py-nest {
+  padding-block: var(--nest-inset);
 }
 
 /* The one allowed gradient: a neutral, subtle light behind the page. Never an accent-colored gradient. */
@@ -183,8 +308,8 @@ body::before {
 /* Floating glass tier (navigation, control bar, picker, tooltip). Use together with a radius utility. */
 .glass {
   background: var(--glass);
-  backdrop-filter: blur(20px) saturate(1.3);
-  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(var(--blur-glass)) saturate(1.3);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.3);
   border: 1px solid var(--glass-line);
   box-shadow: var(--sh2);
 }
@@ -323,48 +448,48 @@ body::before {
   --sql-number: #fcd34d;
   --sql-comment: #9aa7b8;
   /* shadcn semantic roles — dark */
-  --background: #090c11;
-  --foreground: #eef1f5;
-  --card: #141922;
-  --card-foreground: #eef1f5;
-  --popover: #151a23;
-  --popover-foreground: #eef1f5;
-  --primary: #c9d6f2;
-  --primary-foreground: #0e131c;
-  --secondary: #1a202b;
-  --secondary-foreground: #eef1f5;
-  --muted: #1a202b;
-  --muted-foreground: #8f99a9;
-  --accent: #222a36;
-  --accent-foreground: #eef1f5;
+  --background: #1c1b19;
+  --foreground: #edece8;
+  --card: #252421;
+  --card-foreground: #edece8;
+  --popover: #272623;
+  --popover-foreground: #edece8;
+  --primary: #a3bde4;
+  --primary-foreground: #15181d;
+  --secondary: #2e2d2a;
+  --secondary-foreground: #edece8;
+  --muted: #2e2d2a;
+  --muted-foreground: #aaa8a1;
+  --accent: #34332f;
+  --accent-foreground: #edece8;
   --destructive: #f36b68;
   --destructive-foreground: #ffffff;
   --success: #41c98f;
   --success-foreground: #0e131c;
-  --border: #ffffff17;
+  --border: #3a3934;
   --input: #ffffff1f;
-  --ring: #c9d6f2;
+  --ring: #a3bde4;
 
-  --sidebar: #141922;
-  --sidebar-foreground: #eef1f5;
-  --sidebar-primary: #c9d6f2;
-  --sidebar-primary-foreground: #0e131c;
-  --sidebar-accent: #222a36;
-  --sidebar-accent-foreground: #eef1f5;
-  --sidebar-border: #ffffff17;
-  --sidebar-ring: #c9d6f2;
+  --sidebar: #252421;
+  --sidebar-foreground: #edece8;
+  --sidebar-primary: #a3bde4;
+  --sidebar-primary-foreground: #15181d;
+  --sidebar-accent: #34332f;
+  --sidebar-accent-foreground: #edece8;
+  --sidebar-border: #3a3934;
+  --sidebar-ring: #a3bde4;
 
   /* redesign roles — dark */
-  --bg: #090c11;
-  --bg2: #0e1218;
-  --surface: #151a23;
-  --tile: #141922;
-  --tile-hi: #1a202b;
-  --ink: #eef1f5;
-  --mute: #8f99a9;
-  --line: #272f3c;
-  --grid: #1f2632;
-  --glass: rgba(18, 23, 31, 0.84);
+  --bg: #1c1b19;
+  --bg2: #201f1d;
+  --surface: #272623;
+  --tile: #252421;
+  --tile-hi: #2e2d2a;
+  --ink: #edece8;
+  --mute: #aaa8a1;
+  --line: #3a3934;
+  --grid: #302f2b;
+  --glass: rgba(37, 36, 33, 0.86);
   --glass-line: rgba(255, 255, 255, 0.09);
   --hi: rgba(255, 255, 255, 0.06);
 
@@ -378,12 +503,12 @@ body::before {
   --c-1: #69beb5;
   --c-2: #ffc984;
   --c-3: #caacff;
-  --brand: #c9d6f2;
+  --brand: #a3bde4;
   --tag-hue: color-mix(in srgb, var(--brand) 55%, #4f7bd9);
   --tag-neutral-bg: color-mix(in srgb, var(--tag-hue) 20%, transparent);
   --tag-accent-bg: color-mix(in srgb, var(--tag-hue) 30%, transparent);
-  --brand-text: #c9d6f2;
-  --c-obs: #eef1f5;
+  --brand-text: #a9c2e8;
+  --c-obs: #edece8;
 
   --chart-1: #69beb5;
   --chart-2: #ffc984;

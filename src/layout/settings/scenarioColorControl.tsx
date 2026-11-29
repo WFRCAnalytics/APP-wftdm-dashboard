@@ -20,7 +20,7 @@ export function ScenarioColorControl({ scenario }: { scenario: Scenario }) {
       onReset={scenario.colorOverride ? () => appState.clearColorOverride(scenario.name) : undefined}
       label={`Color for ${scenario.name}`}
       testId={`scenario-color-swatch-${scenario.name}`}
-      swatchClassName="h-[30px] w-[30px] shrink-0 rounded-full border-2 border-[var(--surface)] shadow-[0_0_0_1px_var(--line)]"
+      swatchClassName="h-7.5 w-7.5 shrink-0 rounded-full border-2 border-[var(--surface)] shadow-hairline"
     />
   )
 }

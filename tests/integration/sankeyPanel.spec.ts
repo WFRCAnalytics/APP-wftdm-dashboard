@@ -1,5 +1,7 @@
 import { test, expect, type Page } from './_testTab'
 import type { WftdmDebugHook } from '../../src/main.tsx'
+// the light --chart-1..8 tokens, the same list as panels/chartColor.ts CATEGORY_FALLBACK_HEX
+import { CATEGORY_FALLBACK_HEX as FALLBACK_TOKEN_HEX } from '../../src/panels/chartColor'
 
 declare global {
   interface Window {
@@ -92,7 +94,6 @@ const REAL_TABLEAU10 = [
 // disambiguation from the retired chart panel's separate, still out-of-scope
 // palette) — these are tokens.css's real LIGHT-mode --chart-1..4 hex
 // values (Playwright's default colorScheme is 'light', unset here).
-const FALLBACK_TOKEN_HEX = ['#2fa598', '#c28940', '#a781eb', '#78976c', '#b48596', '#6b93c2', '#237c72', '#926730']
 
 const REAL_SANKEY_TITLE = 'Trip Purpose to Mode Flow'
 const FALLBACK_SANKEY_TITLE = 'Trip Purpose to Mode Flow (No Color Scheme)'

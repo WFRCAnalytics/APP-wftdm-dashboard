@@ -26,7 +26,7 @@ const kind: ChartKind = {
 
     const cell = (c: TableCell, ref: number | null): HTMLElement => {
       const td = document.createElement('td')
-      td.style.cssText = 'padding:8px;border-bottom:1px solid var(--grid);text-align:right;font:13px var(--font-mono);white-space:nowrap'
+      td.style.cssText = 'padding:calc(var(--spacing) * 2);border-bottom:1px solid var(--grid);text-align:right;font:var(--text-meta) var(--font-body);font-variant-numeric:tabular-nums;white-space:nowrap'
       if (ref === null) {
         td.textContent = `${f1(c.val)}%`
         return td
@@ -40,13 +40,13 @@ const kind: ChartKind = {
           // the gap is a pill like the calibration table's: a status colour and dot against observed data, neutral against a scenario
           const st = observed ? gapStatus(c.gap) : null
           side.textContent = signed(c.gap, 1, '', { always: true })
-          side.style.cssText = `margin-left:8px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:2px 9px 2px 7px;border-radius:999px;${
+          side.style.cssText = `margin-left:calc(var(--spacing) * 2);display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);font-size:var(--text-meta);padding:calc(var(--spacing) * 0.5) calc(var(--spacing) * 2) calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);border-radius:var(--radius-full);${
             st ? `color:${status[st]};background:color-mix(in srgb, ${status[st]} 14%, transparent)` : 'color:var(--tag-neutral-fg);background:var(--tag-neutral-bg)'
           }`
           if (st) {
             side.dataset.status = st
             const dot = document.createElement('i')
-            dot.style.cssText = 'width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block'
+            dot.style.cssText = 'width:calc(var(--spacing) * 1.5);height:calc(var(--spacing) * 1.5);border-radius:50%;background:currentColor;display:inline-block'
             side.prepend(dot)
           }
         }
@@ -62,7 +62,7 @@ const kind: ChartKind = {
     const wrap = document.createElement('div')
     wrap.style.cssText = 'overflow:auto;height:100%'
     const table = document.createElement('table')
-    table.style.cssText = 'width:100%;border-collapse:collapse;font-size:13px'
+    table.style.cssText = 'width:100%;border-collapse:collapse;font-size:var(--text-meta)'
     table.setAttribute('aria-label', `Mode share by scenario, ${env.year}`)
     const head = document.createElement('tr')
     const heads: { text: string; color?: string; num: boolean }[] = [
@@ -73,10 +73,10 @@ const kind: ChartKind = {
     for (const h of heads) {
       const th = document.createElement('th')
       th.scope = 'col'
-      th.style.cssText = `font-weight:500;color:var(--mute);text-align:${h.num ? 'right' : 'left'};font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--tile);z-index:2`
+      th.style.cssText = `font-weight:500;color:var(--mute);text-align:${h.num ? 'right' : 'left'};font-size:var(--text-meta);padding:calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--tile);z-index:2`
       if (h.color) {
         const dot = document.createElement('i')
-        dot.style.cssText = `display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:${h.color}`
+        dot.style.cssText = `display:inline-block;width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2);border-radius:50%;margin-right:calc(var(--spacing) * 1.5);background:${h.color}`
         th.append(dot)
       }
       th.append(h.text)
@@ -90,7 +90,7 @@ const kind: ChartKind = {
       const th = document.createElement('th')
       th.scope = 'row'
       th.textContent = mode
-      th.style.cssText = 'padding:8px;border-bottom:1px solid var(--grid);text-align:left;font-weight:400;color:var(--ink)'
+      th.style.cssText = 'padding:calc(var(--spacing) * 2);border-bottom:1px solid var(--grid);text-align:left;font-weight:400;color:var(--ink)'
       tr.append(th)
       if (refShare) tr.append(cell({ val: refShare[j], main: refShare[j], gap: null }, null))
       for (const c of cols) tr.append(cell(tableCell(c.share[j], c.ref ? c.ref[j] : null, m), c.ref ? c.ref[j] : null))

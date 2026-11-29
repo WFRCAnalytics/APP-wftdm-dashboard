@@ -179,7 +179,7 @@ export function usePanelExpandHost(
           // header-to-content separation (components/ui/card.tsx), since
           // DialogTitle here isn't wrapped in its own padded header box
           // the way CardHeader is.
-          className="flex h-[min(88vh,100%)] w-[min(1400px,94vw)] max-w-[1400px] flex-col gap-3 rounded-[24px] border-[var(--glass-line)] bg-[var(--surface)] p-5"
+          className="flex h-[min(88vh,100%)] w-[min(--spacing(350),94vw)] max-w-350 flex-col gap-3 rounded-3xl border-[var(--glass-line)] bg-[var(--surface)] p-5"
           onCloseAutoFocus={(event) => {
             event.preventDefault()
             triggerRef.current?.focus()

@@ -23,7 +23,7 @@ const kind: ChartKind = {
     for (const x of series) head.append(h('th', { style: `${TH};${sticky};text-align:right` }, x.s.label))
     const body = h('tbody')
     SUBMODELS.forEach((d, i) => {
-      const tr = h('tr', {}, h('td', { style: TD }, d.name, h('div', { style: 'color:var(--mute);font-size:12px' }, d.measure)))
+      const tr = h('tr', {}, h('td', { style: TD }, d.name, h('div', { style: 'color:var(--mute);font-size:var(--text-meta)' }, d.measure)))
       for (const x of series) {
         const st = status(x.e[i])
         tr.append(
@@ -34,9 +34,9 @@ const kind: ChartKind = {
               'span',
               {
                 'data-status': st,
-                style: `position:relative;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:2px 9px 2px 7px;border-radius:999px;color:var(--${st});background:color-mix(in srgb, var(--${st}) ${st === 'ok' ? 13 : 14}%, transparent)`,
+                style: `position:relative;display:inline-flex;align-items:center;gap:calc(var(--spacing) * 1.5);font-size:var(--text-meta);padding:calc(var(--spacing) * 0.5) calc(var(--spacing) * 2) calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);border-radius:var(--radius-full);color:var(--${st});background:color-mix(in srgb, var(--${st}) ${st === 'ok' ? 13 : 14}%, transparent)`,
               },
-              h('i', { style: 'width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block' }),
+              h('i', { style: 'width:calc(var(--spacing) * 1.5);height:calc(var(--spacing) * 1.5);border-radius:50%;background:currentColor;display:inline-block' }),
               `${f1(x.e[i])}%`,
               h('span', { style: 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)' }, ` ${STATUS_LABEL[st]}`),
             ),

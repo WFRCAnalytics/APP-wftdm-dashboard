@@ -39,17 +39,17 @@ export function HeroCalibration({ config }: { config: ValueBoxPanelConfig }) {
     }
   }, [focusRun])
 
-  if (!errors) return <p className="py-3 text-[13px] text-[var(--mute)]">No calibration data for this run</p>
+  if (!errors) return <p className="py-3 text-meta text-[var(--mute)]">No calibration data for this run</p>
   const statuses = errors.map((e) => calibrationStatus(e, tolerance))
   const ok = statuses.filter((s) => s === 'ok').length
   return (
     <div className="flex flex-col" data-testid="hero-calibration">
-      <div className="my-2 whitespace-nowrap font-mono text-[clamp(30px,3vw,42px)] font-medium leading-[1.1] tracking-[-0.04em] tabular-nums text-[var(--ink)]">
+      <div className="my-2 whitespace-nowrap font-body text-kpi font-semibold leading-tight tracking-tighter tabular-nums text-[var(--ink)]">
         {ok}
-        <i className="ml-[6px] font-body text-sm font-normal not-italic tracking-normal text-[var(--mute)]">of {errors.length}</i>
+        <i className="ml-1.5 font-body text-sm font-normal not-italic tracking-normal text-[var(--mute)]">of {errors.length}</i>
       </div>
       <div
-        className="mt-[2px] flex gap-1"
+        className="mt-0.5 flex gap-1"
         role="img"
         aria-label={`${ok} of ${errors.length} submodels within ${tolerance}%`}
         title={`submodels within ${tolerance}%`}
@@ -57,7 +57,7 @@ export function HeroCalibration({ config }: { config: ValueBoxPanelConfig }) {
         {statuses.map((s, i) => (
           <i
             key={i}
-            className="size-[14px] rounded-[5px]"
+            className="size-3.5 rounded"
             style={{ background: s === 'ok' ? 'var(--ok)' : s === 'warn' ? 'var(--warn)' : 'var(--fail)' }}
           />
         ))}

@@ -61,7 +61,7 @@ export function CategoryOrder({ fields, rows, order, onChange }: { fields: strin
         <button type="button" className="mini" onClick={() => byTotal(-1)}>Largest first</button>
         <button type="button" className="mini" onClick={() => byTotal(1)}>Smallest first</button>
       </div>
-      <ol style={{ listStyle: 'none', margin: 0, padding: 0, maxHeight: 220, overflowY: 'auto' }} aria-label={`Order of ${field}`}>
+      <ol style={{ listStyle: 'none', margin: 0, padding: 0, maxHeight: 'calc(var(--spacing) * 55)', overflowY: 'auto' }} aria-label={`Order of ${field}`}>
         {values.map((v, i) => (
           <li
             key={v}
@@ -70,7 +70,7 @@ export function CategoryOrder({ fields, rows, order, onChange }: { fields: strin
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => { e.preventDefault(); if (drag !== null) move(drag, i); setDrag(null) }}
             onDragEnd={() => setDrag(null)}
-            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '3px 4px', cursor: 'grab', opacity: drag === i ? 0.5 : 1 }}
+            style={{ display: 'flex', alignItems: 'center', gap: 'calc(var(--spacing) * 1.5)', padding: 'calc(var(--spacing) * 1) calc(var(--spacing) * 1)', cursor: 'grab', opacity: drag === i ? 0.5 : 1 }}
           >
             <span aria-hidden="true">⋮⋮</span>
             <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{v}</span>

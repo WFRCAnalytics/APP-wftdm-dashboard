@@ -102,7 +102,7 @@ export function chip(text: string, side: 'left' | 'right', swatch?: string): HTM
   el.className = `wfz-chip ${side}`
   if (swatch) {
     const dot = document.createElement('i')
-    dot.style.cssText = `width:9px;height:9px;border-radius:50%;flex:none;background:${swatch}`
+    dot.style.cssText = `width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2);border-radius:50%;flex:none;background:${swatch}`
     el.appendChild(dot)
   }
   const span = document.createElement('span')
