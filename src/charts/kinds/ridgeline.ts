@@ -46,6 +46,8 @@ const kind: ChartKind = {
     const ticks = [0, 5, 10, 15, 20, 25, 30]
 
     const svg = document.createElementNS(SVG_NS, 'svg')
+
+    svg.setAttribute('data-enter', 'draw') // its entrance (charts/lib/motion.ts)
     el.replaceChildren(svg)
     const root = select(svg).attr('width', w).attr('height', h).style('display', 'block').style('overflow', 'visible').style('font-family', t.font).style('font-size', `${t.fs}px`)
     root.append('g').selectAll('line').data(ticks).join('line').attr('x1', xs).attr('x2', xs).attr('y1', 0).attr('y2', chartBottom).attr('stroke', t.grid)

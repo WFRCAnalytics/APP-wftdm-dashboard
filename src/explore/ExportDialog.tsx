@@ -15,6 +15,7 @@ import { cardToSvg, downloadBlob, downloadCsv, fileName, svgToPng } from '@/serv
 import { describeChart } from '@/charts/builder/describe'
 import { exportFooter } from '@/state/exportState'
 import { getExplore, setExplore, type ChartTab } from '@/state/exploreState'
+import { settleMotion } from '@/charts/lib/motion'
 
 export function Modal({ title, onClose, children, wide, bare }: { title: string; onClose(): void; children: React.ReactNode; wide?: boolean; bare?: boolean }) {
   return createPortal(
@@ -36,6 +37,7 @@ export function Modal({ title, onClose, children, wide, bare }: { title: string;
  * and height (the .xb-export rules in explore.css); everything else is exported as it is. `done()` removes the copy.
  */
 function exportTarget(card: HTMLElement): { el: HTMLElement; done(): void } {
+  settleMotion(card) // a chart still growing or moving is exported as it ends
   if (!card.querySelector('.pvt-host')) return { el: card, done: () => undefined }
   const holder = document.createElement('div')
   holder.className = 'xb-export-holder'

@@ -2,6 +2,7 @@
 // (project-docs/redesign/10-toolbar-layout-export-proposal.md section D). Everything here reads what is already on
 // screen or in memory; nothing queries DuckDB or parses a file.
 import { addPngText } from '@/services/pngText'
+import { settleMotion } from '@/charts/lib/motion'
 
 export type ExportRow = Record<string, unknown>
 
@@ -363,6 +364,8 @@ export function readSvgText(svg: string): { title: string; description: string }
 
 /** The tile card as it looks on screen, as one standalone SVG document (controls and buttons left out). */
 export async function cardToSvg(card: HTMLElement, options: ImageOptions): Promise<{ svg: string; width: number; height: number }> {
+  // the export reads where each mark is on screen: a chart still growing or moving is brought to its end first
+  settleMotion(card)
   const origin = card.getBoundingClientRect()
   const pad = 12
   const maxChars = Math.max(30, Math.floor((origin.width - 12) / 6.4))

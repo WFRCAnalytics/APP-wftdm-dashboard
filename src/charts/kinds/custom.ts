@@ -9,6 +9,7 @@ import { fromConfig, type ChartSpec } from '@/charts/builder/spec'
 import type { HierState } from '@/charts/builder/hierarchyDraw'
 import { renderPivots, type PivotState } from '@/charts/builder/pivotDraw'
 import { renderChartSvg } from '@/charts/builder/svg'
+import { enterModeForMark } from '@/charts/lib/motion'
 import { describeTable, viewName } from '@/explore/relations'
 import { buildSql, emptyModel, planQuery, relationColumns } from '@/explore/sql/queryModel'
 import { runUserSql, type UserQueryResult } from '@/explore/sql/runUserSql'
@@ -55,7 +56,9 @@ const kind: ChartKind = {
       el.replaceChildren(renderPivots(model.tables, (st.pivot ??= {})))
       return { label: x.spec.text.title.t || 'Custom table' }
     }
-    el.replaceChildren(renderChartSvg(model, env.width, env.height, env.theme.ink, { theme: env.theme, state: env.state as HierState }))
+    const svg = renderChartSvg(model, env.width, env.height, env.theme.ink, { theme: env.theme, state: env.state as HierState })
+    svg.setAttribute('data-enter', enterModeForMark(x.spec.mark)) // its entrance (charts/lib/motion.ts)
+    el.replaceChildren(svg)
     const items = model.legend.flatMap((g) =>
       g.items.filter((i) => i.label).map((i) => ({ label: i.label, color: /^(#|rgb|var)/.test(i.fill) ? i.fill : i.stroke !== 'none' ? i.stroke : undefined, dash: i.dash ? true : undefined })),
     )

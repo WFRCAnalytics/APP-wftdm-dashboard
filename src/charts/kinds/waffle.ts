@@ -39,6 +39,8 @@ const kind: ChartKind = {
     const hhLabel = `${Math.round(households / 1000)}k`
 
     const svg = document.createElementNS(SVG_NS, 'svg')
+
+    svg.setAttribute('data-enter', 'cells') // its entrance (charts/lib/motion.ts)
     el.replaceChildren(svg)
     const root = select(svg).attr('width', w).attr('height', h).style('display', 'block').style('overflow', 'visible').style('font-family', t.font).style('font-size', `${t.fs}px`)
     const gg = root.append('g').attr('transform', `translate(${lay.ox},${lay.oy})`)
