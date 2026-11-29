@@ -25,6 +25,8 @@
 // Timing comes from tokens.css: --chart-motion-duration, --chart-motion-ease, --chart-motion-update-ease, --chart-motion-stagger,
 // --chart-fade-duration.
 
+import { cssTime } from '@/lib/cssTime'
+
 type Mode = 'off' | 'fade' | 'full'
 
 /** How a chart enters. Plot charts are read from their own mark groups; anything else says so with `data-enter` on its svg. */
@@ -89,10 +91,8 @@ interface Timing {
 
 function timing(): Timing {
   const css = getComputedStyle(document.documentElement)
-  const ms = (name: string, fallback: number) => {
-    const v = parseFloat(css.getPropertyValue(name))
-    return Number.isFinite(v) ? v : fallback
-  }
+  // never parseFloat: the production build writes 600ms as .6s
+  const ms = (name: string, fallback: number) => cssTime(css.getPropertyValue(name), fallback)
   return {
     duration: ms('--chart-motion-duration', 600),
     ease: css.getPropertyValue('--chart-motion-ease').trim() || 'ease-out',
