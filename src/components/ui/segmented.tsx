@@ -40,7 +40,13 @@ export function Segmented({ label, options, value, onChange, size = 'md', fill =
     <div
       role="group"
       aria-label={label}
-      className={cn('pill-track inline-flex items-stretch rounded-full', size === 'lg' ? 'p-1' : 'p-0.5', rail && (stacked ? 'flex w-full flex-col items-stretch rounded-2xl' : 'flex w-full'), fill && 'flex w-full', className)}
+      className={cn(
+        'pill-track inline-flex items-stretch',
+        // stacked, the track is a rounded box whose corners are the options' corners plus the inset (nest-track)
+        stacked ? cn('flex w-full flex-col p-nest', size === 'lg' ? 'nest-track-lg' : 'nest-track') : cn('rounded-full', size === 'lg' ? 'p-1' : 'p-0.5', rail && 'flex w-full'),
+        fill && 'flex w-full',
+        className,
+      )}
     >
       {options.map((o) => {
         const pressed = o.id === value
@@ -59,7 +65,8 @@ export function Segmented({ label, options, value, onChange, size = 'md', fill =
               o.icon && 'inline-flex items-center justify-center',
               fill && 'flex flex-1 items-center justify-center',
               size === 'lg' ? 'px-3 py-1 text-sm' : 'px-2.5 py-1 text-meta',
-              'whitespace-nowrap rounded-full font-body leading-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] disabled:opacity-40',
+              stacked ? 'rounded-nested' : 'rounded-full',
+              'whitespace-nowrap font-body leading-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] disabled:opacity-40',
               pressed
                 ? 'pill-on'
                 : 'pill-off',

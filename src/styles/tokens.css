@@ -265,6 +265,17 @@ body {
   --nest-inset: calc(var(--spacing) * 2.5);
   border-radius: calc(var(--nest-radius) + var(--nest-inset));
 }
+@utility nest-track {
+  /* a segmented control stacked one option per line: options 12px, inset 2px, track 14px */
+  --nest-radius: var(--radius-xl);
+  --nest-inset: calc(var(--spacing) * 0.5);
+  border-radius: calc(var(--nest-radius) + var(--nest-inset));
+}
+@utility nest-track-lg {
+  --nest-radius: var(--radius-xl);
+  --nest-inset: var(--spacing);
+  border-radius: calc(var(--nest-radius) + var(--nest-inset));
+}
 @utility rounded-nested {
   border-radius: var(--nest-radius, var(--radius-md));
 }

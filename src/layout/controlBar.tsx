@@ -48,7 +48,7 @@ function CompareToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) 
       >
         <span
           className={cn(
-            'absolute left-0.5 top-0.5 size-3.5 rounded-full transition-transform',
+            'absolute left-0.5 top-0.5 size-4 rounded-full transition-transform',
             on ? 'translate-x-3.5 bg-[var(--primary-foreground)]' : 'bg-[var(--ink)]',
           )}
         />

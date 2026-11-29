@@ -79,9 +79,13 @@ own corner. Inside it, items take `rounded-nested` and the padding that makes th
 | `nest-menu` | `--radius-md` 8px | 6px | 14px | Select, DropdownMenu, combobox, tile and page export menus |
 | `nest-panel` | `--radius-xl` 12px | 12px | 24px | Settings dialog (tab list) |
 | `nest-rail` | `--radius-2xl` 16px | 10px | 26px | floating navigation rail and its buttons |
+| `nest-track` / `nest-track-lg` | `--radius-xl` 12px | 2px / 4px | 14px / 16px | a Segmented control stacked one option per line |
 
 A new menu-like or panel-like container reuses one of these; a genuinely new nesting adds one `nest-*` utility. Pills inside
-pill tracks are `rounded-full` inside `rounded-full`, which is concentric already.
+pill tracks are `rounded-full` inside `rounded-full`, which is concentric only when the inset is the same on every side: a knob,
+tag or dot at a pill's end sits as far from the end as from the top and bottom (border included). Pick the padding from the
+heights: `(outer height - inner height) / 2 - border`. Switch thumbs (`switch.tsx`, the Compare toggle in `controlBar.tsx`)
+are 2px from the track on every side in both states; scenario-list tags are `h-5` so the chip's end padding can match.
 
 ## Letter spacing and line height
 
