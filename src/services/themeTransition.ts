@@ -2,8 +2,9 @@
 // focused control when switched from the keyboard; the middle of the screen when the OS preference changes).
 //
 // Built on the View Transitions API: the browser snapshots the page, the class flips, and the new page is revealed through a
-// growing circular clip. Where the API is missing, or the viewer asks for reduced motion, the theme flips at once as before.
-// Timing comes from tokens.css (--theme-wave-duration, --theme-wave-ease).
+// growing circular clip. A viewer who asks for reduced motion (on Windows: Animation effects off) gets a short cross-fade with
+// nothing moving instead; where the API is missing the theme flips at once.
+// Timing comes from tokens.css (--theme-wave-duration, --theme-wave-ease, --theme-fade-duration).
 
 type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> }
@@ -34,7 +35,7 @@ function origin(): { x: number; y: number } {
 export function withThemeWave(update: () => void): void {
   const doc = document as ViewTransitionDocument
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  if (!doc.startViewTransition || reduced || document.visibilityState !== 'visible') {
+  if (!doc.startViewTransition || document.visibilityState !== 'visible') {
     update()
     return
   }
@@ -47,11 +48,13 @@ export function withThemeWave(update: () => void): void {
   t.ready
     .then(() => {
       const css = getComputedStyle(root)
+      const ms = (name: string) => parseFloat(css.getPropertyValue(name)) || 0
       root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        // reduced motion: the new theme fades in where it stands; otherwise it spreads as a circle
+        reduced ? { opacity: [0, 1] } : { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
         {
-          duration: parseFloat(css.getPropertyValue('--theme-wave-duration')) || 0,
-          easing: css.getPropertyValue('--theme-wave-ease').trim() || 'ease-in-out',
+          duration: ms(reduced ? '--theme-fade-duration' : '--theme-wave-duration'),
+          easing: reduced ? 'ease-out' : css.getPropertyValue('--theme-wave-ease').trim() || 'ease-in-out',
           pseudoElement: '::view-transition-new(root)',
         },
       )

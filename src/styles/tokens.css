@@ -181,6 +181,7 @@
   /* the theme switch's wave (services/themeTransition.ts) */
   --theme-wave-duration: 700ms;
   --theme-wave-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --theme-fade-duration: 220ms; /* the same switch under reduced motion: a cross-fade, nothing moves */
   --focus-width: 2px;
   --focus-offset: 2px;
 
