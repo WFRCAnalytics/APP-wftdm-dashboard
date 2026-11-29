@@ -155,6 +155,11 @@ chart backgrounds hard-coded white, dialog text inheriting browser black because
 native form controls without `color-scheme`, SVG text with no `fill`, a check icon painted muted grey on the accent circle
 (an item's icon rule overriding the indicator's colour).
 
+Switching theme plays a wave: the new theme is revealed by a circle growing from where the viewer switched it
+(`services/themeTransition.ts`, View Transitions API, called from `services/theme.ts#startThemeSync`; timing from
+`--theme-wave-duration` / `--theme-wave-ease`). It is skipped under reduced motion or without the API. Code that flips the
+`dark` class itself for a moment (the export background swap) does not go through it and must not.
+
 ## Skeletons
 
 Every panel's loading placeholder is `panels/PanelSkeleton.tsx`, a silhouette chosen by `panels/skeleton.ts#skeletonShape`

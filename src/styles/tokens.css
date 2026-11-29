@@ -178,6 +178,9 @@
   --map-thumb-light-ink: #5b6b80;
 
   /* focus outlines */
+  /* the theme switch's wave (services/themeTransition.ts) */
+  --theme-wave-duration: 700ms;
+  --theme-wave-ease: cubic-bezier(0.65, 0, 0.35, 1);
   --focus-width: 2px;
   --focus-offset: 2px;
 
@@ -368,6 +371,16 @@ body::before {
 .scroll-frame:has(> [data-scroll-bottom]) {
   border-bottom-color: var(--line);
 }
+/* The theme wave: the browser's own cross-fade is switched off, and the new theme is revealed by a growing circle (JS) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-frame {
     transition: none;
