@@ -41,7 +41,7 @@ const kind: ChartKind = {
 
     const ch = chordDirected().padAngle(0.04).sortSubgroups(descending)(m)
     el.replaceChildren()
-    const svg = select(el).append('svg').attr('width', w).attr('height', h).style('display', 'block').style('overflow', 'visible').style('font-family', t.font).style('font-size', '12px')
+    const svg = select(el).append('svg').attr('data-enter', 'radial').attr('width', w).attr('height', h).style('display', 'block').style('overflow', 'visible').style('font-family', t.font).style('font-size', '12px')
     const gg = svg.append('g').attr('transform', `translate(${w / 2},${h / 2})`)
 
     const rib = gg

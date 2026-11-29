@@ -56,7 +56,7 @@ const kind: ChartKind = {
     const colors = series.map((x) => (multi ? x.s.color : t.tokens.c1))
     const rings = [1, 2, 3].map((q) => (max * q) / 3)
 
-    const svg = select(document.createElementNS(NS, 'svg'))
+    const svg = select(document.createElementNS(NS, 'svg')).attr('data-enter', 'radial').attr('data-cx', cx).attr('data-cy', cy)
       .attr('width', w)
       .attr('height', h)
       .attr('viewBox', `0 0 ${w} ${h}`)

@@ -54,7 +54,7 @@ const kind: ChartKind = {
     const multi = series.length > 1
     const colors = series.map((x) => (multi ? x.s.color : t.tokens.c1))
 
-    const svg = select(document.createElementNS(NS, 'svg'))
+    const svg = select(document.createElementNS(NS, 'svg')).attr('data-enter', 'radial').attr('data-cx', cx).attr('data-cy', cy)
       .attr('width', w)
       .attr('height', h)
       .attr('viewBox', `0 0 ${w} ${h}`)

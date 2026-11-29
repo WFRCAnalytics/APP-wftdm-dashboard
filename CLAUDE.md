@@ -673,6 +673,10 @@ before touching charts).
 - **Ranked by metric** (`rank-bars`): each scenario's full name sits above its bar across the chart's width (cut with an ellipsis only
   when longer than the chart), not in a left axis.
 - Dial KPIs: a hero `valuebox` with `ring: {}` draws its value (a `max` is picked automatically unless given) on a half-circle dial with a tick at the reference. Mode share has a `mode-radar` view, trips by purpose a `purpose-radar` view and purpose to mode a `purpose-chord` view; all three read tables the real demo publishes.
+- **Chart motion** (`charts/lib/motion.ts`, called from `ChartPanel` and Explore's `ChartTabView`): a chart enters once when on screen
+  (bars grow from the baseline, lines draw, radial charts open, labels fade in last); a data change moves each mark from its old place to
+  its new one; resize, theme and hover never animate; reduced motion fades. A hand-drawn kind sets `data-enter` on its svg. Charts are
+  still under Playwright unless a spec sets `<html data-chart-motion="on">`. Exports call `settleMotion` first.
 - New D3 submodules (no new chart library): d3-selection/scale/array/chord/zoom/format/interpolate/transition.
 
 ## AI assistant (`064-ai-chat-assistant`)

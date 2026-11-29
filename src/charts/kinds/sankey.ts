@@ -70,6 +70,7 @@ const kind: ChartKind = {
     el.replaceChildren()
     const svg = select(el)
       .append('svg')
+      .attr('data-enter', 'flow')
       .attr('width', w)
       .attr('height', h)
       .style('display', 'block')

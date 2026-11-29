@@ -182,6 +182,12 @@
   --theme-wave-duration: 700ms;
   --theme-wave-ease: cubic-bezier(0.65, 0, 0.35, 1);
   --theme-fade-duration: 220ms; /* the same switch under reduced motion: a cross-fade, nothing moves */
+  /* charts appearing and changing (charts/lib/motion.ts): marks grow, draw or open in 0.6s; a change moves them in the same time */
+  --chart-motion-duration: 600ms;
+  --chart-motion-ease: cubic-bezier(0.33, 1, 0.68, 1); /* ease-out (cubic): fast start, settles into place */
+  --chart-motion-update-ease: cubic-bezier(0.65, 0, 0.35, 1); /* slow in, slow out: a mark that moves is easy to follow */
+  --chart-motion-stagger: 120ms; /* the most a sweep across the chart delays its last mark */
+  --chart-fade-duration: 220ms; /* reduced motion: the chart fades in, nothing moves */
   --focus-width: 2px;
   --focus-offset: 2px;
 

@@ -38,6 +38,7 @@ const kind: ChartKind = {
     el.replaceChildren()
     const svg = select(el)
       .append('svg')
+      .attr('data-enter', 'radial')
       .attr('width', w)
       .attr('height', h)
       .style('display', 'block')
@@ -49,6 +50,7 @@ const kind: ChartKind = {
     const R = size / 2 - 4
     const cx = wide ? size / 2 + 4 : w / 2
     const cy = h / 2
+    svg.attr('data-cx', cx).attr('data-cy', cy) // the centre its entrance opens from
     const gg = svg.append('g').attr('transform', `translate(${cx},${cy})`)
     const slices = d3pie<number>().sort(null).value((d) => d)(vals)
     const arcGen = d3arc<(typeof slices)[number]>().innerRadius(R * 0.64).outerRadius(R).padAngle(0.012).cornerRadius(5)

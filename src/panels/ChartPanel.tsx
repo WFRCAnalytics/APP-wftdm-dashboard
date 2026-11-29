@@ -7,6 +7,7 @@ import { ChartNoAxesColumn } from 'lucide-react'
 import { ChartLegend } from '@/charts/ChartLegend'
 import { loadChartData } from '@/charts/dataCache'
 import { facetChannel } from '@/charts/lib/facetSync'
+import { captureScene, isEntering, playEntrance, playUpdate, stopMotion, type Scene } from '@/charts/lib/motion'
 import { loadKind } from '@/charts/kinds'
 import { buildChartPlan, runsToLoad } from '@/charts/plan'
 import { readChartTheme } from '@/charts/theme'
@@ -63,6 +64,9 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
   const [message, setMessage] = useState<string>('')
   const [legend, setLegend] = useState<LegendSpec | undefined>()
   const [tick, setTick] = useState(0)
+  // chart motion (charts/lib/motion.ts): what was last drawn, and its marks, to move them from when the data changes
+  const drawnRef = useRef<{ data: unknown; tick: number } | null>(null)
+  const sceneRef = useRef<Scene | null>(null)
 
   const plan = useMemo(() => {
     const manifest = viewManifest()
@@ -147,6 +151,14 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
     [kind],
   )
 
+  // motion stops only when the panel goes away: a redraw decides for itself (an entrance still playing plays again)
+  useEffect(() => {
+    const el = containerRef.current
+    return () => {
+      if (el) stopMotion(el)
+    }
+  }, [])
+
   // Draw, and redraw on resize, theme or data change.
   useEffect(() => {
     const el = containerRef.current
@@ -164,6 +176,11 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
       dispose?.()
       dispose = undefined
       tooltip.hide()
+      // the entrance plays once (again if the chart is redrawn while it plays); a change of data (or the kind's own state) moves
+      // the marks; a resize or theme switch just redraws
+      const drawn = drawnRef.current
+      const motion = !drawn || isEntering(el) ? 'enter' : drawn.data !== data || drawn.tick !== tick ? 'update' : null
+      stopMotion(el)
       const env: ChartEnv = {
         ...data.plan,
         width,
@@ -181,6 +198,11 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
       try {
         const result = kind.draw(el, env)
         dispose = result?.dispose
+        drawnRef.current = { data, tick }
+        const before = sceneRef.current
+        sceneRef.current = captureScene(el)
+        if (motion === 'enter') playEntrance(el)
+        else if (motion === 'update') playUpdate(el, before ?? [], sceneRef.current)
         setLegend(result?.legend)
         if (result?.label) el.setAttribute('aria-label', result.label)
       } catch (err) {

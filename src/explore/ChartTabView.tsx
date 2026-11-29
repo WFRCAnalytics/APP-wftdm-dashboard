@@ -1,7 +1,7 @@
 // 065-chart-builder: one visualization tab. Fields on the left (search, type filters, grouped by name prefix when there are many),
 // the chart card in the middle (a single row of encoding shelves over a chart that fills the remaining height), and the settings
 // rail on the right (Chart, Style, Axes, Filter). Drag a field onto a shelf, or select it and press the shelf (keyboard path).
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeftRight, ChevronRight, Download, GripVertical, Maximize2, Minimize2, Plus, X } from 'lucide-react'
 import { exact } from '@/charts/lib/format'
 import { chainEntries, chainIndex, chainOrder, closeGap, dropZone, insertIntoChain, removeFromChain, reorderInChain, type Box, type Side } from '@/charts/builder/chainOps'
@@ -19,6 +19,7 @@ import {
 import { drawHierarchy, type HierState } from '@/charts/builder/hierarchyDraw'
 import { renderPivots, type PivotState } from '@/charts/builder/pivotDraw'
 import { readChartTheme } from '@/charts/theme'
+import { captureScene, enterModeForMark, isEntering, playEntrance, playUpdate, stopMotion, type Scene } from '@/charts/lib/motion'
 import type { ChartTheme } from '@/charts/types'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/ui/segmented'
@@ -173,7 +174,7 @@ function FieldsPanel({ tab, s, data }: { tab: ChartTab; s: ExploreState; data: C
 
 // ---------------------------------------------------------------------------------------------------------------- the chart
 
-function Plot({ model, hot, size, theme }: { model: DrawnChart; hot: string | null; size: { w: number; h: number }; theme: ChartTheme }) {
+function Plot({ model, hot, size, theme, mark, motionKey }: { model: DrawnChart; hot: string | null; size: { w: number; h: number }; theme: ChartTheme; mark: string; motionKey: unknown }) {
   void hot
   // Treemap and sunburst are drawn as zoomable hierarchies (click a group to open it). Which group is open outlives a redraw.
   const host = useRef<HTMLDivElement>(null)
@@ -181,11 +182,31 @@ function Plot({ model, hot, size, theme }: { model: DrawnChart; hot: string | nu
   const hierarchical = !!(model.trees || model.sankeys)
   const pivot = useRef<PivotState>({})
   const pivoted = !!model.tables
-  useEffect(() => {
+  // a layout effect, so the chart is in place before the motion effect below reads it
+  useLayoutEffect(() => {
     if (!host.current || !(hierarchical || pivoted)) return
     host.current.replaceChildren(model.tables ? renderPivots(model.tables, pivot.current, getExploreOptions().limits.pivotRows) : drawHierarchy(model, theme, open.current))
     return () => tooltip.hide()
   }, [model, theme, hierarchical, pivoted])
+  // Chart motion (charts/lib/motion.ts), as on the dashboard: the chart enters once; when its data or settings change (motionKey)
+  // the marks move to their new places; a resize, a theme switch or a hover highlight redraws without motion.
+  const svgRef = useRef<SVGSVGElement>(null)
+  const drawnKey = useRef<{ key: unknown } | null>(null)
+  const scene = useRef<Scene | null>(null)
+  useLayoutEffect(() => {
+    const root = svgRef.current ?? host.current
+    if (!root) return
+    root.querySelector('svg')?.setAttribute('data-enter', enterModeForMark(mark))
+    const first = !drawnKey.current || isEntering(root)
+    const changed = !first && drawnKey.current!.key !== motionKey
+    drawnKey.current = { key: motionKey }
+    stopMotion(root)
+    const before = scene.current
+    scene.current = captureScene(root)
+    if (first) playEntrance(root)
+    else if (changed) playUpdate(root, before ?? [], scene.current)
+  }, [model, mark, motionKey])
+  useEffect(() => () => { const root = svgRef.current ?? host.current; if (root) stopMotion(root) }, [])
   const onOver = (e: React.MouseEvent) => {
     const t = (e.target as SVGElement).getAttribute?.('data-t')
     if (!t) { tooltip.hide(); return }
@@ -194,7 +215,7 @@ function Plot({ model, hot, size, theme }: { model: DrawnChart; hot: string | nu
   if (pivoted) return <div ref={host} className="plot pivot" />
   if (hierarchical) return <div ref={host} className="plot hier" role="img" aria-label="Chart" />
   return (
-    <svg className="plot" viewBox={`0 0 ${size.w} ${size.h}`} role="img" aria-label="Chart" onMouseOver={onOver} onMouseMove={onOver} onMouseLeave={() => tooltip.hide()}>
+    <svg ref={svgRef} className="plot" data-enter={enterModeForMark(mark)} viewBox={`0 0 ${size.w} ${size.h}`} role="img" aria-label="Chart" onMouseOver={onOver} onMouseMove={onOver} onMouseLeave={() => tooltip.hide()}>
       <defs>
         {model.defs.map((d) => <pattern key={d.id} id={d.id} patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill={d.color} fillOpacity=".16" /><path d={d.d} stroke={d.color} strokeWidth={d.sw} fill={d.fill} /></pattern>)}
       </defs>
@@ -261,6 +282,8 @@ function ChartCard({ tab, s, data, onColors }: { tab: ChartTab; s: ExploreState;
     for (const [name, alias] of Object.entries(data.spec.aliases)) if (alias.trim()) labels[name] = alias.trim()
     return relabel(built, labels)
   }, [theme, data.spec, data.cols, data.rows, size, hot])
+  // what the chart shows: when it changes, the marks move to their new places (a resize, theme or hover highlight does not count)
+  const motionKey = useMemo(() => ({}), [data.spec, data.rows]) // eslint-disable-line react-hooks/exhaustive-deps
   // what a shelf takes now: a bar's X and Y narrow each other. `strip` leaves shelves out of the reading (the one a field is being dragged from)
   const accOf = (ch: Channel, strip: (Channel | null)[] = []) => {
     const enc = { ...spec.enc }
@@ -420,7 +443,7 @@ function ChartCard({ tab, s, data, onColors }: { tab: ChartTab; s: ExploreState;
           {data.loading && !drawn && !model?.problem && <div className="skel" role="status" aria-label="Loading the chart" />}
           {model?.problem && <div className="empty"><b>This chart needs a little more</b><span>{model.problem}</span></div>}
           {!model?.problem && data.error && <div className="empty"><b>The data could not be read</b><span>{data.error}</span></div>}
-          {drawn && !data.error && <Plot model={drawn} hot={hot} size={{ w: drawn.W, h: drawn.H }} theme={theme!} />}
+          {drawn && !data.error && <Plot model={drawn} hot={hot} size={{ w: drawn.W, h: drawn.H }} theme={theme!} mark={spec.mark} motionKey={motionKey} />}
         </div>
         {txt('foot').t && <p className={`tb tfoot ${spec.footAlign === 'right' ? 'tright' : 'tleft'} ${cls('foot')}`}>{txt('foot').t}</p>}
         {(data.truncated || drawn?.limitedSeries || drawn?.labelsHidden || drawn?.othered) && <p className="hint" style={{ marginTop: 4 }}>{data.truncated ? (data.mode === 'raw' ? 'Showing a sample of the points. ' : `Showing the first ${exact(getExploreOptions().limits.chartRows)} groups. `) : ''}{drawn?.limitedSeries ? `Showing the first ${drawn.seriesLimit} values of a legend field.` : ''}{drawn?.labelsHidden ? ' Data labels are hidden: the bars are too thin to carry them. Use fewer groups, or expand the chart.' : ''}{drawn?.othered ? ` ${drawn.othered} small values are grouped as Other.` : ''}</p>}

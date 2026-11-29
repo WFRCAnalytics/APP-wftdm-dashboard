@@ -160,6 +160,25 @@ Switching theme plays a wave: the new theme is revealed by a circle growing from
 `--theme-wave-duration` / `--theme-wave-ease`). Under reduced motion it is a short cross-fade (`--theme-fade-duration`), nothing moving; without the API the switch is instant. Code that flips the
 `dark` class itself for a moment (the export background swap) does not go through it and must not.
 
+## Chart motion
+
+Every SVG chart (dashboard chart kinds and Explore) moves through one engine, `src/charts/lib/motion.ts`; a chart kind never
+animates its own entrance. A chart **enters** once, when it is first on screen: bars grow from their baseline (Plot charts from the
+scale's zero, so negative and two-sided bars are right), lines and areas draw in along x, dots and cells pop in with a short sweep
+(at most `--chart-motion-stagger`), radial charts (donut, sunburst, radar, chord) open from their centre, Sankey nodes appear then
+flows draw in, labels fade in after the marks. Axes and gridlines never move (they are the landmarks). When the **data changes**
+(scenario, year, Show, Group by, a sort, an Explore field), each mark moves from where it was to where it is (FLIP for rects, dots
+and labels, path interpolation for lines, areas and arcs, a fill tween for colour); a mark with no partner fades in. A resize, a
+theme switch or a hover never animates. Timing: `--chart-motion-duration` (600ms), `--chart-motion-ease` (entrance, ease-out),
+`--chart-motion-update-ease` (moves, slow in and out), `--chart-fade-duration` (reduced motion: a fade, nothing moves).
+
+A hand-drawn kind names its entrance with `data-enter` on its svg (`bars`, `bars-x`, `cells`, `radial` with `data-cx`/`data-cy`,
+`flow`, `draw`, `pop`, `fade`); Plot charts need nothing. Mark keys: give a hand-drawn mark's group a `data-key` so an update pairs
+it with the same datum. Animations use the Web Animations API with `fill: 'backwards'`: when one ends the element is exactly as
+drawn, so cross-highlight's inline opacity, exports and measurements are untouched; exports call `settleMotion` first. Under
+automated testing (`navigator.webdriver`) charts are still unless `<html data-chart-motion="on">` (see
+`tests/integration/layoutChartMotion.spec.ts`).
+
 ## Skeletons
 
 Every panel's loading placeholder is `panels/PanelSkeleton.tsx`, a silhouette chosen by `panels/skeleton.ts#skeletonShape`
