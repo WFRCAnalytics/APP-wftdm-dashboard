@@ -14,6 +14,7 @@ import Color from 'color'
 import { getInterfaceColorOverride, subscribe as subscribeToOverrides } from '@/state/interfaceColorState'
 import { getMode as getThemeMode, subscribe as subscribeToTheme } from '@/state/themeState'
 import { resolveInterfaceColor, type InterfaceColorRole } from '@/panels/interfaceColor'
+import { trackThemeWaveOrigin, withThemeWave } from '@/services/themeTransition'
 
 const ROLES: InterfaceColorRole[] = ['primary', 'secondary', 'accent']
 // the tile colours the accents are tuned against: the same values as --tile in tokens.css (tests/unit/designTokens.test.ts checks)
@@ -161,11 +162,18 @@ export function startThemeSync(): void {
   if (themeStarted) return
   themeStarted = true
   const mq = window.matchMedia('(prefers-color-scheme: dark)')
-  const apply = () => {
+  const dark = () => {
     const mode = getThemeMode()
-    document.documentElement.classList.toggle('dark', mode === 'system' ? mq.matches : mode === 'dark')
+    return mode === 'system' ? mq.matches : mode === 'dark'
   }
-  apply()
+  const root = document.documentElement
+  // the first paint takes the theme at once; a later switch spreads in as a wave (services/themeTransition.ts)
+  root.classList.toggle('dark', dark())
+  const apply = () => {
+    const next = dark()
+    if (root.classList.contains('dark') !== next) withThemeWave(() => root.classList.toggle('dark', next))
+  }
+  trackThemeWaveOrigin()
   subscribeToTheme(apply)
   mq.addEventListener('change', apply)
 }
