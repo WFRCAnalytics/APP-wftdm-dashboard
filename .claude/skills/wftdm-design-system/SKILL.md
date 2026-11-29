@@ -157,7 +157,7 @@ native form controls without `color-scheme`, SVG text with no `fill`, a check ic
 
 Switching theme plays a wave: the new theme is revealed by a circle growing from where the viewer switched it
 (`services/themeTransition.ts`, View Transitions API, called from `services/theme.ts#startThemeSync`; timing from
-`--theme-wave-duration` / `--theme-wave-ease`). It is skipped under reduced motion or without the API. Code that flips the
+`--theme-wave-duration` / `--theme-wave-ease`). Under reduced motion it is a short cross-fade (`--theme-fade-duration`), nothing moving; without the API the switch is instant. Code that flips the
 `dark` class itself for a moment (the export background swap) does not go through it and must not.
 
 ## Skeletons
