@@ -67,15 +67,15 @@ export function AdaptiveSwitch({ label, options, value, onChange, mode = 'auto',
       {form === 'full' && <Segmented label={label} size={size} value={value} options={withLabels} onChange={onChange} />}
       {form === 'icons' && <Segmented label={label} size={size} value={value} options={options.map((o) => ({ id: o.id, label: o.label, icon: o.icon }))} onChange={onChange} />}
       {form === 'menu' && current && (
-        <span className={cn('pill-track inline-flex rounded-full', size === 'lg' ? 'p-1' : 'p-[3px]')}>
+        <span className={cn('pill-track inline-flex rounded-full', size === 'lg' ? 'p-1' : 'p-0.5')}>
           <Select value={current.id} onValueChange={onChange}>
             <SelectTrigger
               hideChevron
               aria-label={label}
               title={`${label}: ${current.label}`}
               className={cn(
-                'pill-on h-auto gap-1.5 rounded-full border-0 font-body leading-[1.45] shadow-none focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] [&_svg]:text-current',
-                size === 'lg' ? 'px-[13px] py-[5px] text-sm' : 'px-[11px] py-1 text-[12.5px]',
+                'pill-on h-auto gap-1.5 rounded-full border-0 font-body leading-normal shadow-none focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] [&_svg]:text-current',
+                size === 'lg' ? 'px-3 py-1 text-sm' : 'px-2.5 py-1 text-meta',
               )}
             >
               {/* every option in one grid cell, only the selected one visible, so the pill is as wide as the longest option and
@@ -94,7 +94,7 @@ export function AdaptiveSwitch({ label, options, value, onChange, mode = 'auto',
               </span>
               <ChevronDown className="size-3.5 text-current" aria-hidden="true" />
             </SelectTrigger>
-            <SelectContent position="popper" align="end" sideOffset={8} className="min-w-[11rem]">
+            <SelectContent position="popper" align="end" sideOffset={8} className="min-w-44">
               {options.map((o) => (
                 <SelectItem key={o.id} value={o.id}>
                   <span className="flex items-center gap-2">

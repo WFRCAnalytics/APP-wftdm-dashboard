@@ -8,7 +8,7 @@ import { prettyOperators } from '@/services/typography'
 // reusable by a hand-built D3/SVG chart. This is the one piece of UI
 // genuinely identical between PieChartPanel.tsx and RadarChartPanel.tsx
 // (their underlying chart geometry is not). Swatch sizing/spacing
-// (`h-2 w-2 rounded-[2px]`, `gap-1.5`/`gap-4`) matches
+// (`h-2 w-2 rounded-xs`, `gap-1.5`/`gap-4`) matches
 // components/ui/chart.tsx's own real ChartLegendContent swatch exactly
 // (research.md §6) — visual consistency with this app's other charts'
 // legends, not a bespoke treatment.
@@ -23,7 +23,7 @@ export function ChartLegend({ entries }: { entries: ChartLegendEntry[] }) {
     <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-3 font-body text-xs text-muted-foreground">
       {entries.map((entry) => (
         <div key={entry.label} className="flex items-center gap-1.5">
-          <div className="h-2 w-2 shrink-0 rounded-[2px]" style={{ backgroundColor: entry.color }} />
+          <div className="h-2 w-2 shrink-0 rounded-xs" style={{ backgroundColor: entry.color }} />
           {prettyOperators(entry.label)}
         </div>
       ))}

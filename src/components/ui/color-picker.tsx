@@ -302,7 +302,7 @@ export const ColorPickerOutput = ({ className, ...props }: ColorPickerOutputProp
   const { mode, setMode } = useColorPicker()
   return (
     <Select value={mode} onValueChange={setMode}>
-      <SelectTrigger className="h-8 w-[4.25rem] shrink-0 gap-1 px-2 text-xs" {...props}>
+      <SelectTrigger className="h-8 w-17 shrink-0 gap-1 px-2 text-xs" {...props}>
         <SelectValue placeholder="Mode" />
       </SelectTrigger>
       <SelectContent>

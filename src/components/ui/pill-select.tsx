@@ -41,8 +41,8 @@ export function PillSelect({ label, value, options, onChange, compact, wide, dis
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] pl-[14px] pr-[6px] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]',
-        compact ? 'h-8' : 'h-[38px]',
+        'inline-flex items-center gap-2 rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] pl-3.5 pr-1.5 shadow-inset-hi',
+        compact ? 'h-8' : 'h-9.5',
         rail && 'flex w-full justify-between',
         disabled && 'opacity-60',
         className,
@@ -57,7 +57,7 @@ export function PillSelect({ label, value, options, onChange, compact, wide, dis
           data-testid={testId}
           className={cn(
             'h-auto w-auto gap-1 rounded-full border-0 !bg-transparent py-1 pl-1 pr-2 font-body text-sm font-medium text-[var(--ink)] shadow-none hover:!bg-[color-mix(in_srgb,var(--ink)_6%,transparent)] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] [&_svg]:text-[var(--mute)]',
-            wide ? '' : rail ? 'min-w-0 flex-1 justify-between' : 'max-w-[190px]',
+            wide ? '' : rail ? 'min-w-0 flex-1 justify-between' : 'max-w-47.5',
           )}
         >
           <span className="min-w-0 truncate">

@@ -187,7 +187,7 @@ export function ScenariosTab() {
       </div>
       {allScenarios.length > 0 && (
         <>
-          <p className="mb-2 text-[12.5px] text-[var(--mute)]">
+          <p className="mb-2 text-meta text-[var(--mute)]">
             {allScenarios.length} scenario{allScenarios.length === 1 ? '' : 's'} loaded
             {failedCount > 0 && (
               <>

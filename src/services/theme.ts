@@ -16,8 +16,9 @@ import { getMode as getThemeMode, subscribe as subscribeToTheme } from '@/state/
 import { resolveInterfaceColor, type InterfaceColorRole } from '@/panels/interfaceColor'
 
 const ROLES: InterfaceColorRole[] = ['primary', 'secondary', 'accent']
-const LIGHT_TILE = '#ffffff'
-const DARK_TILE = '#141922'
+// the tile colours the accents are tuned against: the same values as --tile in tokens.css (tests/unit/designTokens.test.ts checks)
+export const LIGHT_TILE = '#fdfcf9'
+export const DARK_TILE = '#252421'
 const DARK_LIGHTEN = 0.28
 const CHART_CONTRAST = 3
 const TEXT_CONTRAST = 4.5

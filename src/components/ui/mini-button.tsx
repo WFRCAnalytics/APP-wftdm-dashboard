@@ -14,7 +14,7 @@ export const MiniButton = React.forwardRef<HTMLButtonElement, MiniButtonProps>(
       type={type}
       aria-pressed={pressed}
       className={cn(
-        'inline-flex h-7 items-center rounded-full border border-[var(--glass-line)] px-3 font-body text-[12.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] disabled:opacity-40',
+        'inline-flex h-7 items-center rounded-full border border-[var(--glass-line)] px-3 font-body text-meta font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] disabled:opacity-40',
         pressed ? 'pill-on border-transparent' : 'pill-off',
         className,
       )}

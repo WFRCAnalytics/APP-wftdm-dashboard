@@ -11,11 +11,11 @@ function formatCell(v: unknown): string {
 
 export function ResultTable({ attempt }: { attempt: QueryAttempt }) {
   const { columns, rows, truncated } = attempt
-  if (columns.length === 0) return <p className="px-3 py-2 text-[12.5px] text-[var(--mute)]">Done. The statement returned no table.</p>
+  if (columns.length === 0) return <p className="px-3 py-2 text-meta text-[var(--mute)]">Done. The statement returned no table.</p>
   return (
     <div>
       <div className="scrollbar-thin max-h-64 overflow-auto rounded-lg border border-[var(--line)]">
-        <table className="w-full border-collapse text-[12.5px]" data-testid="ai-result-table">
+        <table className="w-full border-collapse text-meta" data-testid="ai-result-table">
           <thead>
             <tr>
               {columns.map((c) => (
@@ -50,7 +50,7 @@ export function ResultTable({ attempt }: { attempt: QueryAttempt }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-1 text-[11.5px] text-[var(--mute)]">
+      <p className="mt-1 text-caption text-[var(--mute)]">
         {truncated ? `Showing the first ${getLimits().previewRows.toLocaleString()} rows; more exist.` : `${rows.length.toLocaleString()} row${rows.length === 1 ? '' : 's'}`}
       </p>
     </div>

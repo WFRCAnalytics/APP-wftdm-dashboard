@@ -20,7 +20,7 @@
 // are picked up from this plain `.ts` file's own source text exactly the
 // same as if they were written in JSX.
 const TOOLTIP_CLASS =
-  'pointer-events-none absolute z-10 max-w-[240px] rounded-md border border-border bg-card px-2 py-1.5 text-sm font-body text-card-foreground shadow-md'
+  'pointer-events-none absolute z-raised max-w-60 rounded-md border border-border bg-card px-2 py-1.5 text-sm font-body text-card-foreground shadow-md'
 
 // A few pixels off the cursor so the tooltip never sits directly under
 // the pointer, obscuring the exact feature being hovered.

@@ -59,7 +59,7 @@ export async function withExportBackground<T>(mode: ExportBackground, themeFill:
   cover.setAttribute('data-export-skip', '')
   cover.setAttribute('role', 'status')
   cover.textContent = 'Preparing image…'
-  cover.style.cssText = `position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;font:14px system-ui,sans-serif;background:${style.backgroundColor};color:${style.color}`
+  cover.style.cssText = `position:fixed;inset:0;z-index:var(--z-cover);display:grid;place-items:center;font:var(--text-body) system-ui,sans-serif;background:${style.backgroundColor};color:${style.color}`
   document.body.appendChild(cover)
   root.classList.remove('dark')
   try {

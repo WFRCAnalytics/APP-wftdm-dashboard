@@ -12,7 +12,7 @@ import { configureUnits } from '@/charts/units'
 import { configureExport } from '@/state/exportState'
 import { configureLayout } from '@/state/layoutState'
 import { setSiteSettings } from '@/state/siteSettings'
-// 033-shadcn-default-theme: self-hosted Schibsted Grotesk / DM Mono font
+// 033-shadcn-default-theme: self-hosted Hanken Grotesk / Mona Sans / Red Hat Mono font
 // side-effecting imports — the real replacement for the old Google-Fonts-
 // CDN runtime-injection module this project used to keep under
 // src/lib/ (retired/deleted entirely, T024; quickstart.md Scenario 3's
@@ -27,9 +27,9 @@ import { setSiteSettings } from '@/state/siteSettings'
 // own --font-* values naming them. This import is therefore a genuine,
 // first-time wiring of real font loading into the production boot
 // sequence, not a like-for-like mechanism swap.
-import '@fontsource-variable/schibsted-grotesk'
-import '@fontsource/dm-mono/400.css'
-import '@fontsource/dm-mono/500.css'
+import '@fontsource-variable/hanken-grotesk'
+import '@fontsource-variable/mona-sans/standard.css' // weight and width axes (headings are expanded)
+import '@fontsource-variable/red-hat-mono'
 import { toast } from 'sonner'
 
 import { initDuckDB, setExtensionRepository } from './services/duckdb.ts'

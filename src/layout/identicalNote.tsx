@@ -57,7 +57,7 @@ export function IdenticalNote() {
     <p
       role="note"
       data-testid="identical-note"
-      className="rounded-2xl border border-[var(--glass-line)] bg-[var(--tile-hi)] px-4 py-3 font-body text-[13px] text-[var(--mute)]"
+      className="rounded-2xl border border-[var(--glass-line)] bg-[var(--tile-hi)] px-4 py-3 font-body text-meta text-[var(--mute)]"
     >
       The compared scenarios have identical results for this year, so there is nothing to compare yet. Pick another year or
       add different scenarios.

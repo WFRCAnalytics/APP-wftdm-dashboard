@@ -37,7 +37,7 @@ function ProfileChip({ handle, label }: { handle: string; label: string }) {
       href={`https://github.com/${handle}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--tile-hi)] py-0.5 pl-0.5 pr-2.5 align-middle text-[12.5px] font-medium text-[var(--ink)] no-underline hover:border-[var(--brand-text)]"
+      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--tile-hi)] py-0.5 pl-0.5 pr-2.5 align-middle text-meta font-medium text-[var(--ink)] no-underline hover:border-[var(--brand-text)]"
     >
       {failed ? (
         <span className="grid size-5 place-items-center" aria-hidden="true">
@@ -62,7 +62,7 @@ function ProfileChip({ handle, label }: { handle: string; label: string }) {
 
 function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="rounded-[5px] border border-[var(--line)] bg-[var(--tile-hi)] px-1.5 py-px font-mono text-xs">{children}</kbd>
+    <kbd className="rounded border border-[var(--line)] bg-[var(--tile-hi)] px-1.5 py-px font-mono text-xs">{children}</kbd>
   )
 }
 
@@ -87,16 +87,16 @@ const PACKAGE_DOCS: { name: string; href: string; role: string }[] = [
 ]
 
 /** A card that links out: a name with an arrow and one line under it (credits, package docs). */
-const LINK_CARD = 'flex h-full w-full flex-col gap-1 rounded-[14px] border border-[var(--line)] bg-[var(--tile-hi)] p-3.5 no-underline transition-colors hover:border-[var(--brand-text)] focus-visible:outline-2 focus-visible:outline-[var(--brand-text)]'
+const LINK_CARD = 'flex h-full w-full flex-col gap-1 rounded-xl border border-[var(--line)] bg-[var(--tile-hi)] p-3.5 no-underline transition-colors hover:border-[var(--brand-text)] focus-visible:outline-2 focus-visible:outline-[var(--brand-text)]'
 
 function LinkCards({ items }: { items: { name: string; href: string; role: string }[] }) {
   return (
-    <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-2.5 p-0">
+    <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(--spacing(52.5),1fr))] gap-2.5 p-0">
       {items.map((c) => (
         <li key={c.name} className="flex">
           <a href={c.href} target="_blank" rel="noopener noreferrer" className={LINK_CARD}>
-            <span className="text-[15px] font-semibold text-[var(--ink)]">{c.name} <span aria-hidden="true">↗</span></span>
-            <span className="text-[12.5px] text-[var(--mute)]">{c.role}</span>
+            <span className="text-title font-semibold text-[var(--ink)]">{c.name} <span aria-hidden="true">↗</span></span>
+            <span className="text-meta text-[var(--mute)]">{c.role}</span>
           </a>
         </li>
       ))}
@@ -110,16 +110,16 @@ function AboutPanel() {
   const logo = useColorScheme() === 'dark' ? wfrcWhite : wfrcColor
   return (
     <section aria-label="About" className="mb-6" data-testid="docs-about">
-      <div className="mb-3 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-[18px] border border-[var(--line)] bg-[var(--tile-hi)] p-4">
+      <div className="mb-3 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-[var(--line)] bg-[var(--tile-hi)] p-4">
         <div className="flex flex-col items-center gap-2.5">
           <a href="https://wfrc.utah.gov" target="_blank" rel="noopener noreferrer" aria-label="Wasatch Front Regional Council">
             <img src={logo} alt="Wasatch Front Regional Council" className="h-9 w-auto" />
           </a>
-          <a href={REPO} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-2 rounded-full border border-[var(--line)] px-3.5 text-[13px] font-medium text-[var(--ink)] hover:border-[var(--brand-text)]">
+          <a href={REPO} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-2 rounded-full border border-[var(--line)] px-3.5 text-meta font-medium text-[var(--ink)] hover:border-[var(--brand-text)]">
             <GitHub /> Source on GitHub
           </a>
         </div>
-        <p className="min-w-[220px] flex-1 text-[13.5px] text-[var(--mute)]">
+        <p className="min-w-55 flex-1 text-body text-[var(--mute)]">
           Developed and owned by{' '}
           <ProfileChip handle="wfrcanalytics" label="WFRC" />
           , and released as open source. Authored by{' '}
@@ -127,7 +127,7 @@ function AboutPanel() {
           {' '}as part of their work at WFRC, using WFRC-provided resources, including AI tools, with further contributions made on personal time.
         </p>
       </div>
-      <h3 className="mb-2 text-[12.5px] font-medium text-[var(--mute)]">Inspiration and credits</h3>
+      <h3 className="mb-2 text-meta font-medium text-[var(--mute)]">Inspiration and credits</h3>
       <LinkCards items={CREDITS} />
     </section>
   )
@@ -159,15 +159,15 @@ export function AboutTab() {
       <table className="mb-3.5 mt-1.5 w-full border-collapse">
         <thead>
           <tr>
-            <th className="border-b border-[var(--line)] px-2.5 py-[7px] text-left text-[12.5px] font-medium text-[var(--mute)]">Chart</th>
-            <th className="border-b border-[var(--line)] px-2.5 py-[7px] text-left text-[12.5px] font-medium text-[var(--mute)]">In compare mode</th>
+            <th className="border-b border-[var(--line)] px-2.5 py-1.5 text-left text-meta font-medium text-[var(--mute)]">Chart</th>
+            <th className="border-b border-[var(--line)] px-2.5 py-1.5 text-left text-meta font-medium text-[var(--mute)]">In compare mode</th>
           </tr>
         </thead>
         <tbody>
           {COMPARE_ROWS.map(([chart, how]) => (
             <tr key={chart}>
-              <td className="border-b border-[var(--grid)] px-2.5 py-[9px] align-top">{chart}</td>
-              <td className="border-b border-[var(--grid)] px-2.5 py-[9px] align-top">{how}</td>
+              <td className="border-b border-[var(--grid)] px-2.5 py-2 align-top">{chart}</td>
+              <td className="border-b border-[var(--grid)] px-2.5 py-2 align-top">{how}</td>
             </tr>
           ))}
         </tbody>

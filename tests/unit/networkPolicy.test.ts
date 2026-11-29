@@ -56,8 +56,8 @@ describe('the font preference with network.fonts: bundled', async () => {
 
   it('offers only the default font and the system font when bundled', () => {
     configureNetwork({ fonts: 'bundled' })
-    expect(BUNDLED_FONTS).toEqual(['Schibsted Grotesk', 'System UI'])
-    expect(isFontOffered('Schibsted Grotesk')).toBe(true)
+    expect(BUNDLED_FONTS).toEqual(['Hanken Grotesk', 'System UI'])
+    expect(isFontOffered('Hanken Grotesk')).toBe(true)
     expect(isFontOffered('System UI')).toBe(true)
     expect(isFontOffered('Geist')).toBe(false)
     expect(isFontOffered('Roboto')).toBe(false)

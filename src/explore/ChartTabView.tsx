@@ -51,9 +51,9 @@ function takesWord(accepts: string): string {
 function setDragPill(ev: React.DragEvent, name: string, color: string): void {
   const pill = document.createElement('div')
   pill.textContent = name
-  pill.style.cssText = `position:fixed;top:-200px;left:-200px;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--brand,#1b2a47);box-shadow:0 10px 24px -8px rgba(0,0,0,.35);font:500 13px var(--font-body,system-ui,sans-serif);white-space:nowrap`
+  pill.style.cssText = `position:fixed;top:calc(var(--spacing) * -50);left:calc(var(--spacing) * -50);display:flex;align-items:center;gap:calc(var(--spacing) * 2);padding:calc(var(--spacing) * 1.5) calc(var(--spacing) * 3.5) calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5);border-radius:var(--radius-full);background:var(--surface);color:var(--ink);border:1px solid var(--brand);box-shadow:var(--sh2);font:500 var(--text-meta) var(--font-body,system-ui,sans-serif);white-space:nowrap`
   const dot = document.createElement('span')
-  dot.style.cssText = `width:9px;height:9px;border-radius:50%;background:${color};flex:none`
+  dot.style.cssText = `width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2);border-radius:50%;background:${color};flex:none`
   pill.prepend(dot)
   document.body.appendChild(pill)
   ev.dataTransfer.setDragImage(pill, 14, 16)
@@ -497,7 +497,7 @@ function ChartCard({ tab, s, data, onColors }: { tab: ChartTab; s: ExploreState;
           )
         })}
       </div>
-      {big ? <div className="cardbody"><p className="hint" style={{ padding: '24px 0' }}>This chart is open in the expanded view.</p></div> : body}
+      {big ? <div className="cardbody"><p className="hint" style={{ padding: 'calc(var(--spacing) * 6) 0' }}>This chart is open in the expanded view.</p></div> : body}
       {big && (
         <Modal wide bare title={tab.name} onClose={() => setBig(false)}>
           <div className="th">
@@ -602,7 +602,7 @@ function Rail({ tab, s, data, colors }: { tab: ChartTab; s: ExploreState; data: 
                         onChange={(hex) => setSpec((x) => ({ ...x, seriesColors: { ...x.seriesColors, [c.value]: hex.toLowerCase() } }))}
                         onReset={own ? () => setSpec((x) => { const { [c.value]: _drop, ...rest } = x.seriesColors; return { ...x, seriesColors: rest } }) : undefined}
                         label={`Colour of ${c.value}`}
-                        swatchClassName="h-[26px] w-[26px] shrink-0 rounded-[8px] border border-[var(--line)]"
+                        swatchClassName="h-6.5 w-6.5 shrink-0 rounded-md border border-[var(--line)]"
                       />
                       <span className="scname" title={c.value}>{c.value}</span>
                     </div>
@@ -677,7 +677,7 @@ function Rail({ tab, s, data, colors }: { tab: ChartTab; s: ExploreState; data: 
                   <div className="rrow" style={{ flexWrap: 'nowrap' }}>
                     <label className="lab" id="binslab" style={{ minWidth: 96 }}>Bins</label>
                     <Slider aria-label="Bins" aria-labelledby="binslab" min={HIST_BINS_MIN} max={HIST_BINS_MAX} step={1} value={[shown]} onValueChange={([n]) => setSpec((x) => ({ ...x, bins: n }))} className="flex-1" />
-                    <span style={{ minWidth: 22, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{shown}</span>
+                    <span style={{ minWidth: 'calc(var(--spacing) * 5.5)', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{shown}</span>
                     <button type="button" className="mini" style={spec.bins > 0 ? undefined : { visibility: 'hidden' }} tabIndex={spec.bins > 0 ? 0 : -1} aria-hidden={spec.bins > 0 ? undefined : true} onClick={() => setSpec((x) => ({ ...x, bins: 0 }))}>Auto</button>
                   </div>
                 )

@@ -34,7 +34,7 @@ const DialogOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
-    className={cn('fixed inset-0 z-50 bg-[rgba(5,7,10,0.62)] backdrop-blur-[6px]', className)}
+    className={cn('fixed inset-0 z-drawer bg-[var(--scrim)] backdrop-blur-scrim', className)}
     {...props}
   />
 ))
@@ -93,7 +93,7 @@ const DialogContent = React.forwardRef<
         // (layout/panelExpandHost.tsx) and PanelCard (layout/panelCard.tsx)
         // were both confirmed unchanged since 004, so this was the sole
         // cause.
-        'fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-card p-6 text-card-foreground shadow-lg',
+        'fixed left-1/2 top-1/2 z-drawer -translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-card p-6 text-card-foreground shadow-lg',
         className,
       )}
       {...props}

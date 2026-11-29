@@ -16,14 +16,14 @@ export function h(tag: string, attrs: Attrs = {}, ...children: (Node | string | 
 /** A coloured dot (a scenario swatch). */
 export const dot = (color: string, opacity?: number): HTMLElement =>
   h('i', {
-    style: `display:inline-block;width:10px;height:10px;border-radius:50%;background:${color};margin-right:9px;flex:none${opacity ? `;opacity:${opacity}` : ''}`,
+    style: `display:inline-block;width:calc(var(--spacing) * 2.5);height:calc(var(--spacing) * 2.5);border-radius:50%;background:${color};margin-right:calc(var(--spacing) * 2);flex:none${opacity ? `;opacity:${opacity}` : ''}`,
   })
 
 /** The dashed ink sample used for Observed (the reference line). */
 export const dashSample = (): HTMLElement =>
-  h('i', { style: 'display:inline-block;width:14px;border-top:2px dashed var(--ink);margin-right:7px;vertical-align:middle;flex:none' })
+  h('i', { style: 'display:inline-block;width:calc(var(--spacing) * 3.5);border-top:2px dashed var(--ink);margin-right:calc(var(--spacing) * 1.5);vertical-align:middle;flex:none' })
 
-export const TBL = 'width:100%;border-collapse:collapse;font-size:13px'
-export const TH = 'font-weight:500;color:var(--mute);text-align:left;font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)'
-export const TD = 'padding:8px;border-bottom:1px solid var(--grid)'
-export const NUM = 'text-align:right;font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums'
+export const TBL = 'width:100%;border-collapse:collapse;font-size:var(--text-meta)'
+export const TH = 'font-weight:500;color:var(--mute);text-align:left;font-size:var(--text-meta);padding:calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);border-bottom:1px solid var(--line)'
+export const TD = 'padding:calc(var(--spacing) * 2);border-bottom:1px solid var(--grid)'
+export const NUM = 'text-align:right;font-family:var(--font-body);font-size:var(--text-meta);font-variant-numeric:tabular-nums'

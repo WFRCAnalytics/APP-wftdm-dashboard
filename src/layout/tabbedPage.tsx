@@ -46,7 +46,7 @@ export function TabbedPage({ page, plan, rows }: { page: string; plan: TabsPlan;
   const version = getTileVersion()
   const kinds = useMemo(() => activeKinds(section, rows, sharedCtx), [section, rows, sharedCtx.compare, version]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-[14px] overflow-y-auto pb-[14px] pl-[14px] pr-7 pt-1" data-testid="tabbed-page" data-section={section.id}>
+    <div className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto pb-3.5 pl-3.5 pr-7 pt-1" data-testid="tabbed-page" data-section={section.id}>
       {plan.pinned.length > 0 && <IdenticalNote />}
       {plan.pinned.map((name) => (
         <HeroBand key={name} rowName={name} panels={rows.get(name) ?? []} nameReference={name === plan.pinned.find((n) => heroHasDeltas(rows.get(n) ?? []))} />
@@ -80,7 +80,7 @@ function TabStrip({ page, plan, section, rows, kinds }: { page: string; plan: Ta
   return (
     <div className="flex shrink-0 flex-wrap items-center gap-3">
       {plan.sections.length > 1 && (
-        <div role="tablist" aria-label="Page sections" onKeyDown={onKey} className="inline-flex max-w-full items-center gap-1 pill-track overflow-x-auto rounded-full p-[3px]">
+        <div role="tablist" aria-label="Page sections" onKeyDown={onKey} className="inline-flex max-w-full items-center gap-1 pill-track overflow-x-auto rounded-full p-0.5">
           {plan.sections.map((s) => {
             const on = s.id === section.id
             return (
@@ -93,7 +93,7 @@ function TabStrip({ page, plan, section, rows, kinds }: { page: string; plan: Ta
                 tabIndex={on ? 0 : -1}
                 onClick={() => setActiveSection(page, s.id)}
                 className={cn(
-                  'shrink-0 whitespace-nowrap rounded-full px-[15px] py-[6px] font-body text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
+                  'shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-body text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
                   on ? 'pill-on font-medium' : 'pill-off',
                 )}
               >
@@ -138,8 +138,8 @@ function pickedFor(page: string, section: TabSection, tiles: { id: string }[]): 
 
 // A tile's header and controls take about 120px; its chart needs room under them to draw at all. On a short window the
 // pinned hero rows can leave the tab only a sliver, so rows keep these heights and the tabbed page scrolls instead.
-const TAB_BODY_MIN = 'min-h-[380px]'
-const TAB_ROW_MIN = 'min-h-[360px]'
+const TAB_BODY_MIN = 'min-h-95'
+const TAB_ROW_MIN = 'min-h-90'
 
 function SectionBody({ page, section, rows }: { page: string; section: TabSection; rows: Rows }) {
   const tiles = useMemo(() => (section.mode === 'pick' ? pickables(section, rows) : []), [section, rows])
@@ -153,12 +153,12 @@ function SectionBody({ page, section, rows }: { page: string; section: TabSectio
     )
   }
   return (
-    <div className={`flex ${TAB_BODY_MIN} flex-1 flex-col gap-[14px]`} data-testid="tab-body">
+    <div className={`flex ${TAB_BODY_MIN} flex-1 flex-col gap-3.5`} data-testid="tab-body">
       {section.rows.map((name) => (
         <div
           key={name}
           data-testid={name}
-          className={`grid ${TAB_ROW_MIN} flex-1 gap-[14px]`}
+          className={`grid ${TAB_ROW_MIN} flex-1 gap-3.5`}
           style={{ gridTemplateColumns: (rows.get(name) ?? []).map((p) => `${(p.width ?? 1) * 100}fr`).join(' ') }}
         >
           {(rows.get(name) ?? []).map((panel, index) => (

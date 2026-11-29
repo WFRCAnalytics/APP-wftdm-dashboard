@@ -32,7 +32,7 @@ export interface TileHeaderProps {
 const keyOf = (item: ReactNode, i: number): string => (isValidElement(item) && item.key != null ? String(item.key) : `item-${i}`)
 
 // the row below: after the break, 10px under the line above it (and between its own lines when it wraps)
-const BELOW = 'order-3 mt-[10px]'
+const BELOW = 'order-3 mt-2.5'
 
 export function TileHeader({ lead, items, view, tools, badges, className }: TileHeaderProps) {
   const headerRef = useRef<HTMLDivElement>(null)

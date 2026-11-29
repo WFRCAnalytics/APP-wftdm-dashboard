@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 export function TabHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <>
-      <h3 className="mb-1 font-heading text-[18px] font-semibold tracking-[-0.01em]">{title}</h3>
+      <h3 className="mb-1 font-heading text-section font-semibold tracking-tight">{title}</h3>
       {children && <p className="mb-5 max-w-[70ch] text-[var(--mute)]">{children}</p>}
     </>
   )
@@ -16,7 +16,7 @@ export function TabHeader({ title, children }: { title: string; children?: React
 
 /** A small muted group heading (the prototype's `h4`). */
 export function GroupHeading({ children, className }: { children: ReactNode; className?: string }) {
-  return <h4 className={cn('mb-2 mt-[22px] text-[12.5px] font-medium tracking-[0.02em] text-[var(--mute)]', className)}>{children}</h4>
+  return <h4 className={cn('mb-2 mt-5.5 text-meta font-medium tracking-wide text-[var(--mute)]', className)}>{children}</h4>
 }
 
 /** Label and helper text on the left, a control on the right, a hairline between rows. */
@@ -58,7 +58,7 @@ export function PillButton({
     <button
       type={type}
       className={cn(
-        'h-[38px] rounded-full border px-[18px] font-body font-medium transition-colors motion-reduce:transition-none',
+        'h-9.5 rounded-full border px-4.5 font-body font-medium transition-colors motion-reduce:transition-none',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] disabled:cursor-default disabled:opacity-45',
         primary
           ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'

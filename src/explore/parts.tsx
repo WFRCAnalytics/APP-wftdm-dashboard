@@ -80,7 +80,7 @@ export function SearchPopover(props: {
               <span className="rt">{it.meta}</span>
             </button>
           ))}
-          {filtered.length > 80 && <p className="hint" style={{ padding: '6px 8px' }}>{filtered.length - 80} more. Keep typing to narrow the list.</p>}
+          {filtered.length > 80 && <p className="hint" style={{ padding: 'calc(var(--spacing) * 1.5) calc(var(--spacing) * 2)' }}>{filtered.length - 80} more. Keep typing to narrow the list.</p>}
         </div>
       </div>
     </div>
@@ -156,10 +156,10 @@ export function XSelect({ value, onChange, children, className = '', style, disa
   const trigger = cn(
     // A long value ellipsizes inside the trigger so the chevron always stays visible.
     'max-w-full min-w-0 [&>span]:min-w-0 [&>span]:truncate',
-    size === 'md' && 'h-9 min-w-[150px] font-medium',
-    size === 'xs' && 'h-7 max-w-[190px] min-w-0 gap-1.5 px-2 text-[12.5px]',
+    size === 'md' && 'h-9 min-w-37.5 font-medium',
+    size === 'xs' && 'h-7 max-w-47.5 min-w-0 gap-1.5 px-2 text-meta',
     size === 'bare' && 'h-6 w-auto gap-1 border-0 bg-transparent px-1 text-xs shadow-none',
-    /\bagg\b/.test(className) && 'h-6 rounded-full px-2 text-[11.5px]',
+    /\bagg\b/.test(className) && 'h-6 rounded-full px-2 text-caption',
     style?.width === '100%' && 'w-full',
   )
   const current = options.some((o) => o.value === value) ? value : ''
@@ -178,5 +178,5 @@ export function XSelect({ value, onChange, children, className = '', style, disa
 export interface BtnProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { variant?: 'primary' | 'outline' | 'ghost'; small?: boolean; icon?: boolean }
 /** The app's Button at the builder's compact sizes. Primary uses the interface (brand) colour, like the selected pills. */
 export function Btn({ variant = 'outline', small, icon, className, type = 'button', ...p }: BtnProps) {
-  return <Button type={type} variant={variant} size={icon ? 'icon' : 'sm'} className={cn(small && 'h-7 px-2.5 text-[12.5px]', icon && 'h-8 w-8', !small && !icon && 'h-8', variant === 'primary' && 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)] hover:bg-[var(--pill-on-bg)] hover:opacity-90', className)} {...p} />
+  return <Button type={type} variant={variant} size={icon ? 'icon' : 'sm'} className={cn(small && 'h-7 px-2.5 text-meta', icon && 'h-8 w-8', !small && !icon && 'h-8', variant === 'primary' && 'bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)] hover:bg-[var(--pill-on-bg)] hover:opacity-90', className)} {...p} />
 }

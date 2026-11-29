@@ -99,7 +99,7 @@ test('with fonts bundled the Appearance tab offers two fonts and calls no font h
   const requests = await open(page, 'network:\n  fonts: bundled')
   const dialog = await openAppearanceTab(page)
   await expect(dialog.getByRole('radiogroup', { name: 'Font' }).getByRole('radio')).toHaveCount(2)
-  await expect(dialog.getByRole('radio', { name: /Schibsted Grotesk/ })).toBeVisible()
+  await expect(dialog.getByRole('radio', { name: /Hanken Grotesk/ })).toBeVisible()
   await expect(dialog.getByRole('radio', { name: /System UI/ })).toBeVisible()
   await expect(dialog.getByText('Custom fonts')).toHaveCount(0)
   await expect(dialog.getByLabel('Body')).toHaveCount(0)

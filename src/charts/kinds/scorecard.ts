@@ -58,7 +58,7 @@ const kind: ChartKind = {
           style: `${TH};text-align:right;position:sticky;top:0;background:var(--tile);z-index:2;vertical-align:bottom;cursor:pointer;color:${active ? 'var(--ink)' : 'var(--mute)'}`,
         },
         c.metric.label,
-        h('small', { style: 'display:block;font-weight:400;font-size:11px;color:var(--mute)' }, `${c.metric.unit}${active ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''}`),
+        h('small', { style: 'display:block;font-weight:400;font-size:var(--text-caption);color:var(--mute)' }, `${c.metric.unit}${active ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''}`),
       )
       const go = () => {
         env.state.scorecardSort = nextSort(sort, i)
@@ -108,7 +108,7 @@ const kind: ChartKind = {
               ? v.toFixed(c.metric.decimals)
               : formatDelta(deltaValue(v, ref, m), m, { decimals: m === 'pct' ? c.metric.decimals : deltaDecimals(c.metric, m) })
         const bg = strength ? `background:color-mix(in srgb, ${negative ? t.tokens.c2 : t.tokens.c1} ${strength}%, transparent);` : ''
-        tr.append(h('td', { style: `${TD};${NUM};${bg}border-radius:6px` }, text))
+        tr.append(h('td', { style: `${TD};${NUM};${bg}border-radius:var(--radius-sm)` }, text))
       })
       body.append(tr)
     }
@@ -129,7 +129,7 @@ const kind: ChartKind = {
 function tag(text: string): HTMLElement {
   return h(
     'span',
-    { style: 'font-size:11.5px;font-weight:400;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px' },
+    { style: 'font-size:var(--text-caption);font-weight:400;color:var(--mute);border:1px solid var(--line);border-radius:var(--radius-full);padding:1px calc(var(--spacing) * 2);margin-left:calc(var(--spacing) * 1.5)' },
     text,
   )
 }

@@ -294,17 +294,17 @@ export function ValueBoxPanel({ config }: { config: ValueBoxPanelConfig }) {
   if ((config as { _hero?: boolean })._hero) {
     return (
       <div className="flex flex-col">
-        <div className="my-2 whitespace-nowrap font-mono text-[clamp(30px,3vw,42px)] font-medium leading-[1.1] tracking-[-0.04em] tabular-nums text-[var(--ink)]">
+        <div className="my-2 whitespace-nowrap font-body text-kpi font-semibold leading-tight tracking-tighter tabular-nums text-[var(--ink)]">
           {formatValue(value, config.format)}
           {config.unit && (
-            <i className="ml-[6px] font-body text-sm font-normal not-italic tracking-normal text-[var(--mute)]">{config.unit}</i>
+            <i className="ml-1.5 font-body text-sm font-normal not-italic tracking-normal text-[var(--mute)]">{config.unit}</i>
           )}
         </div>
-        <div className="flex min-h-[22px] items-center gap-2 text-[12.5px] text-[var(--mute)]">
+        <div className="flex min-h-5.5 items-center gap-2 text-meta text-[var(--mute)]">
           {trendBadge}
           {/* a gauge or sparkline takes the slot the prototype gives its 64x22 sparkline */}
           {config.gauge && typeof value === 'number' && Number.isFinite(value) && (
-            <div className="ml-auto w-[52px] [&>div>div]:hidden [&_svg]:h-auto [&_svg]:w-full">
+            <div className="ml-auto w-13 [&>div>div]:hidden [&_svg]:h-auto [&_svg]:w-full">
               <ValueBoxGauge
                 value={value}
                 config={config.gauge}
@@ -316,7 +316,7 @@ export function ValueBoxPanel({ config }: { config: ValueBoxPanelConfig }) {
             </div>
           )}
           {sparklineStatus === 'ready' && config.sparkline && (
-            <div className="ml-auto w-[76px]">
+            <div className="ml-auto w-19">
               <ValueBoxSparkline rows={sparklineRows} config={config.sparkline} />
             </div>
           )}

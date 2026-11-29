@@ -110,12 +110,12 @@ export function CompareHost({ panel, strategy, tileKey, title }: CompareHostProp
             data-testid={`compare-cell-${cell.run}`}
             data-s={cell.run}
             data-c={resolveScenarioColor(cell.run, display) ?? 'var(--mute)'}
-            className={cn('min-w-0 rounded-[14px] border border-[var(--glass-line)] p-2', odd && cell === plan.cells[total - 1] && 'col-span-2')}
+            className={cn('min-w-0 rounded-xl border border-[var(--glass-line)] p-2', odd && cell === plan.cells[total - 1] && 'col-span-2')}
           >
-            <div className="mb-1 flex items-center gap-2 font-body text-[12.5px] text-[var(--ink)]" style={{ height: CAPTION_HEIGHT - 4 }}>
+            <div className="mb-1 flex items-center gap-2 font-body text-meta text-[var(--ink)]" style={{ height: CAPTION_HEIGHT - 4 }}>
               <span
                 aria-hidden="true"
-                className="inline-block size-[10px] shrink-0 rounded-full"
+                className="inline-block size-2.5 shrink-0 rounded-full"
                 style={{ background: resolveScenarioColor(cell.run, display) ?? 'var(--mute)' }}
               />
               <span className="truncate font-medium">{cell.label}</span>
@@ -126,7 +126,7 @@ export function CompareHost({ panel, strategy, tileKey, title }: CompareHostProp
         ))}
       </div>
       {plan.pages > 1 && (
-        <div className="flex items-center justify-end gap-2 font-body text-[12.5px] text-[var(--mute)]" style={{ height: PAGER_HEIGHT - 8 }}>
+        <div className="flex items-center justify-end gap-2 font-body text-meta text-[var(--mute)]" style={{ height: PAGER_HEIGHT - 8 }}>
           <span>
             Scenarios {plan.firstShown}–{plan.lastShown} of {plan.total}
           </span>

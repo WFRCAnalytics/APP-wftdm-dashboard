@@ -36,7 +36,7 @@ function presetText(p: unknown): string {
 }
 
 // The same pill the control bar's Scenarios chip uses, so the toolbar's buttons match the other pages.
-const CHIP = 'inline-flex h-[38px] min-w-0 shrink-0 items-center gap-2 rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] pl-[12px] pr-[10px] font-body text-sm text-[var(--ink)] shadow-[inset_0_1px_0_var(--hi)] hover:bg-[color-mix(in_srgb,var(--ink)_6%,var(--tile-hi))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]'
+const CHIP = 'inline-flex h-9.5 min-w-0 shrink-0 items-center gap-2 rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] pl-3 pr-2.5 font-body text-sm text-[var(--ink)] shadow-inset-hi hover:bg-[color-mix(in_srgb,var(--ink)_6%,var(--tile-hi))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]'
 
 function TopBar({ m }: { m: DataTabModel }) {
   const s = m.state
@@ -52,7 +52,7 @@ function TopBar({ m }: { m: DataTabModel }) {
     <header className="top">
       <button type="button" className={CHIP} aria-label="Scenarios" aria-haspopup="dialog" aria-expanded={!!rect} onClick={(e) => setRect(e.currentTarget.getBoundingClientRect())}>
         <span className="dots" aria-hidden="true">{s.scenarios.slice(0, 5).map((n) => <i key={n} style={{ background: dotColor(names.indexOf(n)) }} />)}</span>
-        <span className="min-w-0 max-w-[170px] truncate font-medium">{label || 'Pick scenarios'}</span>
+        <span className="min-w-0 max-w-42.5 truncate font-medium">{label || 'Pick scenarios'}</span>
         <ChevronDown size={14} className="text-[var(--mute)]" aria-hidden="true" />
       </button>
       <div className="tabs" role="tablist" aria-label="Explore tabs">
@@ -124,7 +124,7 @@ function MyTables({ m }: { m: DataTabModel }) {
     <section className="tile mt">
       <div className="th"><div><h2 className="tt">My tables</h2><p className="ts">Saved results last for this session. Charts can use them as a source.</p></div></div>
       <div className="mine">
-        {s.mine.length === 0 && <p className="hint" style={{ padding: '6px 6px 0' }}>Nothing saved yet. Run a query, name the result, and it appears here.</p>}
+        {s.mine.length === 0 && <p className="hint" style={{ padding: 'calc(var(--spacing) * 1.5) calc(var(--spacing) * 1.5) 0' }}>Nothing saved yet. Run a query, name the result, and it appears here.</p>}
         {s.mine.map((t) => (
           <div className="mrow" key={t.id}>
             <div className="grow2"><div className="mn">{t.name}</div><div className="mi">{exact(t.rowCount)} rows, {t.columns.length} columns</div></div>

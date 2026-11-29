@@ -48,11 +48,11 @@ const PRESETS: { name: string; colors: [string, string, string] }[] = [
   { name: 'Plum', colors: ['#6D3FC8', '#0C8F6F', '#D9534F'] },
 ]
 
-// The four type cards. Schibsted Grotesk is the self-hosted default (selecting it clears the preference); Geist and IBM
+// The four type cards. Hanken Grotesk is the self-hosted default (selecting it clears the preference); Geist and IBM
 // Plex Sans load from Google Fonts like any custom font; System UI is the platform's own font, loaded from nowhere.
 const SYSTEM_STACK = 'system-ui, -apple-system, "Segoe UI", sans-serif'
 const FONT_CARDS: { name: string; family: string }[] = [
-  { name: DEFAULT_FONT, family: '"Schibsted Grotesk Variable", sans-serif' },
+  { name: DEFAULT_FONT, family: '"Hanken Grotesk Variable", sans-serif' },
   { name: 'Geist', family: '"Geist", system-ui, sans-serif' },
   { name: 'IBM Plex Sans', family: '"IBM Plex Sans", system-ui, sans-serif' },
   { name: SYSTEM_FONT, family: SYSTEM_STACK },
@@ -200,7 +200,7 @@ export function AppearanceTab() {
               <InterfaceColorControl key={role} role={role} label={label} />
             ))}
           </div>
-          <div className="mt-3 flex max-w-[340px] items-center gap-1.5">
+          <div className="mt-3 flex max-w-85 items-center gap-1.5">
             {PRESETS.map((p) => (
               <button
                 key={p.name}
@@ -208,10 +208,10 @@ export function AppearanceTab() {
                 title={p.name}
                 aria-label={`Use the ${p.name} colours`}
                 onClick={() => ROLES.forEach(({ role }, i) => setInterfaceColorOverride(role, p.colors[i]))}
-                className="flex overflow-hidden rounded-[9px] border border-[var(--glass-line)] p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
+                className="flex overflow-hidden rounded-md border border-[var(--glass-line)] p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
               >
                 {p.colors.map((c) => (
-                  <i key={c} className="h-[22px] w-3" style={{ background: c }} />
+                  <i key={c} className="h-5.5 w-3" style={{ background: c }} />
                 ))}
               </button>
             ))}
@@ -233,7 +233,7 @@ export function AppearanceTab() {
       </SettingsRow>
 
       <GroupHeading>Type</GroupHeading>
-      <div role="radiogroup" aria-label="Font" className="grid grid-cols-4 gap-2.5 max-[900px]:grid-cols-2">
+      <div role="radiogroup" aria-label="Font" className="grid grid-cols-4 gap-2.5 max-nav:grid-cols-2">
         {fontCards.map((f) => {
           const checked = selectedFont === f.name
           return (
@@ -244,14 +244,14 @@ export function AppearanceTab() {
               aria-checked={checked}
               onClick={() => chooseFont(f.name)}
               className={cn(
-                'rounded-[14px] border p-3 text-left transition-colors motion-reduce:transition-none',
+                'rounded-xl border p-3 text-left transition-colors motion-reduce:transition-none',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
                 checked
                   ? 'border-[var(--brand-text)] bg-[color-mix(in_srgb,var(--brand)_10%,transparent)]'
                   : 'border-[var(--line)] hover:border-[var(--mute)]',
               )}
             >
-              <b className="block text-[22px] font-semibold" style={{ fontFamily: f.family }}>
+              <b className="block text-page-compact font-semibold" style={{ fontFamily: f.family }}>
                 Aa
               </b>
               <small className="text-[var(--mute)]">{f.name}</small>
@@ -262,10 +262,10 @@ export function AppearanceTab() {
       {/* Any Google Font by name, per role: kept from the earlier design for deployments that want a specific face. Not offered when the fonts are bundled (071). */}
       {!bundledOnly && (
       <details className="mt-3 text-[var(--mute)]">
-        <summary className="w-fit cursor-pointer rounded text-[12.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]">
+        <summary className="w-fit cursor-pointer rounded text-meta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]">
           Custom fonts
         </summary>
-        <div className="mt-3 grid grid-cols-3 gap-4 max-[900px]:grid-cols-1">
+        <div className="mt-3 grid grid-cols-3 gap-4 max-nav:grid-cols-1">
           {(['body', 'heading', 'mono'] as const).map((role) => (
             <div key={role} className="flex flex-col gap-1.5">
               <label htmlFor={`font-picker-${role}`} className="text-xs">
@@ -310,7 +310,7 @@ export function AppearanceTab() {
         <SettingsRow title="Text size" help={`${textSize}%`}>
           <Slider
             aria-label="Text size"
-            className="w-[220px]"
+            className="w-55"
             min={MIN_SCALE}
             max={MAX_SCALE}
             step={5}

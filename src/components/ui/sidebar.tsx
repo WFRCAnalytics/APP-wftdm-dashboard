@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { BREAKPOINTS } from '@/lib/breakpoints'
 import { PanelLeft } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
@@ -43,7 +44,7 @@ import { Separator } from '@/components/ui/separator'
 
 const SIDEBAR_WIDTH_EXPANDED = 'w-64' // 16rem/256px
 const SIDEBAR_WIDTH_COLLAPSED = 'w-16' // 4rem/64px
-const MOBILE_BREAKPOINT_PX = 768 // Tailwind's own `md` breakpoint
+const MOBILE_BREAKPOINT_PX = BREAKPOINTS.md
 
 type SidebarState = 'expanded' | 'collapsed'
 

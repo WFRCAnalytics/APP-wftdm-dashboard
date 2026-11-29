@@ -42,7 +42,7 @@ export function pageTiles(): PageTile[] {
 }
 
 const ITEM =
-  'flex w-full items-center rounded-lg px-3 py-[7px] text-left font-body text-sm text-[var(--ink)] hover:bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--brand-text)]'
+  'flex w-full items-center rounded-nested px-3 py-1.5 text-left font-body text-sm text-[var(--ink)] hover:bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--brand-text)]'
 
 async function pngBytes(card: HTMLElement, ctx: { scenarios: string; year: number | undefined }, fill: string | null): Promise<Uint8Array> {
   const { svg, width, height } = await renderTileImage(card, ctx, fill)
@@ -132,18 +132,18 @@ export function PageExportButton({ pageTitle }: { pageTitle: string }) {
         aria-expanded={open}
         disabled={busy || count === 0}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-[34px] items-center gap-2 rounded-full px-3 font-body text-sm text-[var(--mute)] hover:bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] disabled:opacity-50"
+        className="inline-flex h-8.5 items-center gap-2 rounded-full px-3 font-body text-sm text-[var(--mute)] hover:bg-[color-mix(in_srgb,var(--ink)_8%,transparent)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)] disabled:opacity-50"
       >
         <Download className="size-4" aria-hidden="true" />
         {busy ? 'Exporting…' : 'Export all'}
       </button>
       {note && (
-        <span role="status" className="absolute right-0 top-full z-40 mt-1 whitespace-nowrap rounded-lg bg-[var(--ink)] px-3 py-1 font-body text-xs text-[var(--bg)]">
+        <span role="status" className="absolute right-0 top-full z-float mt-1 whitespace-nowrap rounded-lg bg-[var(--ink)] px-3 py-1 font-body text-xs text-[var(--bg)]">
           {note}
         </span>
       )}
       {open && (
-        <div role="menu" aria-label="Export all tiles" className="glass absolute right-0 top-full z-40 mt-1 w-[250px] rounded-[16px] p-1.5">
+        <div role="menu" aria-label="Export all tiles" className="glass absolute right-0 top-full z-float mt-1 w-62.5 nest-menu p-nest">
           <button role="menuitem" type="button" className={ITEM} onClick={() => run(data)}>
             All data (ZIP of CSV files)
           </button>

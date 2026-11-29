@@ -69,5 +69,5 @@
   rx: calc(var(--chart-r) * 1px);
 }
 .observable-plot-chart > figure > div {
-  gap: 14px;
+  gap: calc(var(--spacing) * 3.5);
 }

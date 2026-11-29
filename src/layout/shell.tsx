@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { below } from '@/lib/breakpoints'
 import { LayoutDashboard } from 'lucide-react'
 
 import { landingIndex } from '@/config'
@@ -70,7 +71,7 @@ export function Shell({
   const [navPinned, setNavPinned] = useState(false)
   const tabbed = useTabsPlan(dashboards[activeIndex] ?? dashboards[0]) !== null
   // Below 760px the nav is a sheet opened from the header instead of a fixed rail.
-  const mobile = useMediaQuery('(max-width: 759px)')
+  const mobile = useMediaQuery(below('md'))
 
   if (dashboards.length === 0) {
     return (
@@ -105,7 +106,7 @@ export function Shell({
         onPinnedChange={setNavPinned}
       />
       {/* A chromeless full-page panel needs a DEFINITE height for its `height: 100%` chain (min-height does not give one). */}
-      <main className={cn('flex flex-col', chromeless || tabbed ? 'h-dvh' : 'min-h-screen', tabbed && 'overflow-hidden', !mobile && 'transition-[padding-left] duration-[220ms] ease-out', !mobile && (navPinned ? 'pl-[276px]' : 'pl-[96px]'))}>
+      <main className={cn('flex flex-col', chromeless || tabbed ? 'h-dvh' : 'min-h-screen', tabbed && 'overflow-hidden', !mobile && 'transition-[padding-left] duration-[220ms] ease-out', !mobile && (navPinned ? 'pl-69' : 'pl-24'))}>
         {!chromeless && (
           <PageHeader title={active.header.title} subtitle={active.header.description} onMenu={mobile ? () => setMenuOpen(true) : undefined}>
             <div className="flex min-w-0 max-w-full items-center gap-2.5">
@@ -119,7 +120,7 @@ export function Shell({
             type="button"
             aria-label="Open navigation"
             onClick={() => setMenuOpen(true)}
-            className="fixed left-3 top-3 z-30 rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] px-3 py-2 text-sm text-[var(--ink)]"
+            className="fixed left-3 top-3 z-header rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] px-3 py-2 text-sm text-[var(--ink)]"
           >
             Menu
           </button>

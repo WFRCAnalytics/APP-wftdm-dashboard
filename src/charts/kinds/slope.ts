@@ -38,7 +38,7 @@ const kind: ChartKind = {
     const plot = Plot.plot({
       width: env.width,
       height: env.height,
-      style: { background: 'transparent', color: t.mute, fontFamily: t.font, fontSize: '12px', overflow: 'visible' },
+      style: { background: 'transparent', color: t.mute, fontFamily: t.font, fontSize: 'var(--text-meta)', overflow: 'visible' },
       marginLeft: 120,
       marginRight: 120,
       marginTop: 14,

@@ -174,7 +174,7 @@ function Builder({ m, openPicker }: { m: DataTabModel; openPicker(kind: 'cols' |
           </div>
         </div>
       )}
-      <div className={`pipe ${s.detached ? 'dis' : ''}`} style={{ padding: '14px 18px 4px' }}>
+      <div className={`pipe ${s.detached ? 'dis' : ''}`} style={{ padding: 'calc(var(--spacing) * 3.5) calc(var(--spacing) * 4.5) calc(var(--spacing) * 1)' }}>
         <Step tone="s-src" icon={<Table2 size={16} aria-hidden="true" />} title="Table" count={rows(m.counts.source)} summary={s.table.replace(/^[tm]:/, '')} open={openStep === 'table'} onToggle={toggle('table')}>
           <TablePicker ariaLabel="Source table" label={s.table.startsWith('m:') ? `My table · ${s.mine.find((t) => `m:${t.id}` === s.table)?.name ?? ''}` : s.table.replace(/^t:/, '') || 'Pick a table'}
             items={[

@@ -1,5 +1,6 @@
 import { useMemo, useSyncExternalStore } from 'react'
 
+import { below } from '@/lib/breakpoints'
 import { useResolvedView } from '@/hooks/useViewContext'
 import { useScenarioList } from '@/hooks/useScenarioList'
 import { Segmented } from '@/components/ui/segmented'
@@ -32,7 +33,7 @@ function CompareToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) 
       data-testid="control-compare"
       onClick={() => onChange(!on)}
       className={cn(
-        'inline-flex h-[38px] items-center gap-[10px] rounded-full border pl-2 pr-[14px] font-body text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
+        'inline-flex h-9.5 items-center gap-2.5 rounded-full border pl-2 pr-3.5 font-body text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
         on
           ? 'border-[var(--brand)] bg-[color-mix(in_srgb,var(--brand)_24%,transparent)] text-[var(--ink)]'
           : 'border-[var(--glass-line)] bg-transparent text-[var(--mute)] hover:text-[var(--ink)]',
@@ -41,14 +42,14 @@ function CompareToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) 
       <span
         aria-hidden="true"
         className={cn(
-          'relative h-5 w-[34px] shrink-0 rounded-full transition-colors',
+          'relative h-5 w-8.5 shrink-0 rounded-full transition-colors',
           on ? 'bg-[var(--brand)]' : 'bg-[color-mix(in_srgb,var(--ink)_18%,transparent)]',
         )}
       >
         <span
           className={cn(
-            'absolute left-[3px] top-[3px] size-[14px] rounded-full transition-transform',
-            on ? 'translate-x-[14px] bg-[var(--primary-foreground)]' : 'bg-[var(--ink)]',
+            'absolute left-0.5 top-0.5 size-3.5 rounded-full transition-transform',
+            on ? 'translate-x-3.5 bg-[var(--primary-foreground)]' : 'bg-[var(--ink)]',
           )}
         />
       </span>
@@ -90,7 +91,7 @@ export function ControlBar() {
   const showFocus = scenarios.length + rounds.length > 1
   const showCompare = independent.length >= 2
   // a hook, so it stays above the early return: the bar appears and disappears as scenarios come and go
-  const showShort = useMediaQuery('(max-width: 1399px)')
+  const showShort = useMediaQuery(below('wider'))
   if (!showYear && !showFocus && !showCompare) return null
 
   const compareOn = showCompare && compareState.compare
@@ -99,7 +100,7 @@ export function ControlBar() {
   // chip (focus, compared, reference), Show (greyed out while Compare is off) and the Compare toggle, right-most. Nothing wraps; the chip is the flexible item.
   return (
     <div
-      className="glass flex min-w-0 max-w-full origin-top-right flex-nowrap items-center gap-2 rounded-full px-2 py-[7px] max-[640px]:flex-wrap max-[640px]:rounded-[24px] [animation:control-bar-expand_260ms_cubic-bezier(0.2,0.8,0.2,1)]"
+      className="glass flex min-w-0 max-w-full origin-top-right flex-nowrap items-center gap-2 rounded-full px-2 py-1.5 max-phone:flex-wrap max-phone:rounded-3xl [animation:control-bar-expand_260ms_cubic-bezier(0.2,0.8,0.2,1)]"
       data-testid="control-bar"
     >
       {showYear && <YearControl years={deployment.years} year={view.year} onChange={setYear} />}
@@ -107,7 +108,7 @@ export function ControlBar() {
       {showCompare && (
         <Segmented
           size="lg"
-          className={cn('h-[38px]', !compareOn && 'pointer-events-none opacity-45')}
+          className={cn('h-9.5', !compareOn && 'pointer-events-none opacity-45')}
           label="Show"
           value={compareState.display}
           options={[

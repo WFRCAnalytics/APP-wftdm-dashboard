@@ -32,7 +32,7 @@
    SAME border+shadow combination, not one or the other.
    MapLibre's own bare .maplibregl-ctrl-group default (confirmed
    directly in the installed maplibre-gl.css: `background:#fff;
-   border-radius:4px` — no shadow at all) is exactly why this control
+   border-radius:var(--radius-base)` — no shadow at all) is exactly why this control
    read as unpolished before: real, polished mapping products don't
    leave floating map chrome flat against the canvas — Google Maps' own
    zoom stack, Mapbox Studio's control rail, and ArcGIS Online's own
@@ -50,7 +50,7 @@
    resolved to var(--foreground) (white in dark mode), but this group's
    background stayed MapLibre's hardcoded #fff, producing white-on-white,
    illegible "3D" text. Root cause: MapLibre's own `.maplibregl-ctrl-group{
-   background:#fff; border-radius:4px }` (confirmed directly in the
+   background:#fff; border-radius:var(--radius-base) }` (confirmed directly in the
    installed maplibre-gl.css) and this rule are BOTH single-class
    selectors — tied specificity (0,1,0) — and MapLibre's rule was winning
    the tie in the actual built cascade. `border`/`box-shadow` have no
@@ -168,7 +168,7 @@
   border: 0;
   cursor: pointer;
   font-family: var(--font-heading);
-  font-size: 11px;
+  font-size: var(--text-caption);
   font-weight: 600;
   color: var(--foreground);
 }
@@ -351,7 +351,7 @@
    buttons, and the fit-to-extents button joined under + / - / compass as one column, the same set in the same order.
    Colours stay on the rules above (--card, --border: the same tones as the zone maps' --surface and --line). */
 .maplibregl-ctrl-group {
-  border-radius: 10px !important;
+  border-radius: var(--radius-lg) !important;
   overflow: hidden;
 }
 .maplibregl-ctrl-group button,

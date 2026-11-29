@@ -394,21 +394,21 @@ export function BasemapTab() {
   return (
     // The tab fills the modal body: a fixed title, then two columns. The style cards on the left scroll on their own; the
     // preview card on the right never scrolls with them.
-    <div className="flex h-full min-h-0 flex-col max-[1100px]:h-auto">
+    <div className="flex h-full min-h-0 flex-col max-band:h-auto">
       <TabHeader title="Basemap">
         Choose the map underneath every zone map and flow map. Pick a style to preview it, then apply. Nothing changes until
         you apply.
       </TabHeader>
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_310px] gap-5 max-[1100px]:grid-cols-1">
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_--spacing(77.5)] gap-5 max-band:grid-cols-1">
         <div className="flex min-h-0 flex-col gap-2">
           <div
             data-testid="basemap-sections-scroll"
-            className="scrollbar-thin flex min-h-0 flex-1 flex-col overflow-y-auto pr-1 max-[1100px]:overflow-visible"
+            className="scrollbar-thin flex min-h-0 flex-1 flex-col overflow-y-auto pr-1 max-band:overflow-visible"
           >
             {visibleSections.map((section) => (
               <div key={section.heading}>
                 <GroupHeading>{section.heading}</GroupHeading>
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2.5" role="radiogroup" aria-label={section.heading}>
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(--spacing(26),1fr))] gap-2.5" role="radiogroup" aria-label={section.heading}>
                   {section.entries.map((entry) => (
                     <StyleCard
                       key={entry.name}
@@ -429,7 +429,7 @@ export function BasemapTab() {
             {visibleFlavors.length > 0 && (
             <div>
               <GroupHeading>Protomaps</GroupHeading>
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2.5" role="radiogroup" aria-label="Protomaps">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(--spacing(26),1fr))] gap-2.5" role="radiogroup" aria-label="Protomaps">
                 {visibleFlavors.map((name) => {
                   const { label, icon } = PROTOMAPS_FLAVOR_LABEL_AND_ICON[name]
                   return (
@@ -463,7 +463,7 @@ export function BasemapTab() {
               empty / ready; part of the same stage-then-Apply flow. */}
           {!hideRaster && (
           <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[var(--line)] pt-3">
-            <span className="text-[12.5px] font-medium text-[var(--ink)]">Raster tiles</span>
+            <span className="text-meta font-medium text-[var(--ink)]">Raster tiles</span>
             {rasterStatus.kind === 'loading' && (
               <div data-testid="raster-loading-skeleton" className="h-9 flex-1 animate-pulse rounded-md bg-muted motion-reduce:animate-none" />
             )}
@@ -501,7 +501,7 @@ export function BasemapTab() {
               href="https://leaflet-extras.github.io/leaflet-providers/preview/"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded text-[12.5px] text-[var(--brand-text)] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
+              className="rounded text-meta text-[var(--brand-text)] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
             >
               Explore options
             </a>
@@ -509,8 +509,8 @@ export function BasemapTab() {
           )}
         </div>
 
-        <aside className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--tile-hi)] max-[1100px]:order-first">
-          <div className="relative min-h-[220px] w-full flex-1">
+        <aside className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--tile-hi)] max-band:order-first">
+          <div className="relative min-h-55 w-full flex-1">
             <div ref={previewContainerRef} className="h-full w-full" />
             {previewError && (
               <div
@@ -525,7 +525,7 @@ export function BasemapTab() {
             <b className="block font-medium">{describeSelection(stagedSelection).name}</b>
             <small className="text-[var(--mute)]">{describeSelection(stagedSelection).group}</small>
             {isProtomapsFlavorName(stagedSelection) && !protomapsSource && (
-              <p className="mt-2 text-[12.5px] text-[var(--warn)]">
+              <p className="mt-2 text-meta text-[var(--warn)]">
                 This style needs a PMTiles source in the deployment settings. Until one is set, it shows a blank map.
               </p>
             )}
@@ -588,7 +588,7 @@ function StyleCard({ name, label, icon: Icon, staged, inUse, recommended, disabl
       onClick={onPick}
       title={disabled ? 'No Protomaps source configured' : recommended ? 'Recommended: the app default for unconfigured map panels' : undefined}
       className={cn(
-        'flex flex-col items-stretch justify-start overflow-hidden rounded-[12px] border-2 bg-[var(--tile-hi)] p-0 text-left shadow-[0_0_0_1px_var(--line)] transition-colors motion-reduce:transition-none',
+        'flex flex-col items-stretch justify-start overflow-hidden rounded-xl border-2 bg-[var(--tile-hi)] p-0 text-left shadow-hairline transition-colors motion-reduce:transition-none',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
         'disabled:cursor-not-allowed disabled:opacity-50',
         staged
@@ -599,15 +599,15 @@ function StyleCard({ name, label, icon: Icon, staged, inUse, recommended, disabl
       <span
         aria-hidden="true"
         className={cn(
-          'flex h-[48px] w-full shrink-0 items-center justify-center',
+          'flex h-12 w-full shrink-0 items-center justify-center',
           DARK_STYLE.test(name)
-            ? 'bg-[linear-gradient(135deg,#2c3644,#1a212b)] text-[#9fb0c4]'
-            : 'bg-[linear-gradient(135deg,#eef2f6,#d6dee8)] text-[#5b6b80]',
+            ? 'bg-[linear-gradient(135deg,var(--map-thumb-dark-a),var(--map-thumb-dark-b))] text-[var(--map-thumb-dark-ink)]'
+            : 'bg-[linear-gradient(135deg,var(--map-thumb-light-a),var(--map-thumb-light-b))] text-[var(--map-thumb-light-ink)]',
         )}
       >
         <Icon className="h-5 w-5" />
       </span>
-      <span className="flex items-center gap-1 px-2.5 py-[7px] text-[12.5px]">
+      <span className="flex items-center gap-1 px-2.5 py-1.5 text-meta">
         {label}
         {inUse && (
           <span data-testid="style-in-use" className="ml-auto grid size-4 shrink-0 place-items-center rounded-full bg-[var(--pill-on-bg)] text-[var(--pill-on-fg)]">
@@ -616,7 +616,7 @@ function StyleCard({ name, label, icon: Icon, staged, inUse, recommended, disabl
           </span>
         )}
       </span>
-      {note && <small className="-mt-1 block px-2.5 pb-[7px] text-[11px] text-[var(--warn)]">{note}</small>}
+      {note && <small className="-mt-1 block px-2.5 pb-1.5 text-caption text-[var(--warn)]">{note}</small>}
     </button>
   )
 }

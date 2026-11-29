@@ -113,11 +113,11 @@ const PAIRINGS: Array<{
   expectedLight: number
   expectedDark: number
 }> = [
-  { name: 'foreground/background', foreground: 'foreground', base: 'background', expectedLight: 15.44, expectedDark: 17.29 },
-  { name: 'card-foreground/card', foreground: 'card-foreground', base: 'card', expectedLight: 18.64, expectedDark: 15.55 },
-  { name: 'popover-foreground/popover', foreground: 'popover-foreground', base: 'popover', expectedLight: 18.64, expectedDark: 15.4 },
-  { name: 'primary-foreground/primary', foreground: 'primary-foreground', base: 'primary', expectedLight: 14.3, expectedDark: 12.75 },
-  { name: 'secondary-foreground/secondary', foreground: 'secondary-foreground', base: 'secondary', expectedLight: 17.52, expectedDark: 14.42 },
+  { name: 'foreground/background', foreground: 'foreground', base: 'background', expectedLight: 14.22, expectedDark: 14.56 },
+  { name: 'card-foreground/card', foreground: 'card-foreground', base: 'card', expectedLight: 15.63, expectedDark: 13.13 },
+  { name: 'popover-foreground/popover', foreground: 'popover-foreground', base: 'popover', expectedLight: 15.63, expectedDark: 12.80 },
+  { name: 'primary-foreground/primary', foreground: 'primary-foreground', base: 'primary', expectedLight: 14.30, expectedDark: 9.28 },
+  { name: 'secondary-foreground/secondary', foreground: 'secondary-foreground', base: 'secondary', expectedLight: 13.99, expectedDark: 11.65 },
   // 'muted-foreground/muted' is deliberately NOT in this list — see the
   // dedicated, separately-asserted test below this array for why.
   //
@@ -132,22 +132,22 @@ const PAIRINGS: Array<{
   // neutral-200 reuses this file's own already-proven --border/--input
   // value rather than guessing a fourth new one. See tokens.css's own
   // comment on this declaration for the full, three-attempt history.
-  { name: 'accent-foreground/accent', foreground: 'accent-foreground', base: 'accent', expectedLight: 15.71, expectedDark: 12.76 },
+  { name: 'accent-foreground/accent', foreground: 'accent-foreground', base: 'accent', expectedLight: 12.90, expectedDark: 10.70 },
   // 024-settings-modal-visual-redesign: --success/--success-foreground,
   // added for the Scenarios tab's "ready" status indicator (research.md
   // §2) — unchanged by this feature, values carried over verbatim.
-  { name: 'success-foreground/success', foreground: 'success-foreground', base: 'success', expectedLight: 5.36, expectedDark: 8.79 },
+  { name: 'success-foreground/success', foreground: 'success-foreground', base: 'success', expectedLight: 5.36, expectedDark: 8.84 },
   // 030-sidebar-navigation's own --sidebar-* token group — new real
   // pairings this feature added token values for (data-model.md §1),
   // consumed for real by sidebar.tsx (T018).
-  { name: 'sidebar-foreground/sidebar', foreground: 'sidebar-foreground', base: 'sidebar', expectedLight: 18.64, expectedDark: 15.55 },
-  { name: 'sidebar-primary-foreground/sidebar-primary', foreground: 'sidebar-primary-foreground', base: 'sidebar-primary', expectedLight: 14.3, expectedDark: 12.75 },
+  { name: 'sidebar-foreground/sidebar', foreground: 'sidebar-foreground', base: 'sidebar', expectedLight: 15.63, expectedDark: 13.13 },
+  { name: 'sidebar-primary-foreground/sidebar-primary', foreground: 'sidebar-primary-foreground', base: 'sidebar-primary', expectedLight: 14.30, expectedDark: 9.28 },
   // 061-appearance-controls (follow-up, final x3): same fix, same reason
   // as --accent above — light-mode --sidebar-accent is now #e5e5e5, not
   // shadcn's own stock value (#f5f5f5), for genuine hover/active
   // visibility against --sidebar (#fafafa). See tokens.css's own comment
   // for the full history.
-  { name: 'sidebar-accent-foreground/sidebar-accent', foreground: 'sidebar-accent-foreground', base: 'sidebar-accent', expectedLight: 15.71, expectedDark: 12.76 },
+  { name: 'sidebar-accent-foreground/sidebar-accent', foreground: 'sidebar-accent-foreground', base: 'sidebar-accent', expectedLight: 12.90, expectedDark: 10.70 },
 ]
 
 // 033-shadcn-default-theme (T009): a REAL finding worth its own note —
@@ -200,13 +200,13 @@ describe('token contrast (WCAG 2.1 AA)', () => {
   it('muted-foreground/muted: light mode meets WCAG AA (the redesign palette closes the old shadcn near-miss)', () => {
     const ratio = contrastRatio(resolveColor(rootMap, 'muted-foreground'), resolveColor(rootMap, 'muted'))
     expect(ratio).toBeGreaterThanOrEqual(WCAG_AA_MIN_CONTRAST)
-    expect(ratio).toBeCloseTo(5.7, 1)
+    expect(ratio).toBeCloseTo(5.12, 1)
   })
 
   it('muted-foreground/muted: dark mode meets WCAG AA (>=4.5:1)', () => {
     const ratio = contrastRatio(resolveColor(darkMap, 'muted-foreground'), resolveColor(darkMap, 'muted'))
     expect(ratio).toBeGreaterThanOrEqual(WCAG_AA_MIN_CONTRAST)
-    expect(ratio).toBeCloseTo(5.68, 1)
+    expect(ratio).toBeCloseTo(5.79, 1)
   })
 })
 
@@ -233,11 +233,11 @@ const WCAG_NON_TEXT_MIN_CONTRAST = 3.0
 // WFRC-brand dark background to shadcn's real #0a0a0a) — the chart hues
 // they're measured against are the same values as before this feature.
 const CHART_TOKENS: Array<{ name: string; expectedLight: number; expectedDark: number }> = [
-  { name: 'chart-1', expectedLight: 3.02, expectedDark: 8.08 },
-  { name: 'chart-2', expectedLight: 3.02, expectedDark: 11.7 },
-  { name: 'chart-3', expectedLight: 3.01, expectedDark: 9.11 },
-  { name: 'chart-4', expectedLight: 3.26, expectedDark: 11.06 },
-  { name: 'chart-5', expectedLight: 3.12, expectedDark: 10.15 },
+  { name: 'chart-1', expectedLight: 3.05, expectedDark: 7.12 },
+  { name: 'chart-2', expectedLight: 3.03, expectedDark: 10.30 },
+  { name: 'chart-3', expectedLight: 3.05, expectedDark: 8.02 },
+  { name: 'chart-4', expectedLight: 3.18, expectedDark: 9.74 },
+  { name: 'chart-5', expectedLight: 3.04, expectedDark: 8.94 },
 ]
 
 describe('chart-color contrast (WCAG 2.1 non-text minimum, 3:1)', () => {
@@ -286,63 +286,63 @@ describe('chart-color contrast (WCAG 2.1 non-text minimum, 3:1)', () => {
 // --chart-1..5/--success/--success-foreground are deliberately excluded
 // (unchanged by this feature, already covered by their own tests above).
 const EXPECTED_LIGHT_HEX: Record<string, string> = {
-  background: '#e6eaf0',
-  foreground: '#0e131a',
-  card: '#ffffff',
-  'card-foreground': '#0e131a',
-  popover: '#ffffff',
-  'popover-foreground': '#0e131a',
+  background: '#f4f1ea',
+  foreground: '#24211c',
+  card: '#fdfcf9',
+  'card-foreground': '#24211c',
+  popover: '#fdfcf9',
+  'popover-foreground': '#24211c',
   primary: '#1b2a47',
   'primary-foreground': '#ffffff',
-  secondary: '#f6f8fb',
-  'secondary-foreground': '#0e131a',
-  muted: '#f6f8fb',
-  'muted-foreground': '#586376',
-  accent: '#e8ecf1',
-  'accent-foreground': '#0e131a',
+  secondary: '#f3efe7',
+  'secondary-foreground': '#24211c',
+  muted: '#f3efe7',
+  'muted-foreground': '#6a6458',
+  accent: '#ebe6dc',
+  'accent-foreground': '#24211c',
   destructive: '#d13e3b',
   'destructive-foreground': '#ffffff',
-  border: '#dbe1e9',
-  input: '#dbe1e9',
+  border: '#e2dccf',
+  input: '#e2dccf',
   ring: '#1b2a47',
-  sidebar: '#ffffff',
-  'sidebar-foreground': '#0e131a',
+  sidebar: '#fdfcf9',
+  'sidebar-foreground': '#24211c',
   'sidebar-primary': '#1b2a47',
   'sidebar-primary-foreground': '#ffffff',
-  'sidebar-accent': '#e8ecf1',
-  'sidebar-accent-foreground': '#0e131a',
-  'sidebar-border': '#dbe1e9',
+  'sidebar-accent': '#ebe6dc',
+  'sidebar-accent-foreground': '#24211c',
+  'sidebar-border': '#e2dccf',
   'sidebar-ring': '#1b2a47',
 }
 
 const EXPECTED_DARK_HEX: Record<string, string> = {
-  background: '#090c11',
-  foreground: '#eef1f5',
-  card: '#141922',
-  'card-foreground': '#eef1f5',
-  popover: '#151a23',
-  'popover-foreground': '#eef1f5',
-  primary: '#c9d6f2',
-  'primary-foreground': '#0e131c',
-  secondary: '#1a202b',
-  'secondary-foreground': '#eef1f5',
-  muted: '#1a202b',
-  'muted-foreground': '#8f99a9',
-  accent: '#222a36',
-  'accent-foreground': '#eef1f5',
+  background: '#1c1b19',
+  foreground: '#edece8',
+  card: '#252421',
+  'card-foreground': '#edece8',
+  popover: '#272623',
+  'popover-foreground': '#edece8',
+  primary: '#a3bde4',
+  'primary-foreground': '#15181d',
+  secondary: '#2e2d2a',
+  'secondary-foreground': '#edece8',
+  muted: '#2e2d2a',
+  'muted-foreground': '#aaa8a1',
+  accent: '#34332f',
+  'accent-foreground': '#edece8',
   destructive: '#f36b68',
   'destructive-foreground': '#ffffff',
-  border: '#ffffff17',
+  border: '#3a3934',
   input: '#ffffff1f',
-  ring: '#c9d6f2',
-  sidebar: '#141922',
-  'sidebar-foreground': '#eef1f5',
-  'sidebar-primary': '#c9d6f2',
-  'sidebar-primary-foreground': '#0e131c',
-  'sidebar-accent': '#222a36',
-  'sidebar-accent-foreground': '#eef1f5',
-  'sidebar-border': '#ffffff17',
-  'sidebar-ring': '#c9d6f2',
+  ring: '#a3bde4',
+  sidebar: '#252421',
+  'sidebar-foreground': '#edece8',
+  'sidebar-primary': '#a3bde4',
+  'sidebar-primary-foreground': '#15181d',
+  'sidebar-accent': '#34332f',
+  'sidebar-accent-foreground': '#edece8',
+  'sidebar-border': '#3a3934',
+  'sidebar-ring': '#a3bde4',
 }
 
 describe('token literal hex values match the 063 redesign palette (project-docs/redesign/01-visual-language.md)', () => {

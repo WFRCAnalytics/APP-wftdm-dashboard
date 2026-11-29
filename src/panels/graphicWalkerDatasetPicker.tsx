@@ -110,7 +110,7 @@ export function DatasetPicker({
     // empty/broken popover.
     return (
       <div className="mb-3">
-        <div className="inline-flex h-[38px] items-center gap-2 rounded-full border border-dashed border-[var(--glass-line)] px-[14px] font-body text-sm text-[var(--mute)]">
+        <div className="inline-flex h-9.5 items-center gap-2 rounded-full border border-dashed border-[var(--glass-line)] px-3.5 font-body text-sm text-[var(--mute)]">
           <Database className="h-4 w-4" />
           No dataset available to explore
         </div>
@@ -130,7 +130,7 @@ export function DatasetPicker({
             aria-label="Choose dataset to explore"
             aria-haspopup="listbox"
             aria-expanded={open}
-            className="inline-flex h-[38px] max-w-full items-center gap-2 rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] pl-[14px] pr-3 font-body shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-[var(--mute)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
+            className="inline-flex h-9.5 max-w-full items-center gap-2 rounded-full border border-[var(--glass-line)] bg-[var(--tile-hi)] pl-3.5 pr-3 font-body shadow-inset-hi transition-colors hover:border-[var(--mute)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]"
           >
             <Database className="h-4 w-4 shrink-0 text-[var(--mute)]" />
             <span className="text-xs text-[var(--mute)]">Table</span>

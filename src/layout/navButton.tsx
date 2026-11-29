@@ -12,10 +12,10 @@ export interface NavButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> 
 }
 
 /** The look of one nav item, shared by the buttons and the documentation link so they cannot drift apart. 48px tall with
- * 14px side padding: the 20px icon has 14px of air on every side, so the collapsed rail's selected pill is a 48 x 48 square
+ * 14px side padding: the calc(var(--spacing) * 5) icon has calc(var(--spacing) * 3.5) of air on every side, so the collapsed rail's selected pill is a 48 x 48 square
  * and the icon sits at the same place collapsed and expanded. */
 export const NAV_ITEM_CLASS = cn(
-  'flex h-12 w-full items-center gap-3 overflow-hidden rounded-[15px] px-[14px] text-left font-body text-[14px] font-medium text-[var(--mute)] transition-colors',
+  'flex h-12 w-full items-center gap-3 overflow-hidden rounded-nested px-3.5 text-left font-body text-body font-medium text-[var(--mute)] transition-colors',
   'hover:bg-[color-mix(in_srgb,var(--ink)_7%,transparent)] hover:text-[var(--ink)]',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
 )

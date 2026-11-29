@@ -13,7 +13,7 @@ function watch(page: Page): string[] {
   return problems
 }
 
-const tile = (page: Page, title: string) => page.locator('div[class*="rounded-[24px]"]').filter({ hasText: title }).first()
+const tile = (page: Page, title: string) => page.locator('[data-slot="card"]').filter({ hasText: title }).first()
 
 async function sweep(page: Page, region: ReturnType<Page['locator']>, y = 0.5) {
   await region.scrollIntoViewIfNeeded()

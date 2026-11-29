@@ -311,7 +311,7 @@ function Drawing({ shape }: { shape: SkeletonShape }): ReactNode {
                     const left = Math.max(6, Math.min(100, base + (jit(i, 6) - 0.5) * 5))
                     const right = Math.max(6, Math.min(100, base * 0.96 + (a > 0.7 ? 5 * ((a - 0.7) / 0.3) : 0) + (jit(i, 7) - 0.5) * 5))
                     return (
-                      <div key={i} className="flex min-h-0 flex-1 items-stretch gap-[3px]">
+                      <div key={i} className="flex min-h-0 flex-1 items-stretch gap-0.5">
                         <div className="flex flex-1 justify-end rounded-l-md bg-[var(--sk-line)]"><div className="rounded-l-md bg-[var(--sk)]" style={{ width: `${left}%` }} /></div>
                         <div className="flex-1 rounded-r-md bg-[var(--sk-line)]"><div className="h-full rounded-r-md bg-[var(--sk)] opacity-70" style={{ width: `${right}%` }} /></div>
                       </div>
@@ -380,7 +380,7 @@ function Drawing({ shape }: { shape: SkeletonShape }): ReactNode {
                   return (
                     <div key={i} className="flex min-h-0 flex-1 items-center gap-3">
                       <div className={cn(STUB, 'h-2 shrink-0')} style={{ width: 44 + jit(i, 9) * 34 }} />
-                      <div className="flex h-5 flex-1 gap-[2px] overflow-hidden rounded-md">
+                      <div className="flex h-5 flex-1 gap-0.5 overflow-hidden rounded-md">
                         {raw.map((v, j) => <div key={j} className="h-full bg-[var(--sk)]" style={{ width: `${(v / sum) * 100}%`, opacity: [1, 0.7, 0.45, 0.25][j] }} />)}
                       </div>
                     </div>
@@ -425,7 +425,7 @@ function Drawing({ shape }: { shape: SkeletonShape }): ReactNode {
           <div className="flex w-14 flex-col justify-between py-2">
             {Array.from({ length: 6 }, (_, i) => <div key={i} className={cn(STUB, 'h-1.5 w-full')} />)}
           </div>
-          <div className="relative min-w-0 max-w-[420px] flex-1 border-x border-[var(--sk-line)]">
+          <div className="relative min-w-0 max-w-105 flex-1 border-x border-[var(--sk-line)]">
             <Svg stretch>
               {[[8, 20], [24, 14], [40, 44], [58, 56], [74, 70], [90, 86]].map(([a, b], i) => (
                 <g key={i}>
@@ -478,9 +478,9 @@ function Drawing({ shape }: { shape: SkeletonShape }): ReactNode {
               <div className="flex h-full flex-col gap-2">
                 <div className="flex min-h-0 flex-1 gap-3">
                   <Axis n={rows} />
-                  <div className="grid min-w-0 flex-1 gap-[2px]" style={{ gridTemplateColumns: `repeat(${HEAT_COLS}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>
+                  <div className="grid min-w-0 flex-1 gap-0.5" style={{ gridTemplateColumns: `repeat(${HEAT_COLS}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>
                     {Array.from({ length: HEAT_COLS * rows }, (_, i) => (
-                      <div key={i} className="rounded-[2px] bg-[var(--sk)]" style={{ opacity: heatCell(i % HEAT_COLS, Math.floor(i / HEAT_COLS), rows) }} />
+                      <div key={i} className="rounded-xs bg-[var(--sk)]" style={{ opacity: heatCell(i % HEAT_COLS, Math.floor(i / HEAT_COLS), rows) }} />
                     ))}
                   </div>
                 </div>
@@ -493,7 +493,7 @@ function Drawing({ shape }: { shape: SkeletonShape }): ReactNode {
     case 'waffle':
       return (
         <div className="flex h-full items-center justify-center gap-8">
-          <div className="aspect-square h-full max-h-[260px] min-w-0">
+          <div className="aspect-square h-full max-h-65 min-w-0">
             <Svg box="0 0 100 100">
               {Array.from({ length: 100 }, (_, i) => {
                 const col = i % 10, row = 9 - Math.floor(i / 10), n = col * 10 + (9 - row)
@@ -514,7 +514,7 @@ function Drawing({ shape }: { shape: SkeletonShape }): ReactNode {
     case 'donut':
       return (
         <div className="flex h-full items-center justify-center gap-8">
-          <div className="aspect-square h-full max-h-[260px] min-w-0">
+          <div className="aspect-square h-full max-h-65 min-w-0">
             <Svg box="0 0 100 100">
               {split([38, 24, 17, 12, 6, 3], 0, TAU, 0.045).map(([a0, a1], i) => (
                 <path key={i} d={sector(26, 42, a0, a1)} fill="var(--sk)" fillOpacity={[1, 0.7, 0.5, 0.36, 0.26, 0.18][i]} />
@@ -610,7 +610,7 @@ function Drawing({ shape }: { shape: SkeletonShape }): ReactNode {
             ))}
           </div>
           <div className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-md border border-[var(--sk-line)] px-1.5 py-1">
-            {[0.15, 0.3, 0.5, 0.75, 1].map((o) => <div key={o} className="size-2 rounded-[2px] bg-[var(--sk)]" style={{ opacity: o }} />)}
+            {[0.15, 0.3, 0.5, 0.75, 1].map((o) => <div key={o} className="size-2 rounded-xs bg-[var(--sk)]" style={{ opacity: o }} />)}
           </div>
         </div>
       )

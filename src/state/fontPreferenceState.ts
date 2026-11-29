@@ -9,7 +9,7 @@ export type FontRole = 'body' | 'heading' | 'mono'
 
 // 071-network-block: with `network.fonts: bundled` only the fonts that ship with the app may be chosen: the self-hosted default and the
 // platform's own font, neither of which loads anything from an outside host. Any other family (a Google font) is refused.
-export const DEFAULT_FONT = 'Schibsted Grotesk'
+export const DEFAULT_FONT = 'Hanken Grotesk'
 export const SYSTEM_FONT = 'System UI'
 export const BUNDLED_FONTS: readonly string[] = [DEFAULT_FONT, SYSTEM_FONT]
 
