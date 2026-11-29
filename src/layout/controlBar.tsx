@@ -34,8 +34,9 @@ export function CompareToggle({ on, onChange, compact = false }: { on: boolean; 
       data-testid="control-compare"
       onClick={() => onChange(!on)}
       className={cn(
-        'inline-flex shrink-0 items-center gap-2.5 rounded-full border pl-2 pr-3.5 font-body text-sm font-medium',
-        compact ? 'h-8 text-meta' : 'h-9.5',
+        // concentric: the track sits as far from the pill's left edge as from its top (1px border + padding = (height - 20px) / 2)
+        'inline-flex shrink-0 items-center gap-2.5 rounded-full border pr-3.5 font-body text-sm font-medium',
+        compact ? 'h-8 pl-1.25 text-meta' : 'h-9.5 pl-2',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-text)]',
         on
           ? 'border-[var(--brand)] bg-[color-mix(in_srgb,var(--brand)_24%,transparent)] text-[var(--ink)]'
@@ -51,7 +52,7 @@ export function CompareToggle({ on, onChange, compact = false }: { on: boolean; 
       >
         <span
           className={cn(
-            'absolute left-0.5 top-0.5 size-3.5 rounded-full transition-transform',
+            'absolute left-0.5 top-0.5 size-4 rounded-full transition-transform',
             on ? 'translate-x-3.5 bg-[var(--primary-foreground)]' : 'bg-[var(--ink)]',
           )}
         />

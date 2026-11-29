@@ -64,9 +64,9 @@ function useEntries(): { entries: Entry[]; extraReference: string | null } {
 
 function Tag({ kind }: { kind: 'focus' | 'reference' }) {
   return kind === 'focus' ? (
-    <span className="pill-on shrink-0 rounded-full px-1.5 py-0.5 font-body text-caption font-semibold">Focus</span>
+    <span className="pill-on inline-flex h-5 shrink-0 items-center rounded-full px-1.5 font-body text-caption font-semibold">Focus</span>
   ) : (
-    <span className="shrink-0 rounded-full border border-dashed border-[var(--mute)] px-1.5 py-px font-body text-caption text-[var(--mute)]">Reference</span>
+    <span className="inline-flex h-5 shrink-0 items-center rounded-full border border-dashed border-[var(--mute)] px-1.5 font-body text-caption text-[var(--mute)]">Reference</span>
   )
 }
 
@@ -88,7 +88,9 @@ export function ScenarioList({ orientation }: { orientation: 'vertical' | 'horiz
       onMouseEnter={() => setHoveredRun(e.run)}
       onMouseLeave={() => setHoveredRun(null)}
       className={cn(
-        'group/sc relative flex min-w-0 items-center gap-1 pr-1',
+        'group/sc relative flex min-w-0 items-center gap-1',
+        // concentric: a tag at the chip's end sits as far from its right edge as from its top
+        !vertical && (e.focus || e.reference) ? 'pr-1.5' : 'pr-1',
         vertical
           ? cn('rounded-xl hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]', e.focus && 'bg-[color-mix(in_srgb,var(--ink)_6%,transparent)]')
           : cn('shrink-0 rounded-full border bg-[var(--tile)]', e.reference ? 'border-dashed border-[var(--mute)]' : 'border-[var(--glass-line)]'),
@@ -156,7 +158,7 @@ export function ScenarioList({ orientation }: { orientation: 'vertical' | 'horiz
       key="__reference"
       className={cn(
         'flex items-center gap-2 font-body text-meta text-[var(--ink)]',
-        vertical ? 'gap-3 py-1.5 pl-3.5 pr-1' : 'h-8 shrink-0 rounded-full border border-dashed border-[var(--mute)] pl-3 pr-1',
+        vertical ? 'gap-3 py-1.5 pl-3.5 pr-1' : 'h-8 shrink-0 rounded-full border border-dashed border-[var(--mute)] pl-3 pr-1.25',
       )}
     >
       <span aria-hidden="true" className={cn('flex shrink-0 items-center justify-center', vertical && 'w-5')}>
