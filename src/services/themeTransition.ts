@@ -6,6 +6,8 @@
 // nothing moving instead; where the API is missing the theme flips at once.
 // Timing comes from tokens.css (--theme-wave-duration, --theme-wave-ease, --theme-fade-duration).
 
+import { cssTime } from '@/lib/cssTime'
+
 type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> }
 }
@@ -48,7 +50,7 @@ export function withThemeWave(update: () => void): void {
   t.ready
     .then(() => {
       const css = getComputedStyle(root)
-      const ms = (name: string) => parseFloat(css.getPropertyValue(name)) || 0
+      const ms = (name: string) => cssTime(css.getPropertyValue(name), 0)
       root.animate(
         // reduced motion: the new theme fades in where it stands; otherwise it spreads as a circle
         reduced ? { opacity: [0, 1] } : { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
