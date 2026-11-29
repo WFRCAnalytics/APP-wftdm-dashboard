@@ -17,16 +17,16 @@ sections:
 
 layout:
   row_kpis:
-    - { type: valuebox, variant: hero, title: Trips, metric: summary_kpis, column: total_trips, format: ",.0f", width: 0.2 }
-    - { type: valuebox, variant: hero, title: Households, metric: summary_kpis, column: total_households, format: ",.0f", width: 0.2 }
-    - { type: valuebox, variant: hero, title: Vehicle miles, metric: summary_kpis, column: total_vmt, format: ",.0f", unit: mi, width: 0.2 }
-    - { type: valuebox, variant: hero, title: Average trip length, metric: summary_kpis, column: avg_trip_length_miles, format: ",.2f", unit: mi, width: 0.2 }
-    - { type: valuebox, variant: hero, title: Trips per household, metric: summary_kpis, column: trips_per_household, format: ",.2f", width: 0.2 }
+    - { type: valuebox, variant: hero, title: Trips, icon: route, metric: summary_kpis, column: total_trips, format: ",.0f", width: 0.2 }
+    - { type: valuebox, variant: hero, title: Households, icon: house, metric: summary_kpis, column: total_households, format: ",.0f", width: 0.2 }
+    - { type: valuebox, variant: hero, title: Vehicle miles, icon: car, metric: summary_kpis, column: total_vmt, format: ",.0f", unit: mi, width: 0.2 }
+    - { type: valuebox, variant: hero, title: Average trip length, icon: ruler, metric: summary_kpis, column: avg_trip_length_miles, format: ",.2f", unit: mi, width: 0.2 }
+    - { type: valuebox, variant: hero, title: Trips per household, icon: users-round, metric: summary_kpis, column: trips_per_household, format: ",.2f", width: 0.2 }
 
   row_shares:
-    - { type: valuebox, variant: hero, title: Drive alone, metric: summary_kpis, column: drive_share, scale: 100, format: ",.1f", unit: "%", ring: {}, width: 0.3333 }
-    - { type: valuebox, variant: hero, title: Transit, metric: summary_kpis, column: transit_share, scale: 100, format: ",.1f", unit: "%", ring: {}, width: 0.3333 }
-    - { type: valuebox, variant: hero, title: Walk and bike, metric: summary_kpis, column: active_share, scale: 100, format: ",.1f", unit: "%", ring: {}, width: 0.3333 }
+    - { type: valuebox, variant: hero, title: Drive alone, icon: car-front, metric: summary_kpis, column: drive_share, scale: 100, format: ",.1f", unit: "%", ring: {}, width: 0.3333 }
+    - { type: valuebox, variant: hero, title: Transit, icon: bus-front, metric: summary_kpis, column: transit_share, scale: 100, format: ",.1f", unit: "%", ring: {}, width: 0.3333 }
+    - { type: valuebox, variant: hero, title: Walk and bike, icon: footprints, metric: summary_kpis, column: active_share, scale: 100, format: ",.1f", unit: "%", ring: {}, width: 0.3333 }
 
   row_rank_score:
     - id: rank
