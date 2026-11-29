@@ -12,6 +12,7 @@ import { cardToSvg, downloadBlob, downloadCsv, fileName, svgToPng, tablesFromDom
 import { getDeployment } from '@/state/compareState'
 import { exportFooter } from '@/state/exportState'
 import { cn } from '@/lib/utils'
+import { settleMotion } from '@/charts/lib/motion'
 
 // The Export menu of a tile (project-docs/redesign/10-toolbar-layout-export-proposal.md section D): the data the tile
 // drew as CSV, the tile as it looks on screen as PNG or SVG, and a copy of the data for a spreadsheet. Panels that
@@ -90,6 +91,8 @@ export function collectTables(own: ExportTable[], card: HTMLElement | null): Exp
 
 /** The tile as it looks on screen, as an SVG document and the size it was drawn at. */
 export async function renderTileImage(card: HTMLElement, ctx: { scenarios: string; year: number | undefined }, background: string | null = getComputedStyle(document.body).backgroundColor) {
+  // the export reads where each mark is on screen: a chart still growing or moving is brought to its end first
+  settleMotion(card)
   return cardToSvg(card, { footer: exportFooter(ctx), background, captureMap })
 }
 
