@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { BookOpen, Menu, Monitor, Moon, PanelLeftClose, PanelLeftOpen, Sun } from 'lucide-react'
 
 import { docsHref, docsLabel, listedPages } from '@/config'
@@ -18,8 +18,9 @@ import { prettyOperators } from '@/services/typography'
 
 // The floating navigation (project-docs/redesign/02-layout-and-components.md §1.1). A glass rail fixed at the left edge:
 // 68px wide, 248px once its labels are pinned open with the toggle. Pinned, the shell docks the page beside it (the canvas
-// shrinks to the space that is left); while keyboard focus is inside the rail it also shows labels, as a transient overlay
-// that never moves the page. It never expands on hover: the rail moving while the pointer aims at an item was the problem.
+// shrinks to the space that is left); when the viewer tabs into the rail it also shows labels, as a transient overlay that
+// never moves the page. It never expands on hover: the rail moving while the pointer aims at an item was the problem. Nor does
+// it expand when focus is handed back to a rail button (Settings closed with Escape): that looked like expanding on hover.
 // The tab list is still YAML-driven and keeps its role="tablist"/"tab" contract. A page's `sections:` are not listed here:
 // the page shows them as its own tab strip. Pinned open, the footer controls sit in one row of icon buttons.
 export interface FloatingNavProps {
@@ -85,10 +86,22 @@ const MENU_LABEL = (
   </span>
 )
 
+/** How soon after a Tab key press a focus counts as the viewer's own keyboard move. */
+const TAB_WINDOW_MS = 400
+let lastTab = Number.NEGATIVE_INFINITY
+
 export function FloatingNav({ tabs, activeIndex, onTabChange, branding, mobile = false, open = false, onClose, pinned = false, onPinnedChange, docsPath, scenarioList }: FloatingNavProps) {
   // Keyboard focus inside the rail shows the labels as a transient overlay; the toggle pins them open (state lives in the
   // shell, which docks the page beside a pinned nav).
   const [engaged, setEngaged] = useState(false)
+  // when the viewer last pressed Tab: only focus that arrives right after it is the viewer's own keyboard navigation
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') lastTab = performance.now()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [])
   const themeMode = useThemeMode()
   useLayoutVersion()
   const expanded = mobile ? open : pinned || engaged
@@ -115,10 +128,11 @@ export function FloatingNav({ tabs, activeIndex, onTabChange, branding, mobile =
           expanded ? 'w-62' : 'w-17',
           mobile && 'w-[min(--spacing(75),calc(100vw---spacing(7)))]',
         )}
-        // Only keyboard focus expands the nav: a mouse press also focuses the button, and expanding then would insert the
-        // sub-list between mousedown and mouseup and shift the target out from under the click.
+        // Only the viewer tabbing in expands the nav. A mouse press also focuses the button (expanding then would shift the
+        // target out from under the click), and a dialog closed with Escape hands focus back to its rail button as keyboard
+        // focus (:focus-visible), which is not the viewer moving into the rail.
         onFocus={(e) => {
-          if (e.target.matches(':focus-visible')) setEngaged(true)
+          if (e.target.matches(':focus-visible') && performance.now() - lastTab < TAB_WINDOW_MS) setEngaged(true)
         }}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setEngaged(false)

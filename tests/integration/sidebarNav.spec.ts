@@ -115,6 +115,25 @@ test.describe('030-sidebar-navigation — User Story 1 (sidebar shell)', () => {
     expect(await page.locator('main').evaluate((el) => getComputedStyle(el).paddingLeft)).toBe('96px')
   })
 
+  test('focus handed back to a rail button (Settings closed with Escape) does not expand the rail; only tabbing in does', async ({ page }) => {
+    await boot(page)
+    const sidebar = page.locator('[data-sidebar="sidebar"]')
+    await sidebar.getByRole('button', { name: /Settings/ }).click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toBeHidden()
+    // the dialog returns focus to its rail button as keyboard focus; that is not the viewer moving into the rail
+    await expect(sidebar.getByRole('button', { name: /Settings/ })).toBeFocused()
+    await page.waitForTimeout(500)
+    await expect(sidebar).toHaveAttribute('data-state', 'collapsed')
+    await sidebar.hover()
+    await page.waitForTimeout(300)
+    await expect(sidebar).toHaveAttribute('data-state', 'collapsed')
+    // moving on with the keyboard is the viewer's own move: the labels show
+    await page.keyboard.press('Shift+Tab')
+    await expect(sidebar).toHaveAttribute('data-state', 'expanded')
+  })
+
   test('brand/logo and Settings are visually distinct from the primary tab list (US1 acceptance)', async ({
     page,
   }) => {
