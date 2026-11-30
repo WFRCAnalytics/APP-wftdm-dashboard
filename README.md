@@ -5,6 +5,10 @@ Interactive calibration and validation dashboard for the Wasatch Front Regional 
 
 **Hosted app:** `wfrc.utah.gov/wftdm-dashboard` · `wfrcanalytics.github.io/APP-wftdm-dashboard`
 
+![The Summary page, halfway through switching from the dark theme to the light theme](project-docs/images/dashboard-theme-transition.png)
+
+*The Summary page, with light and dark theme.*
+
 ---
 
 ## What it does
@@ -210,6 +214,7 @@ npm run build       # production build → dist/  (feeds the Python package embe
 npm run build:demo  # the same build with the demo content in it → dist/  (to try the app)
 npm run build:pages # the demo build → docs/  (the GitHub Pages demo output)
 npm run preview     # preview the dist/ build locally
+npm run readme:shots # retake the README screenshot from this checkout (scripts/readme-shots.mjs)
 ```
 
 ### GitHub Pages deploy (manual local build — no CI)
