@@ -5,7 +5,7 @@ Interactive calibration and validation dashboard for the Wasatch Front Regional 
 
 **Hosted app:** `wfrc.utah.gov/wftdm-dashboard` · `wfrcanalytics.github.io/APP-wftdm-dashboard`
 
-![The Summary page, halfway through switching from the dark theme to the light theme](project-docs/images/dashboard-theme-transition.png)
+![The Summary page, halfway through switching from the dark theme to the light theme](.github/images/dashboard-theme-transition.png)
 
 *The Summary page, with light and dark theme.*
 

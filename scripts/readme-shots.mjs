@@ -12,8 +12,8 @@
 // watcher can throw EBUSY) and stops it at the end, so the picture shows the UI of the branch you are on. Pass a baseUrl to
 // use a server you already run, or the deployed site.
 //
-// Output: project-docs/images/dashboard-theme-transition.png (committed; used by README.md). Not under docs/: every
-// `npm run build:pages` empties that folder.
+// Output: .github/images/dashboard-theme-transition.png (committed; used by README.md). Not under public/ (copied into every
+// build) or docs/ (emptied by `npm run build:pages`).
 import { chromium } from '@playwright/test'
 import { createServer } from 'vite'
 import { mkdirSync } from 'node:fs'
@@ -21,12 +21,12 @@ import { resolve } from 'node:path'
 
 const givenUrl = process.argv[2]
 const baseUrl = givenUrl ?? 'http://127.0.0.1:5201/APP-wftdm-dashboard/'
-const out = resolve('project-docs/images/dashboard-theme-transition.png')
+const out = resolve('.github/images/dashboard-theme-transition.png')
 const viewport = { width: 1440, height: 900 }
 /** How far through the wave the picture is taken, 0..1 of its duration. */
 const PROGRESS = 0.5
 
-mkdirSync(resolve('project-docs/images'), { recursive: true })
+mkdirSync(resolve('.github/images'), { recursive: true })
 
 let server = null
 if (!givenUrl) {
