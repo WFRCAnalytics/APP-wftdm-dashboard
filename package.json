@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "check": "vite-node scripts/check-config.ts --",
     "docs:config": "vite-node scripts/gen-config-reference.ts",
+    "readme:shots": "node scripts/readme-shots.mjs",
     "build:pages": "tsc --noEmit && vite build --mode demo --outDir docs --emptyOutDir",
     "build:demo": "tsc --noEmit && vite build --mode demo",
     "build:package": "tsc --noEmit && vite build --mode package --outDir python/wftdm_dashboard/static --emptyOutDir",
