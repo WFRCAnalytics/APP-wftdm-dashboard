@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 
-import { demoContentPlugin, demoFolders, removeDemoContent } from '../../scripts/viteDemoContentPlugin'
+import { demoContentPlugin, demoFolders, removeDemoContent, neverShipped } from '../../scripts/viteDemoContentPlugin'
 
 const made: string[] = []
 function outDir(names: string[]): string {
@@ -65,5 +65,11 @@ describe('demoContentPlugin', () => {
 
   it('only applies to builds', () => {
     expect(demoContentPlugin({ demo: false }).apply).toBe('build')
+  })
+})
+
+describe('never shipped', () => {
+  it('is raw model output and the synthetic test set, whatever the build mode', () => {
+    expect(neverShipped(['assets', 'base_subarea_2026-12-18', 'basemap', 'demo-scenarios', 'demo-synthetic'])).toEqual(['base_subarea_2026-12-18', 'demo-synthetic'])
   })
 })

@@ -222,3 +222,6 @@ celerybeat.pid
 *.aof
 *.pid
 mnesia/
+
+# raw model output: never under public/ (every build copies public/)
+/data-raw/

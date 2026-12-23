@@ -60,6 +60,7 @@ export default defineConfig({
     },
     {
       command: 'npx vite --port 5197 --strictPort --host 127.0.0.1',
+      env: { WFTDM_DEMO: 'mtc' },
       url: 'http://127.0.0.1:5197/APP-wftdm-dashboard/',
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,

@@ -1,9 +1,9 @@
-# 063 redesign: Person and household page on the real ActivitySim example runs.
+# Demo pages on the subarea model run (three placeholder scenarios holding the same data; scripts/build-demo-subarea.py).
 
 header:
   tab: "Person and household"
   title: "Person and Households"
-  description: "Who lives where, and how many cars they own"
+  description: "Placeholder scenarios: A, B and C are the same subarea test run. Not calibrated results."
   icon: users
 
 sections:

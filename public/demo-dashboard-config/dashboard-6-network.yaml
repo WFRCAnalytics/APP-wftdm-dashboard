@@ -1,10 +1,10 @@
-# 063 redesign: Network page on the real ActivitySim example runs.
+# Demo pages on the subarea model run (three placeholder scenarios holding the same data; scripts/build-demo-subarea.py).
 
 header:
   tab: Network
   slug: network
   title: Network
-  description: "Zones, trip flows and the places they serve"
+  description: "Placeholder scenarios: A, B and C are the same subarea test run. Not calibrated results."
   icon: network
 
 sections:
@@ -20,14 +20,14 @@ layout:
       height: 500
       width: 1.0
       views:
-        - { id: map, label: Values, type: chart, kind: zone-map, boundaries: taz25.geoparquet, boundaries_id: TAZ1454, rail: null, compare: [grid, switch] }
-        - { id: diffm, label: Difference, type: chart, kind: zone-diff-map, boundaries: taz25.geoparquet, boundaries_id: TAZ1454, rail: null, compare: [diff], needs_compare: true }
-        - { id: swipe, label: Swipe, type: chart, kind: zone-swipe-map, boundaries: taz25.geoparquet, boundaries_id: TAZ1454, rail: null, compare: [swipe], needs_compare: true }
+        - { id: map, label: Values, type: chart, kind: zone-map, boundaries: taz_subarea.geoparquet, boundaries_id: TAZ, rail: null, compare: [grid, switch] }
+        - { id: diffm, label: Difference, type: chart, kind: zone-diff-map, boundaries: taz_subarea.geoparquet, boundaries_id: TAZ, rail: null, compare: [diff], needs_compare: true }
+        - { id: swipe, label: Swipe, type: chart, kind: zone-swipe-map, boundaries: taz_subarea.geoparquet, boundaries_id: TAZ, rail: null, compare: [swipe], needs_compare: true }
   row_flows:
     - id: flows
       type: multi-view
       title: "Trip desire lines"
-      description: "Daily trips between zones, one scenario at a time."
+      description: "The 5,000 largest zone-to-zone flows (trips within a zone left out), one scenario at a time."
       height: 500
       width: 1.0
       views:

@@ -1,10 +1,10 @@
-# 063 redesign: Mode choice page on the real ActivitySim example runs.
+# Demo pages on the subarea model run (three placeholder scenarios holding the same data; scripts/build-demo-subarea.py).
 
 header:
   tab: "Mode choice"
   slug: mode-choice
   title: "Mode choice"
-  description: "How people choose between driving, transit, walking and biking"
+  description: "Placeholder scenarios: A, B and C are the same subarea test run. Not calibrated results."
   icon: shuffle
 
 sections:

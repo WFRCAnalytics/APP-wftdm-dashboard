@@ -45,10 +45,10 @@ declare global {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const REAL_BYTES_V1 = readFileSync(
-  path.resolve(__dirname, '../../public/demo-scenarios/activitysim-baseline/summary/summary_kpis.parquet'),
+  path.resolve(__dirname, '../fixtures/mtc-demo/scenarios/activitysim-baseline/summary/summary_kpis.parquet'),
 )
 const REAL_BYTES_V2 = readFileSync(
-  path.resolve(__dirname, '../../public/demo-scenarios/activitysim-density-variant/summary/summary_kpis.parquet'),
+  path.resolve(__dirname, '../fixtures/mtc-demo/scenarios/activitysim-density-variant/summary/summary_kpis.parquet'),
 )
 
 async function boot(page: Page) {
