@@ -1,0 +1,34 @@
+# 063 redesign: Person and household page on the real ActivitySim example runs.
+
+header:
+  tab: "Person and household"
+  title: "Person and Households"
+  description: "Who lives where, and how many cars they own"
+  icon: users
+
+sections:
+  - { id: people, label: "Households and people", rows: [row_hh_pyramid] }
+
+layout:
+  row_hh_pyramid:
+    - id: hh
+      type: multi-view
+      title: "Auto ownership"
+      description: "Households by number of cars for the focus scenario."
+      height: 450
+      width: 0.5833
+      views:
+        - { id: waffle, label: Waffle, type: chart, kind: waffle, compare: [multi] }
+        - { id: sun, label: Sunburst, type: chart, kind: sunburst, variant: hh, compare: [multi] }
+        - { id: tree, label: Treemap, type: chart, kind: treemap, variant: hh, compare: [multi] }
+        - { id: bars, label: "100% bars", type: chart, kind: stacked-bars, variant: auto, compare: [multi] }
+        - { id: db, label: Dumbbell, type: chart, kind: dumbbell, variant: hh, compare: [overlay] }
+    - id: pyramid
+      type: multi-view
+      title: "Population by age and sex"
+      description: "The synthetic population of the focus scenario."
+      scenario_independent: true
+      height: 450
+      width: 0.4167
+      views:
+        - { id: pyr, label: Pyramid, type: chart, kind: pyramid, compare: [] }

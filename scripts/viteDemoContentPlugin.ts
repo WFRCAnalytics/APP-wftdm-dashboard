@@ -9,6 +9,19 @@ export function demoFolders(entries: string[]): string[] {
   return entries.filter((name) => name.startsWith('demo-'))
 }
 
+/** Folders that no build ships, demo or not: raw model output left in public/, and the synthetic set the tests use. */
+export function neverShipped(entries: string[]): string[] {
+  return entries.filter((name) => name.startsWith('base_') || name === 'demo-synthetic')
+}
+
+/** Removes those from `outDir` and returns what it removed. */
+export function removeNeverShipped(outDir: string): string[] {
+  if (!existsSync(outDir)) return []
+  const removed = neverShipped(readdirSync(outDir))
+  for (const name of removed) rmSync(resolve(outDir, name), { recursive: true, force: true })
+  return removed
+}
+
 /** Removes the demo folders from `outDir` and returns what it removed. */
 export function removeDemoContent(outDir: string): string[] {
   if (!existsSync(outDir)) return []
@@ -26,6 +39,7 @@ export function demoContentPlugin({ demo }: { demo: boolean }): Plugin {
       outDir = resolve(config.root, config.build.outDir)
     },
     closeBundle() {
+      removeNeverShipped(outDir)
       if (!demo) removeDemoContent(outDir)
     },
   }

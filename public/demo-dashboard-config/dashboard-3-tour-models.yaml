@@ -1,10 +1,10 @@
-# 063 redesign: Tour models page on the real ActivitySim example runs.
+# Demo pages on the subarea model run (three placeholder scenarios holding the same data; scripts/build-demo-subarea.py).
 
 header:
   tab: "Tour models"
   slug: tours
   title: "Tour models"
-  description: "When and where people travel"
+  description: "Placeholder scenarios: A, B and C are the same subarea test run. Not calibrated results."
   icon: route
 
 sections:
@@ -36,7 +36,7 @@ layout:
     - id: flows
       type: multi-view
       title: "Trip desire lines"
-      description: "Daily trips between zones, one scenario at a time."
+      description: "The 5,000 largest zone-to-zone flows (trips within a zone left out), one scenario at a time."
       height: 460
       width: 1.0
       views:
