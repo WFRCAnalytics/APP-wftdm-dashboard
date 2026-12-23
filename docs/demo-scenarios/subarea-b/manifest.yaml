@@ -1,0 +1,10 @@
+scenario_name: subarea-b
+display_name: Placeholder B
+engine: activitysim
+run_date: '2026-12-18'
+color: '#F28E2B'
+pinned: false
+notes: 'Placeholder scenario: A, B and C hold the same subarea test run. Not calibrated
+  results.'
+scenario_group: subarea-b
+year: 2023

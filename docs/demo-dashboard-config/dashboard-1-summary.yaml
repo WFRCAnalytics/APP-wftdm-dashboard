@@ -1,12 +1,10 @@
-# 063 redesign: the Summary page on the real ActivitySim example runs (activitysim-baseline, -density-variant,
-# -transit-variant; a single model year, no observed or calibration-round data). Tiles whose data these runs do not
-# publish (model years, calibration, boardings, speeds) are not part of this deployment's pages.
+# Demo pages on the subarea model run (three placeholder scenarios holding the same data; scripts/build-demo-subarea.py).
 
 header:
   tab: Summary
   slug: summary
   title: Summary
-  description: "Regional totals for the example scenarios"
+  description: "Placeholder scenarios: A, B and C are the same subarea test run. Not calibrated results."
   icon: layout-dashboard
 
 sections:
@@ -126,15 +124,15 @@ layout:
       height: 410
       width: 1.0
       views:
-        - { id: map, label: Values, type: chart, kind: zone-map, boundaries: taz25.geoparquet, boundaries_id: TAZ1454, rail: null, compare: [grid, switch] }
-        - { id: diffm, label: Difference, type: chart, kind: zone-diff-map, boundaries: taz25.geoparquet, boundaries_id: TAZ1454, rail: null, compare: [diff], needs_compare: true }
-        - { id: swipe, label: Swipe, type: chart, kind: zone-swipe-map, boundaries: taz25.geoparquet, boundaries_id: TAZ1454, rail: null, compare: [swipe], needs_compare: true }
+        - { id: map, label: Values, type: chart, kind: zone-map, boundaries: taz_subarea.geoparquet, boundaries_id: TAZ, rail: null, compare: [grid, switch] }
+        - { id: diffm, label: Difference, type: chart, kind: zone-diff-map, boundaries: taz_subarea.geoparquet, boundaries_id: TAZ, rail: null, compare: [diff], needs_compare: true }
+        - { id: swipe, label: Swipe, type: chart, kind: zone-swipe-map, boundaries: taz_subarea.geoparquet, boundaries_id: TAZ, rail: null, compare: [swipe], needs_compare: true }
 
   row_flows:
     - id: flows
       type: multi-view
       title: "Trip desire lines"
-      description: "Daily trips between zones, one scenario at a time."
+      description: "The 5,000 largest zone-to-zone flows (trips within a zone left out), one scenario at a time."
       height: 460
       width: 1.0
       views:
