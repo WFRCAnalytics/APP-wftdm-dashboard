@@ -80,7 +80,7 @@ const kind: ChartKind = {
 
     function render(animate: boolean): void {
       const scope = st.scope ?? null
-      tooltip.hide()
+      tooltip.hideFor(el)
       const kids = scope === null ? spec.groups : (spec.groups.find((g) => g.name === scope)?.children ?? [])
       const root = hierarchy<Node>({ name: 'all', children: kids as Node[] }).sum((d) => d.v ?? 0)
       partition<Node>().size([2 * Math.PI, 1])(root)

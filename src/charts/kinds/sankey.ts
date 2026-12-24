@@ -80,7 +80,7 @@ const kind: ChartKind = {
     const body = svg.append('g')
 
     function render(animate: boolean): void {
-      tooltip.hide()
+      tooltip.hideFor(el)
       const focus = st.focus ?? null
       const links = keep(focus)
       const used = new Set(links.flatMap((l) => [l.source, l.target]))

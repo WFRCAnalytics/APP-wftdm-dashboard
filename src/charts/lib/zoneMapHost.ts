@@ -84,8 +84,8 @@ export function destroyHost(state: Record<string, unknown>): void {
     untrackMap(m)
     m.destroy()
   }
+  tooltip.hideFor(h.wrap)
   h.wrap.remove()
-  tooltip.hide()
   delete state[KEY]
 }
 

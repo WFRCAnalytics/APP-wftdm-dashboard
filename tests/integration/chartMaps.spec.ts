@@ -84,7 +84,8 @@ async function hoverZone(page: Page, i = 0) {
         const c = await mapCentre(page, i)
         await page.mouse.move(c.x - 40, c.y + 20)
         await page.mouse.move(c.x, c.y, { steps: 5 })
-        return page.locator('.wf-tip').evaluate((e) => getComputedStyle(e).opacity).catch(() => '0')
+        // the opacity it was set to, not the computed one, which is partway through its short fade right after a move
+        return page.evaluate(() => document.querySelector<HTMLElement>('.wf-tip')?.style.opacity || '0')
       },
       { timeout: 15_000, intervals: [300, 500, 800] },
     )
