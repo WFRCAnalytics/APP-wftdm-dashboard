@@ -4,15 +4,16 @@
 // cells share a camera and hover (lib/zoneMapGrid.ts).
 import { sharedValues } from '@/charts/lib/facetSync'
 import { exact } from '@/charts/lib/format'
-import { chip, controlGroup, legend } from '@/charts/lib/mapChrome'
+import { chip, classKey, controlGroup } from '@/charts/lib/mapChrome'
 import { SHARE_TOP, shareLabel } from '@/charts/lib/mapMath'
-import { shareClasses, shareColor, shareKey } from '@/charts/lib/mapRamps'
+import { shareClass, shareClasses, shareColor, shareKey } from '@/charts/lib/mapRamps'
 import {
   ZONE_TABLE,
   applyBasemaps,
   attach,
   destroyHost,
   focusRunOf,
+  hiddenClasses,
   hostOf,
   needGeometry,
   showNote,
@@ -131,7 +132,11 @@ const kind: ChartKind = {
     const classes = shareClasses(shared.values, SHARE_TOP.fixed)
     const top = classes.top
     const fills = new Map<number, string>()
-    for (const [id, r] of rows) fills.set(id, shareColor(r.share * 100, classes, ramp, zero))
+    const bins = new Map<number, number>()
+    for (const [id, r] of rows) {
+      fills.set(id, shareColor(r.share * 100, classes, ramp, zero))
+      bins.set(id, shareClass(r.share * 100, classes))
+    }
     host.extra.view = { rows, fill: (id: number) => fills.get(id) ?? noData, label, top } satisfies View
 
     const map = host.maps[0] ?? build(el, env, host)
@@ -144,7 +149,9 @@ const kind: ChartKind = {
       member.isReference = env.reference.kind !== 'self-base-year' && run === env.reference.run
     }
     map.setTheme(t)
-    map.setFills(fills, noData)
+    map.setFills(fills, noData, bins)
+    const off = grid ? grid.group.off : hiddenClasses(host)
+    map.setHiddenClasses(off)
     applyBasemaps(host, env)
     const sizeKey = `${env.width}x${env.height}`
     if (host.extra[SIZE] !== sizeKey) {
@@ -161,7 +168,7 @@ const kind: ChartKind = {
     const key = shareKey(classes, ramp, zero)
     let slot: HTMLElement | undefined
     if (!grid || link) {
-      const colourKey = legend(key.bar, key.labels, 250, 'transit share')
+      const colourKey = classKey({ ...key, caption: 'transit share', off, under: map.map.getCanvas(), changed: () => (grid ? grid.group.applyHidden() : map.setHiddenClasses(off)) })
       slot = opacitySlot(host, colourKey)
       parts.push(colourKey)
     }

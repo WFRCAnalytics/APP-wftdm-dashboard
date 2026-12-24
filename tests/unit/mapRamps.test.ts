@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { oklab, parseColor, rampFor, shareClasses, shareColor, shareKey } from '@/charts/lib/mapRamps'
+import { oklab, parseColor, rampFor, shareClass, shareClasses, shareColor, shareKey } from '@/charts/lib/mapRamps'
+import { toggleClass } from '@/charts/lib/mapChrome'
 import { MAP_RAMP_IDS } from '@/config/mapRamps'
 
 const colors = ['a', 'b', 'c', 'd', 'e']
@@ -17,6 +18,22 @@ describe('share classes', () => {
     const c = shareClasses([1, 2], 14)
     ;[2.8, 5.6, 8.4, 11.2].forEach((v, i) => expect(c.breaks[i]).toBeCloseTo(v))
     expect(shareKey(c, colors, 'z').labels.at(-1)).toBe('14%+')
+  })
+  it('numbers the classes, a break belonging to the class below it', () => {
+    const c = shareClasses([1, 2], 10)
+    expect([0, 1, 2, 2.1, 10, 40].map((v) => shareClass(v, c))).toEqual([0, 1, 1, 2, 5, 5])
+    expect(shareKey(c, colors, 'z').colors).toEqual(['z', ...colors])
+  })
+  it('toggles a class, and never hides them all', () => {
+    const off = new Set<number>()
+    toggleClass(off, 1, 3)
+    toggleClass(off, 0, 3)
+    expect([...off].sort()).toEqual([0, 1])
+    toggleClass(off, 1, 3)
+    expect([...off]).toEqual([0])
+    toggleClass(off, 1, 3)
+    toggleClass(off, 2, 3)
+    expect(off.size).toBe(0)
   })
   it('survives a region with no transit at all', () => {
     expect(shareClasses([0, 0]).top).toBe(1)

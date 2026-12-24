@@ -16,6 +16,7 @@ type TestMap = {
     project(p: [number, number]): { x: number; y: number }
     getCanvas(): HTMLCanvasElement
     getPaintProperty(layer: string, prop: string): unknown
+    getFilter(layer: string): unknown
   }
 }
 
@@ -191,7 +192,8 @@ test.describe('zone maps', () => {
     await expect.poll(bearings, { timeout: 8000 }).toEqual(new Array(n).fill(0))
 
     // hover a zone: ONE tooltip with every scenario, and the same zone outlined in every cell
-    await hoverZone(page)
+    // the second map: in a short cell the reference map's middle is under its colour key
+    await hoverZone(page, 1)
     const tip = page.locator('.wf-tip')
     await expect(tip).toContainText('TAZ')
     await expect(tip.locator('.tt-r')).toHaveCount(n)
@@ -261,6 +263,51 @@ test.describe('zone maps', () => {
     await expect(slider).toBeFocused()
     await slider.press('ArrowRight')
     await expect.poll(async () => [...new Set(await fills())]).toEqual([0.25])
+  })
+
+  test('a class of the key hides its zones in every side-by-side map, and Reset brings them back', async ({ page }) => {
+    await boot(page)
+    await tileTitle(page).scrollIntoViewIfNeeded()
+    const filters = () => page.evaluate(() => [...((window as unknown as { __wfzMaps?: Set<TestMap> }).__wfzMaps ?? [])].map(({ map }) => JSON.stringify(map.getFilter('wfz-fill') ?? null)))
+    const key = page.locator('[data-chart-kind="zone-map"] .wfz-legend')
+    const classes = key.getByRole('group').getByRole('button')
+    await expect(classes).toHaveCount(6)
+    const reset = key.getByRole('button', { name: 'Reset', includeHidden: true })
+    await expect(reset).toBeHidden()
+    await classes.first().focus()
+    await page.keyboard.press('Enter')
+    await expect(classes.first()).toHaveAttribute('aria-pressed', 'false')
+    await expect(classes.first()).toBeFocused()
+    const n = await liveMaps(page)
+    const hidden = JSON.stringify(['!', ['in', ['get', 'cls'], ['literal', [0]]]])
+    await expect.poll(filters, { timeout: 30_000 }).toEqual(new Array(n).fill(hidden))
+
+    // the choice survives a basemap change
+    await page.evaluate(async (path) => {
+      const mod = await import(/* @vite-ignore */ path)
+      mod.setGlobalBasemap('totally-made-up-preset')
+    }, STATE_PATH)
+    await page.waitForTimeout(1500)
+    expect(await filters()).toEqual(new Array(n).fill(hidden))
+
+    // and paging: the new maps start with it (five scenarios are two pages)
+    await page.evaluate(() => {
+      const cs = window.__wftdm!.compareState
+      cs.toggleCompareMember('express-bus')
+      cs.toggleCompareMember('brt-corridor')
+    })
+    await tileBody(page).getByRole('button', { name: 'Next scenarios' }).click({ timeout: 30_000 })
+    await expect.poll(async () => [...new Set(await filters())], { timeout: 30_000 }).toEqual([hidden])
+
+    await reset.click()
+    await expect(classes.first()).toHaveAttribute('aria-pressed', 'true')
+    await expect.poll(async () => [...new Set(await filters())]).toEqual(['null'])
+
+    // the swipe map has the same key, over both of its maps
+    await chooseView(page, tileCard(page), 'Swipe')
+    const swipe = page.locator('[data-chart-kind="zone-swipe-map"] .wfz-legend')
+    await swipe.getByRole('group').getByRole('button').nth(1).click({ timeout: 60_000 })
+    await expect.poll(filters, { timeout: 30_000 }).toEqual(new Array(2).fill(JSON.stringify(['!', ['in', ['get', 'cls'], ['literal', [1]]]])))
   })
 
   test('values with Compare switched to one at a time has its own control group and caption', async ({ page }) => {

@@ -24,6 +24,7 @@ vocab:
     - {label: Transit, ids: [Transit], color: c1}
     - {label: Walk and bike, ids: [Non-Motorized], color: c2}
     - {label: Ride hail, ids: [Ride Hail], color: c3}
+    - {label: School bus, ids: [School Bus], color: c23}
   purposes:
     - {label: Work, ids: [work, atwork]}
     - {label: School, ids: [school, univ]}
@@ -39,8 +40,7 @@ vocab:
     - {label: 0 cars, ids: [0]}
     - {label: 1 car, ids: [1]}
     - {label: 2 cars, ids: [2]}
-    - {label: 3 cars, ids: [3]}
-    - {label: 4+ cars, ids: [4]}
+    - {label: 3+ cars, ids: [3]}
 metrics:
   trips:
     label: Trips
@@ -58,9 +58,8 @@ metrics:
     hidden: true
 units:
   trips:
-    divisor: 1
-    suffix: ''
-  transit_share_max: 60
+    divisor: 1000
+    suffix: k
 compare:
   default: auto
 layout:

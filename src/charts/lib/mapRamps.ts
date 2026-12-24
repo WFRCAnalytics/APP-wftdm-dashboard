@@ -127,16 +127,20 @@ export function shareClasses(shares: readonly number[], fixedTop?: number): Shar
   return { breaks: [0.2, 0.4, 0.6, 0.8].map((p) => quantileSorted(some, p)), top: some[some.length - 1], fixed: false }
 }
 
-/** The fill of one share (percent): the neutral for zero, else its class colour. */
-export function shareColor(v: number, classes: ShareClasses, colors: readonly string[], zero: string): string {
-  return v > 0 ? colors[classes.breaks.filter((b) => v > b).length] : zero
+/** The class of one share (percent): 0 for zero, else 1 to 5, low to high. */
+export function shareClass(v: number, classes: ShareClasses): number {
+  return v > 0 ? 1 + classes.breaks.filter((b) => v > b).length : 0
 }
 
-/** Legend bar (zero, then the five classes, as equal blocks) and the label under each. */
-export function shareKey(classes: ShareClasses, colors: readonly string[], zero: string): { bar: string; labels: string[] } {
-  const all = [zero, ...colors]
-  const bar = `linear-gradient(90deg,${all.map((c, i) => `${c} ${(i * 100) / all.length}% ${((i + 1) * 100) / all.length}%`).join(',')})`
+/** The fill of one share (percent): the neutral for zero, else its class colour. */
+export function shareColor(v: number, classes: ShareClasses, colors: readonly string[], zero: string): string {
+  const k = shareClass(v, classes)
+  return k === 0 ? zero : colors[k - 1]
+}
+
+/** The key's six classes (zero, then the five): each one's colour and the label under it, by class number. */
+export function shareKey(classes: ShareClasses, colors: readonly string[], zero: string): { colors: string[]; labels: string[] } {
   const n = (v: number) => shareLabel(v, classes.top).slice(0, -1)
   const last = classes.fixed ? `${shareLabel(classes.top, classes.top)}+` : `≤${shareLabel(classes.top, classes.top)}`
-  return { bar, labels: ['none', ...classes.breaks.map((b) => `≤${n(b)}`), last] }
+  return { colors: [zero, ...colors], labels: ['none', ...classes.breaks.map((b) => `≤${n(b)}`), last] }
 }

@@ -60,6 +60,8 @@ export class ZoneMap implements CameraMap {
   private readonly settled = settledResize(() => this.resizeNow())
   private fills = new Map<number, string>()
   private noData = '#cccccc'
+  private classes = new Map<number, number>()
+  private hidden: readonly number[] = []
   private theme: ChartTheme | null = null
   private themeSig = ''
   private hoverId: number | null = null
@@ -169,10 +171,18 @@ export class ZoneMap implements CameraMap {
   }
 
   // ---- data ----
-  setFills(fills: Map<number, string>, noData: string): void {
+  /** `classes` (zone id to key class) lets the key hide a class; a zone without one is always drawn. */
+  setFills(fills: Map<number, string>, noData: string, classes = new Map<number, number>()): void {
     this.fills = fills
     this.noData = noData
+    this.classes = classes
     this.apply()
+  }
+
+  /** Leaves the zones of these classes unfilled (their outlines stay), so they take no hover or click either. */
+  setHiddenClasses(hidden: ReadonlySet<number>): void {
+    this.hidden = [...hidden]
+    this.applyHidden()
   }
 
   setOutline(hoverId: number | null, hoverWidth: number, selectedId: number | null): void {
@@ -241,14 +251,20 @@ export class ZoneMap implements CameraMap {
         features: this.geo.zones.map((f) => ({
           type: 'Feature',
           id: f.id,
-          properties: { id: f.id, fill: this.fills.get(Number(f.id)) ?? this.noData },
+          properties: { id: f.id, fill: this.fills.get(Number(f.id)) ?? this.noData, cls: this.classes.get(Number(f.id)) ?? -1 },
           geometry: f.geometry,
         })),
       })
     }
+    this.applyHidden()
     this.applyOutline()
     this.applyTheme()
     this.applyOpacity()
+  }
+
+  private applyHidden(): void {
+    if (!this.ready || this.destroyed || !this.map.getLayer(L_FILL)) return
+    this.map.setFilter(L_FILL, this.hidden.length ? ['!', ['in', ['get', 'cls'], ['literal', this.hidden]]] : null)
   }
 
   private applyOutline(): void {

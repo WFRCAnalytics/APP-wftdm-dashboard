@@ -70,6 +70,80 @@ export function legend(gradient: string, labels: string[], width: number, captio
   return el
 }
 
+/** `off` with `i` switched; hiding the last class still shown brings them all back (an empty map says nothing). */
+export function toggleClass(off: Set<number>, i: number, count: number): void {
+  if (!off.delete(i)) off.add(i)
+  if (off.size >= count) off.clear()
+}
+
+/**
+ * The key of a stepped map, in the same card as `legend`: one button per class (its patch over its label) that hides or
+ * shows the zones of that class, and a Reset that keeps its place so the card never moves. `off` is the caller's set of
+ * hidden class numbers; the buttons change it and repaint themselves in place (a redraw would drop keyboard focus), then
+ * call `changed`. A wheel over the classes is passed to `under` (the map's canvas), so the key never stops a zoom.
+ */
+export function classKey(o: { colors: string[]; labels: string[]; caption: string; off: Set<number>; changed(): void; under: HTMLElement }): HTMLDivElement {
+  const el = document.createElement('div')
+  el.className = 'wfz-legend'
+  const head = document.createElement('div')
+  head.className = 'head'
+  const caption = document.createElement('span')
+  caption.textContent = o.caption
+  const reset = document.createElement('button')
+  reset.type = 'button'
+  reset.className = 'reset'
+  reset.textContent = 'Reset'
+  head.append(caption, reset)
+  const row = document.createElement('div')
+  row.className = 'classes'
+  row.setAttribute('role', 'group')
+  row.setAttribute('aria-label', `Classes shown, ${o.caption}`)
+  row.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault()
+      o.under.dispatchEvent(new WheelEvent('wheel', e))
+    },
+    { passive: false },
+  )
+  const buttons = o.colors.map((color, i) => {
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.className = 'class'
+    const label = o.labels[i]
+    // a class is a band, so its name says both ends (and keeps the visible label in it)
+    const from = i < 2 ? '0' : o.labels[i - 1].slice(1)
+    const band = label.startsWith('≤') ? `over ${from}%, ${label.replace('%', '')}%` : label
+    b.setAttribute('aria-label', label === 'none' ? `Zones with no ${o.caption}` : `Zones with ${o.caption} ${band}`)
+    const patch = document.createElement('i')
+    patch.style.setProperty('--patch', color)
+    const text = document.createElement('span')
+    text.textContent = label
+    b.append(patch, text)
+    b.addEventListener('click', (e) => {
+      e.stopPropagation()
+      toggleClass(o.off, i, o.colors.length)
+      paint()
+      o.changed()
+    })
+    row.appendChild(b)
+    return b
+  })
+  const paint = () => {
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(!o.off.has(i))))
+    reset.style.visibility = o.off.size ? '' : 'hidden'
+  }
+  reset.addEventListener('click', (e) => {
+    e.stopPropagation()
+    o.off.clear()
+    paint()
+    o.changed()
+  })
+  paint()
+  el.append(head, row)
+  return el
+}
+
 /** CSS for a legend gradient from a list of colours. */
 export const gradient = (colors: string[]): string => `linear-gradient(90deg,${colors.join(',')})`
 

@@ -477,6 +477,10 @@ configured or picked, the basemap follows the app theme (`registry.ts#appDefault
 Every map key has an Opacity row (`components/MapOpacity.tsx` over the shared `Slider`; `state/mapOpacityState.ts`, zones 80%,
 flow lines 100%, never below 20). Zone maps apply it to the layer's paint without a redraw; their DOM key gets the slider through
 `DrawResult.opacitySlot` (a node that outlives redraws).
+The stepped zone key (Values and Swipe; the difference map's gradient is not interactive) is `lib/mapChrome.ts#classKey`: each of
+its six classes is a toggle that filters the fill layer (outlines stay; a hidden zone takes no hover), Reset shows all, and hiding the
+last one shows all. The hidden set is session-only, on the host (`hiddenClasses`) or, side by side, on the `GridGroup`; a toggle
+updates maps and buttons in place, never through `redraw()`. The image export keeps the class buttons (`exportTile.ts` `SKIP`).
 
 ### Basemap catalog
 
