@@ -177,7 +177,7 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
       lastH = height
       dispose?.()
       dispose = undefined
-      tooltip.hide()
+      tooltip.hideFor(el)
       // the entrance plays once (again if the chart is redrawn while it plays); a change of data (or the kind's own state) moves
       // the marks; a resize or theme switch just redraws
       const drawn = drawnRef.current
@@ -228,7 +228,7 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
       cancelAnimationFrame(frame)
       observer.disconnect()
       dispose?.()
-      tooltip.hide()
+      tooltip.hideFor(el)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kind, data, status, colorScheme, tick, view.setYear, view.pickScenario])

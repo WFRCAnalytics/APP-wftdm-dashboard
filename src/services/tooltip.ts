@@ -100,6 +100,8 @@ export function tipHtml(o: TipSpec): string {
 }
 
 let el: HTMLDivElement | null = null
+/** The element the shown tooltip belongs to (the hovered one), so one chart's redraw does not hide another's. */
+let owner: Element | null = null
 function node(): HTMLDivElement {
   if (!el || !el.isConnected) {
     el = document.createElement('div')
@@ -124,23 +126,34 @@ export function placeTip(
   return { x: Math.max(8, x), y: Math.max(8, y) }
 }
 
+function render(spec: TipSpec | string, e: TipPointer): void {
+  const t = node()
+  t.innerHTML = typeof spec === 'string' ? spec : tipHtml(spec)
+  t.style.opacity = '1'
+  const r = t.getBoundingClientRect()
+  const { x, y } = placeTip(e, r, { width: window.innerWidth, height: window.innerHeight })
+  t.style.left = `${x}px`
+  t.style.top = `${y}px`
+}
+
 export const tooltip = {
   /** Shows the tooltip at the pointer. Suppressed inside a side-by-side grid, which shows one synced tooltip itself (a grid of difference facets, `data-own-tips`, does not: each facet shows its own). */
   show(spec: TipSpec | string, e: TipPointer): void {
     if (e.target instanceof Element && e.target.closest('.wf-multi:not([data-own-tips])')) return
-    const t = node()
-    t.innerHTML = typeof spec === 'string' ? spec : tipHtml(spec)
-    t.style.opacity = '1'
-    const r = t.getBoundingClientRect()
-    const { x, y } = placeTip(e, r, { width: window.innerWidth, height: window.innerHeight })
-    t.style.left = `${x}px`
-    t.style.top = `${y}px`
+    owner = e.target instanceof Element ? e.target : null
+    render(spec, e)
   },
   /** Shows it even inside a grid: used by the grid's own synced handler. */
   showSynced(spec: TipSpec, e: TipPointer): void {
-    tooltip.show(spec, { clientX: e.clientX, clientY: e.clientY, target: document.body })
+    owner = e.target instanceof Element ? e.target : null
+    render(spec, e)
   },
   hide(): void {
+    owner = null
     if (el) el.style.opacity = '0'
+  },
+  /** Hides it only if it belongs to `scope` (or its hovered element is gone): for a chart that redraws or is removed. */
+  hideFor(scope: Element): void {
+    if (!owner || !owner.isConnected || scope.contains(owner)) tooltip.hide()
   },
 }

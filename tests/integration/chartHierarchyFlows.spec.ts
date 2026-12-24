@@ -24,11 +24,10 @@ async function goTo(page: Page, tab: string) {
   await page.mouse.move(900, 10)
 }
 
+// Whether the tooltip is shown: the opacity it was set to, not the computed one, which is partway through its short fade when
+// read right after a pointer move.
 async function tipOpacity(page: Page): Promise<number> {
-  return page.evaluate(() => {
-    const el = document.querySelector('.wf-tip')
-    return el ? Number(getComputedStyle(el).opacity) : 0
-  })
+  return page.evaluate(() => Number(document.querySelector<HTMLElement>('.wf-tip')?.style.opacity || 0))
 }
 
 
