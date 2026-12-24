@@ -2,9 +2,10 @@
 // scenario and the reference, diverging (secondary <- mid -> primary, never green/red), the domain at the 96th
 // percentile of the absolute differences. Compare-only. Observed has no zone table, so with Observed as the reference
 // the baseline stands in and the caption chip says so.
+import { diverging } from '@/panels/chartColor'
 import { sharedExtent } from '@/charts/lib/facetSync'
 import { chip, controlGroup, gradient, legend } from '@/charts/lib/mapChrome'
-import { diffDomain, divergeT, f1 } from '@/charts/lib/mapMath'
+import { diffDomain, divergeT, f1, shareLabel } from '@/charts/lib/mapMath'
 import {
   ZONE_TABLE,
   applyBasemaps,
@@ -17,6 +18,7 @@ import {
   trackMap,
   watchBasemap,
   zoneReference,
+  zoneColors,
   zoneRows,
   type ZoneHost,
   type ZoneRow,
@@ -52,8 +54,8 @@ function build(host: ZoneHost): ZoneMap {
           title: `TAZ ${id}`,
           rows: [
             { k: `Change vs ${v.refLabel}`, v: d === undefined ? 'n/a' : formatDelta(d, v.mode, { share: true }), c: v.fill(id), b: true },
-            { k: v.focusLabel, v: a ? `${f1(a.share * 100)}%` : 'No data' },
-            { k: v.refLabel, v: b ? `${f1(b.share * 100)}%` : 'No data' },
+            { k: v.focusLabel, v: a ? shareLabel(a.share * 100, a.share * 100) : 'No data' },
+            { k: v.refLabel, v: b ? shareLabel(b.share * 100, b.share * 100) : 'No data' },
           ],
         },
         ev,
@@ -104,9 +106,11 @@ const kind: ChartKind = {
     for (const [id, a] of focus) diff.set(id, deltaValue(a.share * 100, base.get(id) ? (base.get(id) as ZoneRow).share * 100 : null, mode))
     const shared = sharedExtent(env, diffDomain([...diff.values()]))
     const half = shared.extent
-    const noData = t.mix(t.surface, t.ink, 0.1)
+    const { low, noData } = zoneColors(env)
+    // the middle of the diverging ramp is the ground of the basemap, as the low end of the values ramp is
+    const diverge = (x: number) => diverging(x, { ...t.tokens, surface: low })
     const fills = new Map<number, string>()
-    for (const [id, v] of diff) fills.set(id, v === null ? noData : t.diverge(divergeT(v, half)))
+    for (const [id, v] of diff) fills.set(id, v === null ? noData : diverge(divergeT(v, half)))
     host.extra.view = { focus, ref: base, diff, fill: (id: number) => fills.get(id) ?? noData, focusLabel, refLabel: ref.label, mode } satisfies View
 
     const map = host.maps[0] ?? build(host)
@@ -126,7 +130,7 @@ const kind: ChartKind = {
     host.chrome.replaceChildren(
       cap,
       controlGroup({ zoomIn: () => map.zoomBy(1.6), zoomOut: () => map.zoomBy(1 / 1.6), resetNorth: () => map.resetNorth(), reset: () => map.resetView() }),
-      legend(gradient([t.diverge(-1), t.diverge(0), t.diverge(1)]), [`−${f1(half)}${unit}`, '0', `+${f1(half)}${unit}`], 170),
+      legend(gradient([diverge(-1), diverge(0), diverge(1)]), [`−${f1(half)}${unit}`, '0', `+${f1(half)}${unit}`], 170),
     )
     if (host.chrome.parentElement !== host.wrap) host.wrap.appendChild(host.chrome)
     return { ...out, dispose: shared.dispose }

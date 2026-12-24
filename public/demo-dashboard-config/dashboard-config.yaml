@@ -58,9 +58,8 @@ metrics:
     hidden: true
 units:
   trips:
-    divisor: 1
-    suffix: ''
-  transit_share_max: 1
+    divisor: 1000
+    suffix: k
 compare:
   default: auto
 layout:

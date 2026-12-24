@@ -98,7 +98,7 @@ export const SETTINGS: readonly SettingDef[] = [
   { path: 'metrics', type: 'map', cascade: site, check: metricsMap, description: 'Per-metric label, unit, decimals, scale and hidden overrides.' },
   { path: 'units.trips.divisor', type: 'number', cascade: site, description: 'Divisor for trip counts in the time-of-day charts.' },
   { path: 'units.trips.suffix', type: 'string', cascade: site, description: 'Suffix shown after a divided trip count.' },
-  { path: 'units.transit_share_max', type: 'number', cascade: site, description: 'Top of the transit-share map ramp.' },
+  { path: 'units.transit_share_max', type: 'number', cascade: site, description: 'Fixed top of the transit-share map ramp, percent. Unset, it follows the data.' },
   { path: 'years.list', type: 'list', cascade: site, check: yearList, description: 'Model years in display order: a year, or { year, label }.' },
   { path: 'years.base', type: 'integer', cascade: site, description: 'The base year.' },
   { path: 'years.default', type: 'integer', cascade: site, description: 'The year shown first.' },

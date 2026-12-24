@@ -1,5 +1,8 @@
 // Plumbing common to the zone-map kinds: the per-panel host kept in `env.state` (so the MapLibre maps survive redraws),
 // the lazy geometry load, the data rows, the Observed-reference fallback and cleanup in `destroy`.
+import { darkBasemap } from '@/charts/lib/mapTone'
+import { resolveEffectiveBasemap } from '@/panels/basemap/resolveEffectiveBasemap'
+import type { BasemapSelection } from '@/panels/basemap/types'
 import '@/charts/lib/mapChrome.css'
 import { DEFAULT_RAIL_FILE, DEFAULT_ZONES_FILE, loadMapGeometry, ZONE_ID_COLUMN, type MapGeometry } from '@/charts/lib/mapGeometry'
 import type { ZoneMap } from '@/charts/lib/zoneMapView'
@@ -185,4 +188,12 @@ export function watchBasemap(host: ZoneHost): void {
 export function applyBasemaps(host: ZoneHost, env: ChartEnv): void {
   const key = JSON.stringify(getEffectiveProtomapsSource() ?? null)
   for (const m of host.maps) m.setBasemap(env.config, getGlobalBasemap(), key)
+}
+
+/** The colours a zone map draws with, for the basemap under it (see lib/mapTone.ts). */
+export function zoneColors(env: ChartEnv): { low: string; noData: string } {
+  const eff = resolveEffectiveBasemap(env.config.basemap as BasemapSelection | undefined, env.config._tabDefaultBasemap as BasemapSelection | undefined, getGlobalBasemap())
+  const dark = darkBasemap(eff.selection, env.theme.dark)
+  const { light: l, dark: d } = env.theme.mapGround
+  return { low: dark ? d : l, noData: env.theme.mix(dark ? d : l, dark ? l : d, 0.1) }
 }

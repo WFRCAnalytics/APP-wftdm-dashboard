@@ -21,6 +21,8 @@ vocab:
     - {label: Salt Lake}
     - {label: Utah}
     - {label: Tooele}
+units:
+  transit_share_max: 14
 years:
   list:
     - {year: 2023, label: Base year}

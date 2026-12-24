@@ -136,7 +136,7 @@
         },
         "transit_share_max": {
           "type": "number",
-          "description": "Top of the transit-share map ramp."
+          "description": "Fixed top of the transit-share map ramp, percent. Unset, it follows the data."
         }
       }
     },

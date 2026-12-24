@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest'
 
 import {
   CameraGroup,
-  SHARE_DOMAIN,
   clampSwipe,
   diffDomain,
   divergeT,
   quantileSorted,
   sequentialT,
+  shareLabel,
+  shareTop,
   swipeKey,
   type Camera,
   type CameraMap,
@@ -59,13 +60,19 @@ describe('colour positions', () => {
     expect(divergeT(1, 0)).toBe(0)
     expect(divergeT(NaN, 4)).toBe(0)
   })
-  it('maps transit share 0..14% onto 0..1, clamped', () => {
-    expect(SHARE_DOMAIN).toEqual([0, 14])
-    expect(sequentialT(0)).toBe(0)
-    expect(sequentialT(7)).toBe(0.5)
-    expect(sequentialT(14)).toBe(1)
-    expect(sequentialT(30)).toBe(1)
-    expect(sequentialT(-3)).toBe(0)
+  it('maps a transit share onto 0..1 of its domain, clamped', () => {
+    expect(sequentialT(0, [0, 14])).toBe(0)
+    expect(sequentialT(7, [0, 14])).toBe(0.5)
+    expect(sequentialT(30, [0, 14])).toBe(1)
+    expect(sequentialT(-3, [0, 14])).toBe(0)
+  })
+  it('takes the top of the share ramp from the zones that have transit, unless the deployer fixes it', () => {
+    const shares = [...Array<number>(400).fill(0), 0.02, 0.04, 0.06]
+    expect(shareTop(shares, undefined)).toBeCloseTo(0.0584, 4) // the zeros do not collapse it
+    expect(shareTop([0, 0], undefined)).toBe(1)
+    expect(shareTop(shares, 14)).toBe(14)
+    expect(shareLabel(0.0584, 0.0584)).toBe('0.06%')
+    expect(shareLabel(14, 14)).toBe('14%')
   })
   it('the diverging ramp is neutral at zero and never green or red at the ends', () => {
     const theme = buildChartTheme({ surface: '#ffffff', ink: '#0e131a', c1: '#1f6feb', c2: '#c0892b', c3: '#8a4fff' }, { mute: '#586376', line: '#dbe1e9', grid: '#e8ecf1', font: 'sans-serif', fs: 11.5, r: 4 })
