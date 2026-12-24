@@ -108,6 +108,10 @@
   color: var(--mute);
   pointer-events: none;
 }
+/* the one part of the key that takes the pointer */
+.wfz-legend .wfz-opacity {
+  pointer-events: auto;
+}
 .wfz-legend .bar {
   height: calc(var(--spacing) * 1.5);
   border-radius: var(--radius-base);

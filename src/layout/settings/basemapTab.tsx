@@ -26,7 +26,7 @@ import { cn } from '@/lib/utils'
 import {
   resolveBuiltInPreset,
   listCuratedRasterProviders,
-  APP_DEFAULT,
+  appDefaultBasemap,
   type CuratedRasterProvider,
 } from '@/panels/basemap/registry'
 import { loadBasemapStyle, freshBlankStyle } from '@/panels/basemap/loadBasemapStyle'
@@ -44,6 +44,7 @@ import { setGlobalBasemap } from '@/state/basemapState'
 import { PanelEmptyState } from '@/panels/PanelEmptyState'
 import { PanelErrorState } from '@/panels/PanelErrorState'
 import type { BasemapPresetName } from '@/panels/basemap/types'
+import { useColorScheme } from '@/hooks/useColorScheme'
 import { allowedOrFirst, isBasemapAllowed } from '@/panels/basemap/basemapPolicy'
 
 // 021-basemap-catalog-redesign: replaces 020-settings-modal's flat,
@@ -180,6 +181,7 @@ const PROTOMAPS_FLAVOR_LABEL_AND_ICON: Record<(typeof PROTOMAPS_FLAVOR_NAMES)[nu
 
 export function BasemapTab() {
   const appliedBasemap = useGlobalBasemap()
+  const appDefault = appDefaultBasemap(useColorScheme() === 'dark')
   // 041-protomaps-pmtiles-basemap, revised — the effective Protomaps
   // source (self-hosted PMTiles or a hosted-API key), deployer-only, or
   // undefined. No viewer override exists anymore, so this is a plain
@@ -191,7 +193,7 @@ export function BasemapTab() {
   // this is the tab's own staged CANDIDATE, decoupled from the real
   // value the moment the tab opens.
   const [stagedSelection, setStagedSelection] = useState<BasemapPresetName>(
-    () => allowedOrFirst(appliedBasemap ?? APP_DEFAULT),
+    () => allowedOrFirst(appliedBasemap ?? appDefault),
   )
 
   const previewContainerRef = useRef<HTMLDivElement>(null)
@@ -388,7 +390,7 @@ export function BasemapTab() {
   const hideRaster = rasterStatus.kind === 'ready' && rasterStatus.providers.length > 0 && visibleRaster.length === 0
 
   const stagedIsRaster = isRasterProviderSelection(stagedSelection)
-  const effectiveApplied: BasemapPresetName = allowedOrFirst(appliedBasemap ?? APP_DEFAULT)
+  const effectiveApplied: BasemapPresetName = allowedOrFirst(appliedBasemap ?? appDefault)
   const unchanged = stagedSelection === effectiveApplied
 
   return (

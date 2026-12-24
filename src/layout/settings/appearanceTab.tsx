@@ -1,7 +1,14 @@
+import { resetMapOpacity } from '@/state/mapOpacityState'
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
 
 import { Segmented } from '@/components/ui/segmented'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useMapRamp } from '@/hooks/useMapRamp'
+import { resetMapRamp, setMapRamp } from '@/state/mapRampState'
+import { RAMP_GROUPS, type MapRampId } from '@/config/mapRamps'
+import { rampColors } from '@/charts/lib/mapRamps'
+import { useColorScheme } from '@/hooks/useColorScheme'
 import { Switch } from '@/components/ui/switch'
 import { Slider } from '@/components/ui/slider'
 import { Input } from '@/components/ui/input'
@@ -96,6 +103,8 @@ export function AppearanceTab() {
   const viewerLayout = getViewerLayout()
   const colorblindSafe = useColorblindSafePreference()
   const textSize = useTextSize()
+  const mapRamp = useMapRamp()
+  const ground = useColorScheme() // the previews follow the default basemap, which follows the theme
   const fontPreference = useFontPreference()
   // 071-network-block: with `network.fonts: bundled` only the fonts that ship with the app are offered
   const bundledOnly = fontsBundled()
@@ -142,6 +151,8 @@ export function AppearanceTab() {
 
   function resetAppearance() {
     setColorblindSafe(false)
+    resetMapRamp()
+    resetMapOpacity()
     for (const { role } of ROLES) clearInterfaceColorOverride(role)
     clearInterfaceColorOverride('brand')
     for (const role of ['body', 'heading', 'mono'] as const) clearFont(role)
@@ -186,6 +197,37 @@ export function AppearanceTab() {
           checked={colorblindSafe}
           onCheckedChange={setColorblindSafe}
         />
+      </SettingsRow>
+
+      <SettingsRow title="Map colours" help="The ramp of the transit maps and the flow lines.">
+        <Select value={mapRamp.id} onValueChange={(id) => setMapRamp({ id: id as MapRampId })}>
+          <SelectTrigger aria-label="Map colours">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {RAMP_GROUPS.map((group) => (
+              <SelectGroup key={group.label}>
+                <SelectLabel>{group.label}</SelectLabel>
+                {group.ramps.map(([id, label]) => (
+                  <SelectItem key={id} value={id}>
+                    <span className="flex items-center gap-2">
+                      <i
+                        aria-hidden
+                        className="block h-3 w-12 rounded-sm"
+                        style={{ background: `linear-gradient(90deg,${rampColors(ground, { id, reverse: mapRamp.reverse }).join(',')})` }}
+                      />
+                      {label}
+                    </span>
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            ))}
+          </SelectContent>
+        </Select>
+      </SettingsRow>
+
+      <SettingsRow title="Reverse map colours" help="Runs the ramp the other way, so the other end marks the highest values.">
+        <Switch size="lg" aria-label="Reverse map colours" checked={mapRamp.reverse} onCheckedChange={(reverse) => setMapRamp({ reverse })} />
       </SettingsRow>
 
       <GroupHeading>Interface colours</GroupHeading>

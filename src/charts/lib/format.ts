@@ -22,6 +22,9 @@ export const f1 = (v: number): string => v.toFixed(1)
 /** Text cut to `max` characters with an ellipsis; whole when it already fits. */
 export const ellipsize = (text: string, max: number): string => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text)
 
+/** A figure at a fixed number of decimals, with thousands separators: grouped(3385589, 0) -> "3,385,589". */
+export const grouped = (v: number, decimals: number): string => v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+
 /** The whole number with thousands separators, two decimals at most: 12400 -> "12,400", 3.14159 -> "3.14". */
 export function exact(v: number): string {
   return Number.isInteger(v) ? v.toLocaleString('en-US') : (Math.round(v * 100) / 100).toLocaleString('en-US')

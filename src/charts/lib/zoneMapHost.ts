@@ -1,5 +1,7 @@
 // Plumbing common to the zone-map kinds: the per-panel host kept in `env.state` (so the MapLibre maps survive redraws),
 // the lazy geometry load, the data rows, the Observed-reference fallback and cleanup in `destroy`.
+import { rampColors, zeroColor } from '@/charts/lib/mapRamps'
+import { subscribe as subscribeRamp } from '@/state/mapRampState'
 import { darkBasemap } from '@/charts/lib/mapTone'
 import { resolveEffectiveBasemap } from '@/panels/basemap/resolveEffectiveBasemap'
 import type { BasemapSelection } from '@/panels/basemap/types'
@@ -181,7 +183,7 @@ export function zoneReference(plan: ChartPlan): ZoneReference {
 export function watchBasemap(host: ZoneHost): void {
   if (host.extra.watching) return
   host.extra.watching = true
-  host.unsubs.push(subscribeBasemap(() => host.env?.redraw()))
+  host.unsubs.push(subscribeBasemap(() => host.env?.redraw()), subscribeRamp(() => host.env?.redraw()))
 }
 
 /** Pushes the effective basemap into every map of the host. */
@@ -190,10 +192,23 @@ export function applyBasemaps(host: ZoneHost, env: ChartEnv): void {
   for (const m of host.maps) m.setBasemap(env.config, getGlobalBasemap(), key)
 }
 
-/** The colours a zone map draws with, for the basemap under it (see lib/mapTone.ts). */
-export function zoneColors(env: ChartEnv): { low: string; noData: string } {
+/** The colours a zone map draws with, for the basemap under it (see lib/mapTone.ts) and the chosen ramp. */
+export function zoneColors(env: ChartEnv): { low: string; noData: string; ramp: string[]; zero: string } {
   const eff = resolveEffectiveBasemap(env.config.basemap as BasemapSelection | undefined, env.config._tabDefaultBasemap as BasemapSelection | undefined, getGlobalBasemap())
-  const dark = darkBasemap(eff.selection, env.theme.dark)
-  const { light: l, dark: d } = env.theme.mapGround
-  return { low: dark ? d : l, noData: env.theme.mix(dark ? d : l, dark ? l : d, 0.1) }
+  const ground = darkBasemap(eff.selection, env.theme.dark) ? 'dark' : 'light'
+  const { light, dark } = env.theme.mapGround
+  const [low, other] = ground === 'dark' ? [dark, light] : [light, dark]
+  return { low, noData: env.theme.mix(low, other, 0.1), ramp: rampColors(ground), zero: zeroColor(ground) }
+}
+
+/** The host's one node for the opacity slider, moved into each newly drawn colour key so the slider itself survives. */
+export function opacitySlot(host: ZoneHost, key: HTMLElement): HTMLElement {
+  let slot = host.extra.opacitySlot as HTMLElement | undefined
+  if (!slot) {
+    slot = document.createElement('div')
+    slot.className = 'wfz-opacity'
+    host.extra.opacitySlot = slot
+  }
+  key.appendChild(slot)
+  return slot
 }

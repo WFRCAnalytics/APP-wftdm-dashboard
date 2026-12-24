@@ -85,11 +85,8 @@ const BUILT_IN_PRESETS: Record<BasemapPresetName, BuiltInPreset> = {
   },
 }
 
-// 021-basemap-catalog-redesign (T002): replaces the prior theme-paired
-// APP_DEFAULT_LIGHT/APP_DEFAULT_DARK pair — resolveEffectiveBasemap()'s
-// bottom fallback tier is now one static value, never theme-dependent
-// (research.md §6, FR-015/FR-016). Change this one value to change the
-// deployer-configured app-default.
+// The bottom fallback tier of resolveEffectiveBasemap(), used only when nothing is configured or picked: it follows the app
+// theme (appDefaultBasemap), so dark mode gets a dark basemap.
 //
 // Value chosen 'openfreemap-positron' (was 'carto-voyager'): this loads by
 // default on EVERY unconfigured flowmap/zonemap panel across the app, and a
@@ -105,6 +102,10 @@ const BUILT_IN_PRESETS: Record<BasemapPresetName, BuiltInPreset> = {
 // PRESETS an author can still pin per-panel/per-tab; only the app-wide
 // fallback default moved.
 export const APP_DEFAULT: BasemapPresetName = 'openfreemap-positron'
+/** Its dark counterpart: with nothing configured or picked, a map follows the app theme (a chosen basemap never does). */
+export const APP_DEFAULT_DARK: BasemapPresetName = 'openfreemap-dark'
+
+export const appDefaultBasemap = (dark: boolean): BasemapPresetName => (dark ? APP_DEFAULT_DARK : APP_DEFAULT)
 
 /**
  * 021-basemap-catalog-redesign (T004): replaces resolveUrlPreset() — same

@@ -7,10 +7,8 @@ const lum = (css: string) => {
 }
 
 describe('flowColors', () => {
-  it("uses the layer's default scheme (small lines dark, large pale), and the other when asked", () => {
-    const byDefault = flowColorAt(1000)
-    expect(lum(byDefault(10))).toBeLessThan(lum(byDefault(1000)))
-    const light = flowColorAt(1000, false)
-    expect(lum(light(10))).toBeGreaterThan(lum(light(1000)))
+  it('runs from the first ramp colour for a small flow to the last for the largest', () => {
+    const colorAt = flowColorAt(1000, ['#ffeecc', '#884488', '#000004'], false)
+    expect(lum(colorAt(10))).toBeGreaterThan(lum(colorAt(1000)))
   })
 })

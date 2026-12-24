@@ -1,3 +1,5 @@
+import { MapOpacity } from '@/components/MapOpacity'
+import { useMapOpacity } from '@/hooks/useMapOpacity'
 import { PanelSkeleton } from '@/panels/PanelSkeleton'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import maplibregl from 'maplibre-gl'
@@ -28,6 +30,8 @@ import { flowColorAt } from '@/panels/flowColors'
 import { FlowFilterLegend } from '@/panels/FlowFilterLegend'
 import { darkBasemap } from '@/charts/lib/mapTone'
 import { useColorScheme } from '@/hooks/useColorScheme'
+import { LINE_GAP, rampColors } from '@/charts/lib/mapRamps'
+import { useMapRamp } from '@/hooks/useMapRamp'
 import { fitToBounds } from '@/panels/mapAutoFit'
 import { computeFlowBounds } from '@/panels/mapBounds'
 import { ResetViewControl, type EffectiveView } from '@/panels/resetViewControl'
@@ -123,13 +127,8 @@ export function FlowMapPanel({ config }: { config: FlowMapPanelConfig }) {
   const filterIds = extractGlobalFilterIds(config.filter)
   const filters = useFilterState(filterIds.length ? filterIds : ALL_FILTERS)
   const activeScenarioNames = useActiveScenarios()
-  // 020-settings-modal — the viewer's Settings-modal Basemap-tab pick,
-  // threaded into resolveEffectiveBasemap() below. 021-basemap-catalog-
-  // redesign: this panel no longer reads useColorScheme() at all —
-  // resolveEffectiveBasemap()'s bottom fallback tier is now a single
-  // static APP_DEFAULT, never theme-dependent (research.md §6); this was
-  // this panel's ONLY use of useColorScheme(), confirmed dead once
-  // removed.
+  // 020-settings-modal: the viewer's Basemap pick, threaded into resolveEffectiveBasemap() below. With nothing configured or
+  // picked the basemap follows the theme.
   const globalBasemap = useGlobalBasemap()
   // 041-protomaps-pmtiles-basemap: a Protomaps flavor's own resolved
   // style depends on this value too, but basemapKey()/`key` below stays
@@ -455,8 +454,11 @@ export function FlowMapPanel({ config }: { config: FlowMapPanelConfig }) {
   // flowmap.gl's ramp runs towards the map under it: it follows the basemap, and the app theme only with no basemap
   const themeDark = useColorScheme() === 'dark'
   const darkMap = darkBasemap(effectiveBasemap.selection, themeDark)
+  const rampPick = useMapRamp()
+  const flowOpacity = useMapOpacity('flows')
+  const ramp = useMemo(() => rampColors(darkMap ? 'dark' : 'light', rampPick, LINE_GAP), [darkMap, rampPick])
   // the lines keep flowmap.gl's own colours (its default scheme)
-  const colorAt = useMemo(() => flowColorAt(colorMax ?? scale?.max ?? 1, darkMap), [colorMax, scale, darkMap])
+  const colorAt = useMemo(() => flowColorAt(colorMax ?? scale?.max ?? 1, ramp, darkMap), [colorMax, scale, ramp, darkMap])
 
   useEffect(() => {
     if (!mapReady || !mapRef.current) return
@@ -740,6 +742,9 @@ export function FlowMapPanel({ config }: { config: FlowMapPanelConfig }) {
     const layer = new FlowmapLayer({
       id: 'flowmap',
       darkMode: darkMap,
+      colorScheme: ramp,
+      fadeEnabled: false,
+      opacity: flowOpacity / 100,
       data: layerData,
       dataProvider: provider,
       ...ACCESSORS,
@@ -808,7 +813,7 @@ export function FlowMapPanel({ config }: { config: FlowMapPanelConfig }) {
     // WebGL context-loss recovery — used to bump this same counter;
     // removed along with the rest of that mechanism, see this file's
     // own layerRepopulateGeneration declaration comment above.)
-  }, [config, rows, data, provider, layerData, status, mapReady, layerRepopulateGeneration, darkMap])
+  }, [config, rows, data, provider, layerData, status, mapReady, layerRepopulateGeneration, darkMap, ramp, flowOpacity])
 
   // the provider hides lines outside these bounds the next time the layer asks for them (layerData above)
   provider.setBounds(layerBounds)
@@ -835,6 +840,11 @@ export function FlowMapPanel({ config }: { config: FlowMapPanelConfig }) {
         />
         {status === 'ready' && scale && config.flow_filter !== false && (
           <FlowFilterLegend scale={scale} magnitudes={drawn} colorAt={colorAt} bounds={bounds} onChange={setBounds} />
+        )}
+        {status === 'ready' && config.flow_filter === false && (
+          <div className="absolute bottom-2.5 left-2.5 z-[2] w-61 rounded-xl border border-border/70 bg-card/90 px-3 pb-2 font-body shadow-tile backdrop-blur-tip">
+            <MapOpacity layer="flows" />
+          </div>
         )}
       </div>
     </>

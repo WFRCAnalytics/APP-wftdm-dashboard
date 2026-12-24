@@ -51,6 +51,8 @@ export function toBranding(settings: Tree): DashboardBranding {
     vocab: vocab(settings),
     metrics: getPath(settings, 'metrics') as DashboardBranding['metrics'],
     units: units(settings),
+    mapRamp: getPath(settings, 'maps.ramp') as string | undefined,
+    mapRampReverse: getPath(settings, 'maps.reverse') as boolean | undefined,
     exportFooter: getPath(settings, 'export.footer') as DashboardBranding['exportFooter'],
     layout: layout(settings),
     assistantEnabled: getPath(settings, 'assistant.enabled') as boolean | undefined,

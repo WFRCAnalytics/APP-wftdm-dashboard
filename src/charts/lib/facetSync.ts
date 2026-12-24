@@ -55,3 +55,21 @@ export function sharedExtent(
   })
   return { extent, dispose }
 }
+
+/** Every value the facets of one tile hold, so they can class a map by the same breaks. Unshared, it is `own`. */
+export function sharedValues(
+  env: { pinned: boolean; scenarios: { run: string }[]; sync: <T>(name: string) => FacetChannel<T>; redraw: () => void },
+  own: number[],
+): { values: number[]; dispose?: () => void } {
+  const run = env.scenarios[0]?.run
+  if (!env.pinned || !run) return { values: own }
+  const channel = env.sync<Record<string, number[]>>('values')
+  const all = () => Object.values(channel.get() ?? {}).flat()
+  if (String(channel.get()?.[run]) !== String(own)) channel.set({ ...channel.get(), [run]: own })
+  const values = all()
+  const seen = String(values)
+  const dispose = channel.subscribe(() => {
+    if (String(all()) !== seen) env.redraw()
+  })
+  return { values, dispose }
+}

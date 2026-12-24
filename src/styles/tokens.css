@@ -32,6 +32,14 @@
   /* what a map ramp starts from: the ground of a light or a dark BASEMAP, whatever the app theme */
   --map-ground-light: #fdfcf9;
   --map-ground-dark: #272623;
+  /* a zone with a true zero: neutral, apart from the ramp */
+  --map-zero-light: #d8d6d0;
+  --map-zero-dark: #33322f;
+  /* the default basemaps' land and water: a map ramp's low end is kept clear of them (charts/lib/mapRamps.ts) */
+  --map-land-light: #f2f3f0;
+  --map-water-light: #c2c8ca;
+  --map-land-dark: #0c0c0c;
+  --map-water-dark: #1b1b1d;
   /* shadcn semantic roles — light */
   --background: #f4f1ea;
   --foreground: #24211c;

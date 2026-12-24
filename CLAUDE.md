@@ -468,6 +468,16 @@ landing-spot drift on fitBounds) is in
 `project-docs/IMPLEMENTATION-HISTORY.md` under the "Map panels" section
 and Implementation-order items 9, 27, 29.
 
+**Map colours.** Zone and flow maps use one ramp, optionally reversed (`state/mapRampState.ts`: viewer's Settings > Appearance
+pick > site `maps.ramp` / `maps.reverse` > `magma`). The offered ramps are the ColorBrewer and matplotlib sets listed in
+`config/mapRamps.ts`; `charts/lib/mapRamps.ts#rampFor` turns each to suit the BASEMAP (`charts/lib/mapTone.ts`, not the theme)
+and cuts its low end clear of the basemap (`--map-land-*`, `--map-water-*`; further for thin flow lines). Zone share maps draw a true zero in the neutral and the rest
+in five equal-count classes (equal steps to `units.transit_share_max` when set). With nothing
+configured or picked, the basemap follows the app theme (`registry.ts#appDefaultBasemap`: positron / dark).
+Every map key has an Opacity row (`components/MapOpacity.tsx` over the shared `Slider`; `state/mapOpacityState.ts`, zones 80%,
+flow lines 100%, never below 20). Zone maps apply it to the layer's paint without a redraw; their DOM key gets the slider through
+`DrawResult.opacitySlot` (a node that outlives redraws).
+
 ### Basemap catalog
 
 Curated sections in the Settings modal's Basemap tab: UGRC Vector Tiles,

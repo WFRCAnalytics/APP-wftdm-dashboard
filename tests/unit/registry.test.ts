@@ -12,14 +12,9 @@ describe('APP_DEFAULT', () => {
     expect(APP_DEFAULT).toBe('openfreemap-positron')
   })
 
-  it('is the sole app-default export — APP_DEFAULT_LIGHT/APP_DEFAULT_DARK no longer exist', () => {
-    // A type-level check (tsc --noEmit, T028) is the real enforcement here
-    // — `@ts-expect-error` fails the typecheck if either name is ever
-    // re-added, since that would make the expected error disappear.
-    // @ts-expect-error — APP_DEFAULT_LIGHT was removed by this feature
-    expect(registry.APP_DEFAULT_LIGHT).toBeUndefined()
-    // @ts-expect-error — APP_DEFAULT_DARK was removed by this feature
-    expect(registry.APP_DEFAULT_DARK).toBeUndefined()
+  it('has a dark counterpart for the dark theme, and nothing else', () => {
+    expect(registry.appDefaultBasemap(false)).toBe(APP_DEFAULT)
+    expect(registry.appDefaultBasemap(true)).toBe('openfreemap-dark')
   })
 })
 

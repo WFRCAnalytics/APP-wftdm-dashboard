@@ -129,7 +129,9 @@ const kind: ChartKind = {
     }
 
     svg.setAttribute('role', 'img')
-    return { label: `Households by number of cars, ${env.focus?.label ?? ''} ${env.year}: ${AUTOS.map((a, j) => `${a} ${f1(share[j])}%`).join(', ')}` }
+    // too narrow for its own key (a side-by-side facet): the key goes in the tile's legend row instead
+    const legend = lay.legend ? undefined : { items: AUTOS.map((a, j) => ({ label: a, color: cols[j] })) }
+    return { legend, label: `Households by number of cars, ${env.focus?.label ?? ''} ${env.year}: ${AUTOS.map((a, j) => `${a} ${f1(share[j])}%`).join(', ')}` }
   },
 }
 

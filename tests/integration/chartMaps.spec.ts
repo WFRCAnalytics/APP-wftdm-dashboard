@@ -248,6 +248,20 @@ test.describe('zone maps', () => {
     expect(warnings).toEqual([])
   })
 
+  test('the opacity slider fades every side-by-side map and stays put', async ({ page }) => {
+    await boot(page)
+    await tileTitle(page).scrollIntoViewIfNeeded()
+    const fills = () => page.evaluate(() => [...((window as unknown as { __wfzMaps?: Set<TestMap> }).__wfzMaps ?? [])].map(({ map }) => map.getPaintProperty('wfz-fill', 'fill-opacity')))
+    const slider = page.locator('[data-chart-kind="zone-map"] .wfz-legend').getByRole('slider', { name: 'Layer opacity' })
+    await expect(slider).toHaveCount(1)
+    await slider.focus()
+    await slider.press('Home')
+    await expect.poll(async () => [...new Set(await fills())], { timeout: 30_000 }).toEqual([0.2])
+    await expect(slider).toBeFocused()
+    await slider.press('ArrowRight')
+    await expect.poll(async () => [...new Set(await fills())]).toEqual([0.25])
+  })
+
   test('values with Compare switched to one at a time has its own control group and caption', async ({ page }) => {
     await boot(page)
     await tileTitle(page).scrollIntoViewIfNeeded()
@@ -255,7 +269,7 @@ test.describe('zone maps', () => {
     await expect.poll(() => liveMaps(page), { timeout: 30_000 }).toBe(1)
     await expect(page.locator('[data-chart-kind="zone-map"] .wfz-ctl')).toBeVisible()
     await expect(page.locator('[data-chart-kind="zone-map"] .wfz-chip')).toBeVisible()
-    await expect(page.locator('[data-chart-kind="zone-map"] .wfz-legend')).toContainText('14%+ transit share')
+    await expect(page.locator('[data-chart-kind="zone-map"] .wfz-legend')).toContainText('14%+')
     await hoverZone(page)
     await expect(page.locator('.wf-tip')).toContainText('Transit share')
     await expect(page.locator('.wf-tip')).toContainText('Residents')

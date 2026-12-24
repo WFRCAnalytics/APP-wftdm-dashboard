@@ -13,6 +13,7 @@ import { basemapKey, resolveEffectiveBasemap } from '@/panels/basemap/resolveEff
 import { freshBlankStyle, loadBasemapStyle } from '@/panels/basemap/loadBasemapStyle'
 import type { BasemapPresetName, BasemapSelection } from '@/panels/basemap/types'
 import type { ChartPanelConfig } from '@/layout/types'
+import { pickedMapOpacity, subscribe as subscribeOpacity } from '@/state/mapOpacityState'
 import { trackMap } from '@/services/mapCapture'
 
 const SRC_ZONES = 'wfz-zones'
@@ -70,6 +71,7 @@ export class ZoneMap implements CameraMap {
   private basemapAbort: AbortController | null = null
   private readonly byId = new Map<number, GeoJSON.Feature>()
   private readonly observer: ResizeObserver
+  private readonly unwatchOpacity = subscribeOpacity(() => this.applyOpacity())
 
   constructor(
     parent: HTMLElement,
@@ -282,7 +284,8 @@ export class ZoneMap implements CameraMap {
     const style = this.map.getStyle()
     const own = (id: string) => id.startsWith(OWN_PREFIX)
     this.zonesOnly = Object.keys(style.sources ?? {}).every(own)
-    this.map.setPaintProperty(L_FILL, 'fill-opacity', this.zonesOnly ? 1 : ZONE_OPACITY_OVER_BASEMAP)
+    const picked = pickedMapOpacity('zones')
+    this.map.setPaintProperty(L_FILL, 'fill-opacity', picked !== undefined ? picked / 100 : this.zonesOnly ? 1 : ZONE_OPACITY_OVER_BASEMAP)
     const bg = style.layers.find((l) => l.type === 'background')
     if (bg && this.zonesOnly && this.theme) {
       this.map.setPaintProperty(bg.id, 'background-color', this.theme.mix(this.theme.surface, this.theme.ink, 0.05))
@@ -352,6 +355,7 @@ export class ZoneMap implements CameraMap {
   destroy(): void {
     if (this.destroyed) return
     this.destroyed = true
+    this.unwatchOpacity()
     this.settled.cancel()
     this.basemapAbort?.abort()
     this.observer.disconnect()

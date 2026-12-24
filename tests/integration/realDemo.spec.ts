@@ -22,7 +22,7 @@ test.describe('real demo data on the redesigned pages', () => {
   test('the Summary hero shows the real totals and the charts draw from the real tables', async ({ page }) => {
     const errors: string[] = []
     await boot(page, errors)
-    await expect(page.getByText('23,583', { exact: true })).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByText('23,583', { exact: true }).first()).toBeVisible({ timeout: 30_000 })
     await expect(page.getByText('5,000', { exact: true })).toBeVisible()
     // one model year: it is shown in a pill, with nothing to choose
     await expect(page.getByTestId('control-year')).toHaveText('2023')

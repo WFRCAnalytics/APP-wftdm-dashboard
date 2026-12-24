@@ -2,6 +2,7 @@
 // region: reference row first and bold, mono right-aligned numerals, two-line headers, cells shaded by their % distance
 // from the reference (scaled per column), header click or Enter sorts with aria-sort.
 import { columnMax, deltaDecimals, kpiValue, METRICS, nextSort, pctDistance, shade, sortRows, type SortState } from '@/charts/lib/metrics'
+import { grouped } from '@/charts/lib/format'
 import { dashSample, dot, h, NUM, TBL, TD, TH } from '@/charts/lib/htmlTable'
 import type { ChartKind, ChartScenario } from '@/charts/types'
 import { emptyNote } from '@/charts/util'
@@ -89,7 +90,7 @@ const kind: ChartKind = {
       )
       cols.forEach((c, mi) => {
         const v = valueOf(refRun, mi)
-        tr.append(h('td', { style: `${TD};${NUM};font-weight:700` }, v === null ? 'n/a' : v.toFixed(c.metric.decimals)))
+        tr.append(h('td', { style: `${TD};${NUM};font-weight:700` }, v === null ? 'n/a' : grouped(v, c.metric.decimals)))
       })
       body.append(tr)
     }
@@ -105,7 +106,7 @@ const kind: ChartKind = {
           v === null
             ? 'n/a'
             : m === 'val'
-              ? v.toFixed(c.metric.decimals)
+              ? grouped(v, c.metric.decimals)
               : formatDelta(deltaValue(v, ref, m), m, { decimals: m === 'pct' ? c.metric.decimals : deltaDecimals(c.metric, m) })
         const bg = strength ? `background:color-mix(in srgb, ${negative ? t.tokens.c2 : t.tokens.c1} ${strength}%, transparent);` : ''
         tr.append(h('td', { style: `${TD};${NUM};${bg}border-radius:var(--radius-sm)` }, text))

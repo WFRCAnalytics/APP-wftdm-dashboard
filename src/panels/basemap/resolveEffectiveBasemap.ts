@@ -13,7 +13,7 @@
 // resolveEffectiveBasemap.test.ts's call sites.
 import { resolveLevels } from '@/config'
 import { applyBasemapPolicy } from '@/panels/basemap/basemapPolicy'
-import { APP_DEFAULT } from '@/panels/basemap/registry'
+import { appDefaultBasemap } from '@/panels/basemap/registry'
 import { getSiteBasemapDefault } from '@/state/siteSettings'
 import type { BasemapPresetName, BasemapSelection, EffectiveBasemap } from '@/panels/basemap/types'
 
@@ -38,9 +38,10 @@ export function resolveEffectiveBasemap(
   tabDefaultBasemap: BasemapSelection | undefined,
   globalBasemap?: BasemapPresetName,
   siteDefault: BasemapSelection | undefined = getSiteBasemapDefault(),
+  dark: boolean = typeof document !== 'undefined' && document.documentElement.classList.contains('dark'),
 ): EffectiveBasemap {
   // 071-network-block: whatever wins is passed through the allow-list (the identity when none is configured)
-  const won = pickBasemap(panelBasemap, tabDefaultBasemap, globalBasemap, siteDefault)
+  const won = pickBasemap(panelBasemap, tabDefaultBasemap, globalBasemap, siteDefault, dark)
   return { selection: applyBasemapPolicy(won.selection, won.source), source: won.source }
 }
 
@@ -49,6 +50,7 @@ function pickBasemap(
   tabDefaultBasemap: BasemapSelection | undefined,
   globalBasemap: BasemapPresetName | undefined,
   siteDefault: BasemapSelection | undefined,
+  dark: boolean,
 ): EffectiveBasemap {
   // The cascade (src/config/resolve.ts) picks the most specific level that is set. Each level carries its own name, and the
   // original selection is read back from it, because a composition object must never be merged key by key.
@@ -64,7 +66,7 @@ function pickBasemap(
     ...levels.filter((l) => isSet(l.value)).map((l) => ({ name: l.name, values: { basemap: { default: l.name } } })),
   ]).values as { basemap: { default: string } }
   const name = winner.basemap.default
-  if (name === 'app-default') return { selection: APP_DEFAULT, source: 'app-default' }
+  if (name === 'app-default') return { selection: appDefaultBasemap(dark), source: 'app-default' }
   if (name === 'site') return { selection: site as BasemapSelection, source: 'global' }
   return { selection: levels.find((l) => l.name === name)!.value as BasemapSelection, source: name as EffectiveBasemap['source'] }
 }

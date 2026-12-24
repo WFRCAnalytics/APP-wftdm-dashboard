@@ -60,7 +60,7 @@ export function legacyDemoPlugin(): Plugin {
         // synthetic
         if (realManifest) {
           const file = resolve(root, MTC, 'scenarios', realManifest, 'manifest.yaml')
-          if (existsSync(file)) return send(`${readFileSync(file, 'utf8').trimEnd()}\nhidden: true\n`, 'text/yaml')
+          if (existsSync(file)) return send(`${readFileSync(file, 'utf8').replace(/^hidden:.*$/m, '').trimEnd()}\nhidden: true\n`, 'text/yaml')
         }
         if (url.startsWith(`${BASE}demo-dashboard-config/`)) {
           req.url = url.replace(`${BASE}demo-dashboard-config/`, `${BASE}demo-synthetic/dashboard-config/`) + query
