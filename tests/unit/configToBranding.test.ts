@@ -21,7 +21,7 @@ describe('toBranding', () => {
     expect(b.protomapsApiKey).toBe('2c497b58fdc8c210')
     expect(b.layout).toEqual({ mode: 'tabs' })
     expect(b.compareDefault).toBe('auto')
-    expect(b.units).toEqual({ trips: { divisor: 1, suffix: '' }, transit_share_max: 1 })
+    expect(b.units).toEqual({ trips: { divisor: 1000, suffix: 'k' } })
     expect(b.metrics?.boards).toEqual({ hidden: true })
     expect(b.vocab?.modes?.[0]).toEqual({ label: 'Drive alone', ids: ['SOV'], color: 'car-1' })
     expect(b.years).toBeUndefined()

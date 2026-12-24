@@ -29,6 +29,9 @@
   --sql-string: #0f7a4d;
   --sql-number: #b45309;
   --sql-comment: #5f6b7a;
+  /* what a map ramp starts from: the ground of a light or a dark BASEMAP, whatever the app theme */
+  --map-ground-light: #fdfcf9;
+  --map-ground-dark: #272623;
   /* shadcn semantic roles — light */
   --background: #f4f1ea;
   --foreground: #24211c;

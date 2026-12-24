@@ -18,7 +18,7 @@ function lightness(hex: string): number {
 /** Builds a theme from resolved tokens. Pure, so it is unit-testable without a DOM. */
 export function buildChartTheme(
   tokens: ColorTokens,
-  extra: { mute: string; line: string; grid: string; font: string; fs: number; r: number },
+  extra: { mute: string; line: string; grid: string; font: string; fs: number; r: number; mapGround?: ChartTheme['mapGround'] },
 ): ChartTheme {
   const byKey = {
     'car-1': mixHex(tokens.surface, tokens.ink, 0.34),
@@ -38,6 +38,7 @@ export function buildChartTheme(
     fs: extra.fs,
     r: extra.r,
     dark: Boolean(tokens.dark),
+    mapGround: extra.mapGround ?? { light: tokens.surface, dark: tokens.surface },
     tokens,
     mode: (name) => {
       const key = modeColorKey(name)
@@ -65,5 +66,6 @@ export function readChartTheme(el: Element): ChartTheme {
     font: style.fontFamily || get('--font-body', 'sans-serif'),
     fs: Number.isFinite(fs) ? fs : 11.5,
     r: readChartRadius(),
+    mapGround: { light: get('--map-ground-light', '#fdfcf9'), dark: get('--map-ground-dark', '#272623') },
   })
 }

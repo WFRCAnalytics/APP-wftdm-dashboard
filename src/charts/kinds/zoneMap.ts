@@ -2,9 +2,10 @@
 // A MapLibre choropleth of transit share by traffic analysis zone, on the viewer's basemap at 80% zone opacity (fully
 // opaque on "Zones only"), with the rail line and stations. In a side-by-side grid each cell is one of these maps; the
 // cells share a camera and hover (lib/zoneMapGrid.ts).
+import { sharedExtent } from '@/charts/lib/facetSync'
 import { exact } from '@/charts/lib/format'
 import { chip, controlGroup, gradient, legend } from '@/charts/lib/mapChrome'
-import { SHARE_DOMAIN, f1, sequentialT } from '@/charts/lib/mapMath'
+import { sequentialT, shareLabel, shareTop } from '@/charts/lib/mapMath'
 import {
   ZONE_TABLE,
   applyBasemaps,
@@ -17,6 +18,7 @@ import {
   trackMap,
   untrackMap,
   watchBasemap,
+  zoneColors,
   zoneRows,
   type ZoneHost,
   type ZoneRow,
@@ -30,6 +32,8 @@ interface View {
   rows: Map<number, ZoneRow>
   fill(id: number): string
   label: string
+  /** Top of the ramp, percent. */
+  top: number
 }
 
 const SIZE = 'size'
@@ -53,7 +57,7 @@ function build(el: HTMLElement, env: ChartEnv, host: ZoneHost): ZoneMap {
           {
             title: `TAZ ${id}`,
             rows: [
-              { k: 'Transit share', v: row ? `${f1(row.share * 100)}%` : 'No data', c: v.fill(id), b: true },
+              { k: 'Transit share', v: row ? shareLabel(row.share * 100, v.top) : 'No data', c: v.fill(id), b: true },
               { k: 'Residents', v: row ? exact(Math.round(row.residents)) : 'No data' },
             ],
           },
@@ -86,7 +90,7 @@ function build(el: HTMLElement, env: ChartEnv, host: ZoneHost): ZoneMap {
       isReference: false,
       value(id) {
         const row = view().rows.get(id)
-        return row ? { val: `${f1(row.share * 100)}%`, num: row.share * 100 } : undefined
+        return row ? { val: shareLabel(row.share * 100, view().top), num: row.share * 100 } : undefined
       },
     }
     host.extra.member = member
@@ -118,12 +122,14 @@ const kind: ChartKind = {
     attach(el, host)
 
     const t = env.theme
-    const lo = t.mix(t.surface, t.tokens.c1, 0)
-    const ramp = (pct: number) => t.mix(t.surface, t.tokens.c1, sequentialT(pct))
-    const noData = t.mix(t.surface, t.ink, 0.1)
+    const { low, noData } = zoneColors(env)
+    // one range for every compared scenario; the cells of a side-by-side grid tell each other theirs
+    const shares = (env.pinned ? [run] : env.scenarios.map((s) => s.run)).flatMap((r) => [...zoneRows(env, r).values()].map((z) => z.share * 100))
+    const shared = sharedExtent({ ...env, facetDiff: env.pinned }, shareTop(shares))
+    const top = shared.extent
     const fills = new Map<number, string>()
-    for (const [id, r] of rows) fills.set(id, ramp(r.share * 100))
-    host.extra.view = { rows, fill: (id: number) => fills.get(id) ?? noData, label } satisfies View
+    for (const [id, r] of rows) fills.set(id, t.mix(low, t.tokens.c1, sequentialT(r.share * 100, [0, top])))
+    host.extra.view = { rows, fill: (id: number) => fills.get(id) ?? noData, label, top } satisfies View
 
     const map = host.maps[0] ?? build(el, env, host)
     const member = host.extra.member as GridMember | undefined
@@ -149,10 +155,10 @@ const kind: ChartKind = {
     const link = grid && member ? grid.group.linkButtonFor(member) : null
     const parts: HTMLElement[] = grid ? [controls] : [chip(label, 'left'), controls]
     if (link) parts.push(link)
-    if (!grid || link) parts.push(legend(gradient([lo, t.tokens.c1]), [`${SHARE_DOMAIN[0]}%`, `${SHARE_DOMAIN[1]}%+ transit share`], 150))
+    if (!grid || link) parts.push(legend(gradient([low, t.tokens.c1]), ['0%', `${shareLabel(top, top)}+ transit share`], 150))
     host.chrome.replaceChildren(...parts)
     if (host.chrome.parentElement !== host.wrap) host.wrap.appendChild(host.chrome)
-    return out
+    return { ...out, dispose: shared.dispose }
   },
   destroy: destroyHost,
 }

@@ -2,8 +2,24 @@
 // divider's clamping, and the camera-sync guard that links several MapLibre maps. No DOM, no MapLibre import, so all of
 // it is unit-tested (tests/unit/zoneMaps.test.ts).
 
-/** Transit share colour domain in percent: 0 to 14, the legend reads "0%" ... "14%+ transit share". */
-export const SHARE_DOMAIN: [number, number] = [0, 14]
+/** The deployer's fixed top of the transit-share ramp in percent (`units.transit_share_max`); unset, the data decides. */
+export const SHARE_TOP: { fixed: number | undefined } = { fixed: undefined }
+
+/**
+ * Top of the transit-share ramp (the ramp starts at 0): the deployer's fixed value, else the 96th percentile of the zones
+ * that have any transit, so a few outlier zones saturate instead of washing the rest out. Zeros are left out, or a region
+ * where most zones have none would collapse the range; with none at all the top is 1.
+ */
+export function shareTop(shares: readonly number[], fixed = SHARE_TOP.fixed): number {
+  if (fixed) return fixed
+  const some = shares.filter((v) => Number.isFinite(v) && v > 0).sort((a, b) => a - b)
+  return some.length ? quantileSorted(some, 0.96) : 1
+}
+
+/** A share (percent) with enough decimals to read on a ramp ending at `top`. */
+export function shareLabel(v: number, top: number): string {
+  return `${v.toFixed(top < 1 ? 2 : top < 10 ? 1 : 0)}%`
+}
 
 /** Linear-interpolated quantile of an ascending-sorted array (d3.quantile's R-7 rule); NaN when empty. */
 export function quantileSorted(sorted: readonly number[], p: number): number {
@@ -33,7 +49,7 @@ export function divergeT(v: number, half: number): number {
 }
 
 /** Position on the sequential ramp, 0..1 (clamped). */
-export function sequentialT(v: number, domain: readonly [number, number] = SHARE_DOMAIN): number {
+export function sequentialT(v: number, domain: readonly [number, number]): number {
   const span = domain[1] - domain[0]
   if (!Number.isFinite(v) || span <= 0) return 0
   return Math.max(0, Math.min(1, (v - domain[0]) / span))

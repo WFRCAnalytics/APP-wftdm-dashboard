@@ -43,6 +43,8 @@ export interface ChartTheme {
   /** Corner radius for bars and cells in px (--chart-r). */
   r: number
   dark: boolean
+  /** The colour a map ramp starts from, by the basemap's lightness (not the app theme's). */
+  mapGround: { light: string; dark: string }
   tokens: ColorTokens
   /** Travel-mode colour by name. */
   mode(name: string): string

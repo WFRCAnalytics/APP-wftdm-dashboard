@@ -26,6 +26,8 @@ import { flowScale, inBounds, isOpen, type FlowBounds } from '@/panels/flowFilte
 import { FilteredFlowProvider } from '@/panels/flowProvider'
 import { flowColorAt } from '@/panels/flowColors'
 import { FlowFilterLegend } from '@/panels/FlowFilterLegend'
+import { darkBasemap } from '@/charts/lib/mapTone'
+import { useColorScheme } from '@/hooks/useColorScheme'
 import { fitToBounds } from '@/panels/mapAutoFit'
 import { computeFlowBounds } from '@/panels/mapBounds'
 import { ResetViewControl, type EffectiveView } from '@/panels/resetViewControl'
@@ -450,8 +452,11 @@ export function FlowMapPanel({ config }: { config: FlowMapPanelConfig }) {
   // SAME selection still doesn't redundantly re-run this effect.
   const effectiveBasemap = resolveEffectiveBasemap(config.basemap, config._tabDefaultBasemap, globalBasemap)
   const key = basemapKey(effectiveBasemap.selection)
+  // flowmap.gl's ramp runs towards the map under it: it follows the basemap, and the app theme only with no basemap
+  const themeDark = useColorScheme() === 'dark'
+  const darkMap = darkBasemap(effectiveBasemap.selection, themeDark)
   // the lines keep flowmap.gl's own colours (its default scheme)
-  const colorAt = useMemo(() => flowColorAt(colorMax ?? scale?.max ?? 1), [colorMax, scale])
+  const colorAt = useMemo(() => flowColorAt(colorMax ?? scale?.max ?? 1, darkMap), [colorMax, scale, darkMap])
 
   useEffect(() => {
     if (!mapReady || !mapRef.current) return
@@ -734,6 +739,7 @@ export function FlowMapPanel({ config }: { config: FlowMapPanelConfig }) {
 
     const layer = new FlowmapLayer({
       id: 'flowmap',
+      darkMode: darkMap,
       data: layerData,
       dataProvider: provider,
       ...ACCESSORS,
@@ -802,7 +808,7 @@ export function FlowMapPanel({ config }: { config: FlowMapPanelConfig }) {
     // WebGL context-loss recovery — used to bump this same counter;
     // removed along with the rest of that mechanism, see this file's
     // own layerRepopulateGeneration declaration comment above.)
-  }, [config, rows, data, provider, layerData, status, mapReady, layerRepopulateGeneration])
+  }, [config, rows, data, provider, layerData, status, mapReady, layerRepopulateGeneration, darkMap])
 
   // the provider hides lines outside these bounds the next time the layer asks for them (layerData above)
   provider.setBounds(layerBounds)
