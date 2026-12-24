@@ -186,50 +186,6 @@ export function AppearanceTab() {
         />
       </SettingsRow>
 
-      <SettingsRow
-        title={<span>Colour-blind-safe scenario palette</span>}
-        help="Swaps the scenario colours for a set that stays distinct for common colour-vision differences."
-      >
-        {/* The title is a plain span (not a label for the switch), so clicking the text never toggles it. */}
-        <Switch
-          size="lg"
-          aria-label="Colour-blind-safe scenario palette"
-          checked={colorblindSafe}
-          onCheckedChange={setColorblindSafe}
-        />
-      </SettingsRow>
-
-      <SettingsRow title="Map colours" help="The ramp of the transit maps and the flow lines.">
-        <Select value={mapRamp.id} onValueChange={(id) => setMapRamp({ id: id as MapRampId })}>
-          <SelectTrigger aria-label="Map colours">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {RAMP_GROUPS.map((group) => (
-              <SelectGroup key={group.label}>
-                <SelectLabel>{group.label}</SelectLabel>
-                {group.ramps.map(([id, label]) => (
-                  <SelectItem key={id} value={id}>
-                    <span className="flex items-center gap-2">
-                      <i
-                        aria-hidden
-                        className="block h-3 w-12 rounded-sm"
-                        style={{ background: `linear-gradient(90deg,${rampColors(ground, { id, reverse: mapRamp.reverse }).join(',')})` }}
-                      />
-                      {label}
-                    </span>
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            ))}
-          </SelectContent>
-        </Select>
-      </SettingsRow>
-
-      <SettingsRow title="Reverse map colours" help="Runs the ramp the other way, so the other end marks the highest values.">
-        <Switch size="lg" aria-label="Reverse map colours" checked={mapRamp.reverse} onCheckedChange={(reverse) => setMapRamp({ reverse })} />
-      </SettingsRow>
-
       <GroupHeading>Interface colours</GroupHeading>
       <SettingsRow
         align="start"
@@ -272,6 +228,50 @@ export function AppearanceTab() {
         help="The interface colour: selected tabs and pills, page titles, tags and focus rings. Separate from the data colours."
       >
         <InterfaceColorControl role="brand" label="Brand" />
+      </SettingsRow>
+
+      <SettingsRow
+        title={<span>Colour-blind-safe scenario palette</span>}
+        help="Swaps the scenario colours for a set that stays distinct for common colour-vision differences."
+      >
+        {/* The title is a plain span (not a label for the switch), so clicking the text never toggles it. */}
+        <Switch
+          size="lg"
+          aria-label="Colour-blind-safe scenario palette"
+          checked={colorblindSafe}
+          onCheckedChange={setColorblindSafe}
+        />
+      </SettingsRow>
+
+      <SettingsRow title="Map colours" help="The ramp of the transit maps and the flow lines.">
+        <Select value={mapRamp.id} onValueChange={(id) => setMapRamp({ id: id as MapRampId })}>
+          <SelectTrigger aria-label="Map colours">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {RAMP_GROUPS.map((group) => (
+              <SelectGroup key={group.label}>
+                <SelectLabel>{group.label}</SelectLabel>
+                {group.ramps.map(([id, label]) => (
+                  <SelectItem key={id} value={id}>
+                    <span className="flex items-center gap-2">
+                      <i
+                        aria-hidden
+                        className="block h-3 w-12 rounded-sm"
+                        style={{ background: `linear-gradient(90deg,${rampColors(ground, { id, reverse: mapRamp.reverse }).join(',')})` }}
+                      />
+                      {label}
+                    </span>
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            ))}
+          </SelectContent>
+        </Select>
+      </SettingsRow>
+
+      <SettingsRow title="Reverse map colours" help="Runs the ramp the other way, so the other end marks the highest values.">
+        <Switch size="lg" aria-label="Reverse map colours" checked={mapRamp.reverse} onCheckedChange={(reverse) => setMapRamp({ reverse })} />
       </SettingsRow>
 
       <GroupHeading>Type</GroupHeading>
