@@ -123,6 +123,55 @@
   justify-content: space-between;
   gap: calc(var(--spacing) * 3);
 }
+/* a stepped key: one button per class, patch over label (mapChrome.ts classKey) */
+.wfz-legend .head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+}
+.wfz-legend .classes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: calc(var(--spacing) * 62.5);
+}
+.wfz-legend button {
+  pointer-events: auto;
+  cursor: pointer;
+  border-radius: var(--radius-base);
+}
+.wfz-legend button:focus-visible {
+  outline: var(--focus-width) solid var(--ring);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.wfz-legend .reset:hover,
+.wfz-legend .class:hover {
+  color: var(--ink);
+}
+.wfz-legend .class {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* patch + label make a target of at least 24px (WCAG 2.5.8) */
+  padding: 0;
+}
+.wfz-legend .class i {
+  align-self: stretch;
+  height: calc(var(--spacing) * 2.5);
+  margin: 0 calc(var(--spacing) * 0.25);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--patch);
+}
+/* hidden: hollow and washed out, without `opacity` (the image export ignores it) */
+.wfz-legend .class[aria-pressed='false'] i {
+  border-color: var(--patch);
+  background: color-mix(in srgb, var(--patch) 15%, transparent);
+}
+.wfz-legend .class[aria-pressed='false'] span {
+  text-decoration: line-through;
+}
 .wfz-ctl .link[aria-pressed='true'] {
   color: var(--brand-text);
 }

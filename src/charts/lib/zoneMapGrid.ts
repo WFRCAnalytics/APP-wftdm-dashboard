@@ -28,6 +28,8 @@ export class GridGroup {
   readonly members = new Set<GridMember>()
   home: Pick<Camera, 'center' | 'zoom'> | undefined
   selected: number | null = null
+  /** Key classes hidden in every map of the grid (only the reference cell carries the key). */
+  readonly off = new Set<number>()
   private link: HTMLDivElement | null = null
 
   constructor(readonly grid: HTMLElement) {}
@@ -38,6 +40,7 @@ export class GridGroup {
     this.cameras.last ??= member.map.getCamera()
     this.home ??= member.map.home
     member.map.home = this.home
+    member.map.setHiddenClasses(this.off)
   }
 
   leave(member: GridMember): void {
@@ -47,6 +50,7 @@ export class GridGroup {
       this.link?.remove()
       this.link = null
       this.cameras.linked = true
+      this.off.clear()
     }
     this.hover(null, null)
   }
@@ -72,6 +76,9 @@ export class GridGroup {
     return [...this.members].sort((a, b) => cells.indexOf(a.cell) - cells.indexOf(b.cell))
   }
 
+  applyHidden(): void {
+    for (const m of this.members) m.map.setHiddenClasses(this.off)
+  }
 
   /** Outlines `id` (ink, 2.4px) in every cell and shows one tooltip; null clears both. */
   hover(id: number | null, event: MouseEvent | null): void {

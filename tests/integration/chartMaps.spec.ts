@@ -16,6 +16,7 @@ type TestMap = {
     project(p: [number, number]): { x: number; y: number }
     getCanvas(): HTMLCanvasElement
     getPaintProperty(layer: string, prop: string): unknown
+    getFilter(layer: string): unknown
   }
 }
 
@@ -144,7 +145,8 @@ test.describe('zone maps', () => {
     let cams = await cameras(page)
     expect(new Set(cams.map((c) => JSON.stringify(c))).size).toBe(1)
     const zoom0 = cams[0].zoom
-    const c = await mapCentre(page, 0)
+    // the second map: in a short cell the reference map's middle is under its colour key
+    const c = await mapCentre(page, 1)
     await page.mouse.move(c.x, c.y)
     await page.mouse.wheel(0, -400)
     await expect.poll(async () => (await cameras(page))[0].zoom, { timeout: 8000 }).toBeGreaterThan(zoom0)
@@ -163,17 +165,18 @@ test.describe('zone maps', () => {
     await link.click()
     await expect(link).toHaveAttribute('aria-label', 'Zoom and pan are separate')
     await expect(link).toHaveAttribute('aria-pressed', 'false')
-    const z2 = (await cameras(page))[1].zoom
-    const c0 = await mapCentre(page, 0)
+    const z2 = (await cameras(page))[0].zoom
+    const c0 = await mapCentre(page, 1)
     await page.mouse.move(c0.x, c0.y)
     await page.mouse.wheel(0, -400)
-    await expect.poll(async () => (await cameras(page))[0].zoom, { timeout: 8000 }).toBeGreaterThan(z2)
+    await expect.poll(async () => (await cameras(page))[1].zoom, { timeout: 8000 }).toBeGreaterThan(z2)
     await page.waitForTimeout(500)
-    expect((await cameras(page))[1].zoom).toBe(z2)
+    expect((await cameras(page))[0].zoom).toBe(z2)
     // and a map's own + moves that map only
     const z0 = (await cameras(page))[0].zoom
+    const z3 = (await cameras(page))[1].zoom
     await page.locator('.wf-multi .wfz-ctl:not(.wfz-link)').nth(1).getByRole('button', { name: 'Zoom in' }).click()
-    await expect.poll(async () => (await cameras(page))[1].zoom, { timeout: 8000 }).toBeGreaterThan(z2)
+    await expect.poll(async () => (await cameras(page))[1].zoom, { timeout: 8000 }).toBeGreaterThan(z3)
     await page.waitForTimeout(500)
     expect((await cameras(page))[0].zoom).toBe(z0)
     await link.click()
@@ -191,7 +194,7 @@ test.describe('zone maps', () => {
     await expect.poll(bearings, { timeout: 8000 }).toEqual(new Array(n).fill(0))
 
     // hover a zone: ONE tooltip with every scenario, and the same zone outlined in every cell
-    await hoverZone(page)
+    await hoverZone(page, 1)
     const tip = page.locator('.wf-tip')
     await expect(tip).toContainText('TAZ')
     await expect(tip.locator('.tt-r')).toHaveCount(n)
@@ -261,6 +264,42 @@ test.describe('zone maps', () => {
     await expect(slider).toBeFocused()
     await slider.press('ArrowRight')
     await expect.poll(async () => [...new Set(await fills())]).toEqual([0.25])
+  })
+
+  test('a class of the key hides its zones in every side-by-side map, and Reset brings them back', async ({ page }) => {
+    await boot(page)
+    await tileTitle(page).scrollIntoViewIfNeeded()
+    const filters = () => page.evaluate(() => [...((window as unknown as { __wfzMaps?: Set<TestMap> }).__wfzMaps ?? [])].map(({ map }) => JSON.stringify(map.getFilter('wfz-fill') ?? null)))
+    const key = page.locator('[data-chart-kind="zone-map"] .wfz-legend')
+    const classes = key.getByRole('group').getByRole('button')
+    await expect(classes).toHaveCount(6)
+    const reset = key.getByRole('button', { name: 'Reset', includeHidden: true })
+    await expect(reset).toBeHidden()
+    await classes.first().focus()
+    await page.keyboard.press('Enter')
+    await expect(classes.first()).toHaveAttribute('aria-pressed', 'false')
+    await expect(classes.first()).toBeFocused()
+    const n = await liveMaps(page)
+    const hidden = JSON.stringify(['!', ['in', ['get', 'cls'], ['literal', [0]]]])
+    await expect.poll(filters, { timeout: 30_000 }).toEqual(new Array(n).fill(hidden))
+
+    // the choice survives a basemap change
+    await page.evaluate(async (path) => {
+      const mod = await import(/* @vite-ignore */ path)
+      mod.setGlobalBasemap('totally-made-up-preset')
+    }, STATE_PATH)
+    await page.waitForTimeout(1500)
+    expect(await filters()).toEqual(new Array(n).fill(hidden))
+
+    await reset.click()
+    await expect(classes.first()).toHaveAttribute('aria-pressed', 'true')
+    await expect.poll(filters).toEqual(new Array(n).fill('null'))
+
+    // the swipe map has the same key, over both of its maps
+    await chooseView(page, tileCard(page), 'Swipe')
+    const swipe = page.locator('[data-chart-kind="zone-swipe-map"] .wfz-legend')
+    await swipe.getByRole('group').getByRole('button').nth(1).click({ timeout: 60_000 })
+    await expect.poll(filters, { timeout: 30_000 }).toEqual(new Array(2).fill(JSON.stringify(['!', ['in', ['get', 'cls'], ['literal', [1]]]])))
   })
 
   test('values with Compare switched to one at a time has its own control group and caption', async ({ page }) => {

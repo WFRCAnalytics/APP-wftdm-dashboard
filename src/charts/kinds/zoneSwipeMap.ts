@@ -3,8 +3,8 @@
 // camera. Each map is clipped with `clip-path`; the divider is a 3px ink line with a 30px round grip, a
 // `role="slider"`, arrow keys moving it 24px (clamped 24px from each edge). Wheel zooms both; dragging the divider does
 // not pan the map. Compare-only. Observed has no zone table: the baseline stands in and the chip says so.
-import { shareClasses, shareColor, shareKey } from '@/charts/lib/mapRamps'
-import { chip, controlGroup, legend, swipeHandle } from '@/charts/lib/mapChrome'
+import { shareClass, shareClasses, shareColor, shareKey } from '@/charts/lib/mapRamps'
+import { chip, classKey, controlGroup, swipeHandle } from '@/charts/lib/mapChrome'
 import { CameraGroup, SHARE_TOP, clampSwipe, swipeKey } from '@/charts/lib/mapMath'
 import {
   ZONE_TABLE,
@@ -12,6 +12,7 @@ import {
   attach,
   destroyHost,
   focusRunOf,
+  hiddenClasses,
   hostOf,
   needGeometry,
   showNote,
@@ -141,9 +142,12 @@ const kind: ChartKind = {
       for (const [id, r] of rows) m.set(id, shareColor(r.share * 100, classes, ramp, zero))
       return m
     }
+    const bins = (rows: typeof focus) => new Map([...rows].map(([id, r]) => [id, shareClass(r.share * 100, classes)]))
+    const off = hiddenClasses(host)
     for (const [m, rows] of [[mapRef, base], [mapFocus, focus]] as const) {
       m.setTheme(t)
-      m.setFills(colors(rows), noData)
+      m.setFills(colors(rows), noData, bins(rows))
+      m.setHiddenClasses(off)
     }
     applyBasemaps(host, env)
     sw.width = host.wrap.clientWidth || env.width
@@ -156,7 +160,7 @@ const kind: ChartKind = {
 
     const left = chip(ref.label + (ref.fellBack ? ' (Observed has no zone data)' : ''), 'left')
     const right = chip(focusLabel, 'right')
-    const colourKey = legend(key.bar, key.labels, 250, 'transit share')
+    const colourKey = classKey({ ...key, caption: 'transit share', off, changed: () => host.maps.forEach((m) => m.setHiddenClasses(off)) })
     const slot = opacitySlot(host, colourKey)
     host.chrome.replaceChildren(
       left,

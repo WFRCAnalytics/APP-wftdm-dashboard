@@ -186,6 +186,11 @@ export function watchBasemap(host: ZoneHost): void {
   host.unsubs.push(subscribeBasemap(() => host.env?.redraw()), subscribeRamp(() => host.env?.redraw()))
 }
 
+/** The classes hidden from a map that is not in a grid (session only, gone with the tile's view). */
+export function hiddenClasses(host: ZoneHost): Set<number> {
+  return (host.extra.off ??= new Set<number>()) as Set<number>
+}
+
 /** Pushes the effective basemap into every map of the host. */
 export function applyBasemaps(host: ZoneHost, env: ChartEnv): void {
   const key = JSON.stringify(getEffectiveProtomapsSource() ?? null)

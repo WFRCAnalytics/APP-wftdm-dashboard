@@ -166,8 +166,9 @@ interface Walk {
   captureMap: (container: HTMLElement) => Promise<string | null>
 }
 
-// Explore's legend entries are buttons (hover isolates a series) but are part of the picture, so `.lgi` is kept.
-const SKIP = 'button:not(.lgi), select, input, textarea, [data-export-skip], .wf-tip, .maplibregl-ctrl, .sr-only, .wfz-ctl, .wfz-linked'
+// Explore's legend entries (hover isolates a series) and a stepped map key's classes are buttons but part of the
+// picture, so `.lgi` and `.class` are kept.
+const SKIP = 'button:not(.lgi, .wfz-legend .class), select, input, textarea, [data-export-skip], .wf-tip, .maplibregl-ctrl, .sr-only, .wfz-ctl, .wfz-linked'
 
 function visible(cs: CSSStyleDeclaration): boolean {
   return cs.display !== 'none' && cs.visibility !== 'hidden' && Number(cs.opacity) > 0
@@ -305,7 +306,7 @@ function walk(el: Element, w: Walk): void {
         w.out.push(
           `<text x="${num(run.rect.left - w.origin.left)}" y="${num(run.rect.top - w.origin.top + run.rect.height / 2)}" dominant-baseline="central" ` +
             `fill="${esc(ccs.color)}" font-family="${esc(family)}" font-size="${size}" font-weight="${esc(ccs.fontWeight)}" ` +
-            `${ccs.letterSpacing !== 'normal' ? `letter-spacing="${esc(ccs.letterSpacing)}" ` : ''}xml:space="preserve">${esc(text)}</text>`,
+            `${ccs.letterSpacing !== 'normal' ? `letter-spacing="${esc(ccs.letterSpacing)}" ` : ''}${ccs.textDecorationLine === 'line-through' ? 'text-decoration="line-through" ' : ''}xml:space="preserve">${esc(text)}</text>`,
         )
       }
     } else if (child.nodeType === Node.ELEMENT_NODE) {
