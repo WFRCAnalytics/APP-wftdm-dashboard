@@ -44,7 +44,4 @@ layout:
           value: trips
           clustering: true
           clustering_auto: true
-          # explicit view: the automatic fit leaves this map off centre
-          center: [-111.95, 40.72]
-          zoom: 10.6
           compare: [switch]
