@@ -80,9 +80,9 @@ export function toggleClass(off: Set<number>, i: number, count: number): void {
  * The key of a stepped map, in the same card as `legend`: one button per class (its patch over its label) that hides or
  * shows the zones of that class, and a Reset that keeps its place so the card never moves. `off` is the caller's set of
  * hidden class numbers; the buttons change it and repaint themselves in place (a redraw would drop keyboard focus), then
- * call `changed`.
+ * call `changed`. A wheel over the classes is passed to `under` (the map's canvas), so the key never stops a zoom.
  */
-export function classKey(o: { colors: string[]; labels: string[]; caption: string; off: Set<number>; changed(): void }): HTMLDivElement {
+export function classKey(o: { colors: string[]; labels: string[]; caption: string; off: Set<number>; changed(): void; under: HTMLElement }): HTMLDivElement {
   const el = document.createElement('div')
   el.className = 'wfz-legend'
   const head = document.createElement('div')
@@ -98,12 +98,23 @@ export function classKey(o: { colors: string[]; labels: string[]; caption: strin
   row.className = 'classes'
   row.setAttribute('role', 'group')
   row.setAttribute('aria-label', `Classes shown, ${o.caption}`)
+  row.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault()
+      o.under.dispatchEvent(new WheelEvent('wheel', e))
+    },
+    { passive: false },
+  )
   const buttons = o.colors.map((color, i) => {
     const b = document.createElement('button')
     b.type = 'button'
     b.className = 'class'
     const label = o.labels[i]
-    b.setAttribute('aria-label', label === 'none' ? `Zones with no ${o.caption}` : `Zones with ${o.caption} ${label}`)
+    // a class is a band, so its name says both ends (and keeps the visible label in it)
+    const from = i < 2 ? '0' : o.labels[i - 1].slice(1)
+    const band = label.startsWith('≤') ? `over ${from}%, ${label.replace('%', '')}%` : label
+    b.setAttribute('aria-label', label === 'none' ? `Zones with no ${o.caption}` : `Zones with ${o.caption} ${band}`)
     const patch = document.createElement('i')
     patch.style.setProperty('--patch', color)
     const text = document.createElement('span')

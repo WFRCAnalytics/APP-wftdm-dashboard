@@ -168,7 +168,7 @@ const kind: ChartKind = {
     const key = shareKey(classes, ramp, zero)
     let slot: HTMLElement | undefined
     if (!grid || link) {
-      const colourKey = classKey({ ...key, caption: 'transit share', off, changed: () => (grid ? grid.group.applyHidden() : map.setHiddenClasses(off)) })
+      const colourKey = classKey({ ...key, caption: 'transit share', off, under: map.map.getCanvas(), changed: () => (grid ? grid.group.applyHidden() : map.setHiddenClasses(off)) })
       slot = opacitySlot(host, colourKey)
       parts.push(colourKey)
     }

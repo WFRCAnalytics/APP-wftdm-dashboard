@@ -160,7 +160,7 @@ const kind: ChartKind = {
 
     const left = chip(ref.label + (ref.fellBack ? ' (Observed has no zone data)' : ''), 'left')
     const right = chip(focusLabel, 'right')
-    const colourKey = classKey({ ...key, caption: 'transit share', off, changed: () => host.maps.forEach((m) => m.setHiddenClasses(off)) })
+    const colourKey = classKey({ ...key, caption: 'transit share', off, under: mapFocus.map.getCanvas(), changed: () => host.maps.forEach((m) => m.setHiddenClasses(off)) })
     const slot = opacitySlot(host, colourKey)
     host.chrome.replaceChildren(
       left,

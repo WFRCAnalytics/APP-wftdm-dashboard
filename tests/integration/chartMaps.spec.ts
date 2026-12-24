@@ -145,8 +145,7 @@ test.describe('zone maps', () => {
     let cams = await cameras(page)
     expect(new Set(cams.map((c) => JSON.stringify(c))).size).toBe(1)
     const zoom0 = cams[0].zoom
-    // the second map: in a short cell the reference map's middle is under its colour key
-    const c = await mapCentre(page, 1)
+    const c = await mapCentre(page, 0)
     await page.mouse.move(c.x, c.y)
     await page.mouse.wheel(0, -400)
     await expect.poll(async () => (await cameras(page))[0].zoom, { timeout: 8000 }).toBeGreaterThan(zoom0)
@@ -165,18 +164,17 @@ test.describe('zone maps', () => {
     await link.click()
     await expect(link).toHaveAttribute('aria-label', 'Zoom and pan are separate')
     await expect(link).toHaveAttribute('aria-pressed', 'false')
-    const z2 = (await cameras(page))[0].zoom
-    const c0 = await mapCentre(page, 1)
+    const z2 = (await cameras(page))[1].zoom
+    const c0 = await mapCentre(page, 0)
     await page.mouse.move(c0.x, c0.y)
     await page.mouse.wheel(0, -400)
-    await expect.poll(async () => (await cameras(page))[1].zoom, { timeout: 8000 }).toBeGreaterThan(z2)
+    await expect.poll(async () => (await cameras(page))[0].zoom, { timeout: 8000 }).toBeGreaterThan(z2)
     await page.waitForTimeout(500)
-    expect((await cameras(page))[0].zoom).toBe(z2)
+    expect((await cameras(page))[1].zoom).toBe(z2)
     // and a map's own + moves that map only
     const z0 = (await cameras(page))[0].zoom
-    const z3 = (await cameras(page))[1].zoom
     await page.locator('.wf-multi .wfz-ctl:not(.wfz-link)').nth(1).getByRole('button', { name: 'Zoom in' }).click()
-    await expect.poll(async () => (await cameras(page))[1].zoom, { timeout: 8000 }).toBeGreaterThan(z3)
+    await expect.poll(async () => (await cameras(page))[1].zoom, { timeout: 8000 }).toBeGreaterThan(z2)
     await page.waitForTimeout(500)
     expect((await cameras(page))[0].zoom).toBe(z0)
     await link.click()
@@ -194,6 +192,7 @@ test.describe('zone maps', () => {
     await expect.poll(bearings, { timeout: 8000 }).toEqual(new Array(n).fill(0))
 
     // hover a zone: ONE tooltip with every scenario, and the same zone outlined in every cell
+    // the second map: in a short cell the reference map's middle is under its colour key
     await hoverZone(page, 1)
     const tip = page.locator('.wf-tip')
     await expect(tip).toContainText('TAZ')
@@ -291,9 +290,18 @@ test.describe('zone maps', () => {
     await page.waitForTimeout(1500)
     expect(await filters()).toEqual(new Array(n).fill(hidden))
 
+    // and paging: the new maps start with it (five scenarios are two pages)
+    await page.evaluate(() => {
+      const cs = window.__wftdm!.compareState
+      cs.toggleCompareMember('express-bus')
+      cs.toggleCompareMember('brt-corridor')
+    })
+    await tileBody(page).getByRole('button', { name: 'Next scenarios' }).click({ timeout: 30_000 })
+    await expect.poll(async () => [...new Set(await filters())], { timeout: 30_000 }).toEqual([hidden])
+
     await reset.click()
     await expect(classes.first()).toHaveAttribute('aria-pressed', 'true')
-    await expect.poll(filters).toEqual(new Array(n).fill('null'))
+    await expect.poll(async () => [...new Set(await filters())]).toEqual(['null'])
 
     // the swipe map has the same key, over both of its maps
     await chooseView(page, tileCard(page), 'Swipe')
