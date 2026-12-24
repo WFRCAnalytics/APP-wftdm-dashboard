@@ -26,6 +26,7 @@ import { flowScale, inBounds, isOpen, type FlowBounds } from '@/panels/flowFilte
 import { FilteredFlowProvider } from '@/panels/flowProvider'
 import { flowColorAt } from '@/panels/flowColors'
 import { FlowFilterLegend } from '@/panels/FlowFilterLegend'
+import { fitToBounds } from '@/panels/mapAutoFit'
 import { computeFlowBounds } from '@/panels/mapBounds'
 import { ResetViewControl, type EffectiveView } from '@/panels/resetViewControl'
 import { createMapTooltip, type MapTooltip } from '@/panels/mapTooltip'
@@ -724,25 +725,8 @@ export function FlowMapPanel({ config }: { config: FlowMapPanelConfig }) {
       if (bounds && mapRef.current) {
         hasAutoFittedRef.current = true
         const currentMap = mapRef.current
-        currentMap.fitBounds(bounds, { padding: 60, maxZoom: 11, duration: 800 })
-        // FR-007/FR-009 — captures the REAL landed center/zoom once the
-        // fit animation genuinely finishes, rather than a value predicted
-        // ahead of time via map.cameraForBounds(). A real, empirically-
-        // confirmed MapLibre quirk ruled out that seemingly simpler
-        // alternative: cameraForBounds() and the actual position
-        // fitBounds() itself animates to for the SAME bounds/options,
-        // called back-to-back from the same untouched transform, can
-        // disagree measurably on center (this feature's own Playwright
-        // coverage caught a real ~0.02°/0.03° drift this way on
-        // ZoneMapPanel.tsx's matching auto-fit block — confirmed not
-        // caused by object mutation or a stale/duplicate map instance,
-        // e.g. from React 18 StrictMode's double-invoke in dev). Reading
-        // the map's own post-animation state directly, via the real
-        // 'moveend' event, is ground truth by construction — there is no
-        // prediction left to disagree with reality.
-        currentMap.once('moveend', () => {
-          const c = currentMap.getCenter()
-          appliedViewRef.current = { center: [c.lng, c.lat], zoom: currentMap.getZoom() }
+        fitToBounds(currentMap, bounds, (view) => {
+          appliedViewRef.current = view
           resetControlRef.current?.setEnabled(true)
         })
       }

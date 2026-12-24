@@ -13,6 +13,7 @@ import { useProtomapsSource } from '@/hooks/useProtomapsSource'
 import { ensureRegistered } from '@/services/tabDataLoader'
 import { resolveQueryAndPairs, isComparisonDiff, extractGlobalFilterIds } from '@/panels/panelQuery'
 import { loadZoneGeometry, type ZoneGeometry } from '@/panels/zoneGeometry'
+import { fitToBounds } from '@/panels/mapAutoFit'
 import { computeGeometryBounds } from '@/panels/mapBounds'
 import { computeAutoDomain, resolveZoneFillColor, resolveZoneHeightFraction } from '@/panels/zonemapColor'
 import { createMapTooltip } from '@/panels/mapTooltip'
@@ -632,20 +633,8 @@ export function ZoneMapPanel({ config }: { config: ZoneMapPanelConfig }) {
       const bounds = computeGeometryBounds(zoneGeometry.features)
       if (bounds) {
         hasAutoFittedRef.current = true
-        map.fitBounds(bounds, { padding: 60, maxZoom: 11, duration: 800 })
-        // FR-007/FR-009 — captures the REAL landed center/zoom once the
-        // fit animation genuinely finishes, rather than a value predicted
-        // ahead of time — see FlowMapPanel.tsx's own matching auto-fit
-        // block for the full reasoning (a real, empirically-confirmed
-        // MapLibre quirk: map.cameraForBounds() and the actual position
-        // map.fitBounds() itself animates to for the SAME bounds/options,
-        // called back-to-back from the same untouched transform, can
-        // disagree measurably on center — this feature's own Playwright
-        // coverage caught a ~0.02°/0.03° drift this way, confirmed not
-        // caused by object mutation or a stale/duplicate map instance).
-        map.once('moveend', () => {
-          const c = map.getCenter()
-          appliedViewRef.current = { center: [c.lng, c.lat], zoom: map.getZoom() }
+        fitToBounds(map, bounds, (view) => {
+          appliedViewRef.current = view
           resetControlRef.current?.setEnabled(true)
         })
       }
