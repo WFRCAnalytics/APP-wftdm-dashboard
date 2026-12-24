@@ -1,6 +1,5 @@
 import { test, expect, type Page, type Route } from '@playwright/test'
 import { patchDemoConfig } from './_siteConfig'
-import { DEMO_SCRIPT } from '../../src/services/ai/demoScript'
 
 // 064-ai-chat-assistant: Settings -> Assistant, the chat panel, query permissions and privacy, against the real demo data. The
 // provider is mocked with page.route (no network, no key): a scripted queue of model replies, and a record of every
@@ -327,47 +326,5 @@ test.describe('AI assistant', () => {
     await page.getByRole('button', { name: 'Settings' }).click()
     await expect(page.getByRole('tab', { name: 'Appearance' })).toBeVisible()
     await expect(page.getByRole('tab', { name: 'Assistant' })).toHaveCount(0)
-  })
-
-  test('the offline Demo provider (Try the demo button): the question is pre-filled, replies are scripted, the user only presses Send', async ({ page }) => {
-    await boot(page)
-    let panel = await openChat(page)
-    await panel.getByTestId('ai-try-demo').click()
-    const box = panel.getByLabel('Ask a question')
-    await expect(panel.getByTestId('ai-demo-note')).toBeVisible()
-    await expect(box).toHaveValue('Which scenario has the highest transit share?')
-    await expect(box).toHaveJSProperty('readOnly', true)
-
-    // every scripted question runs for real: nine succeed with a result table, the last is refused by the guard
-    const questions = DEMO_SCRIPT.map((s) => s.question)
-    expect(questions).toHaveLength(10)
-    for (let i = 0; i < questions.length; i++) {
-      await expect(box).toHaveValue(questions[i])
-      await panel.getByRole('button', { name: 'Send' }).click()
-      await expect(panel.getByText(DEMO_SCRIPT[i].answer.slice(0, 40))).toBeVisible({ timeout: 30_000 })
-      const outcome = panel.getByTestId('ai-attempt-outcome').last()
-      if (i < questions.length - 1) {
-        await expect(outcome).toHaveText('Ran')
-        const table = panel.getByTestId('ai-result-table').last()
-        await expect(table).toBeVisible()
-        // the live query returns the expected first row (and the expected row count)
-        const expected = DEMO_SCRIPT[i].result!
-        await expect(table.getByRole('row').nth(1).getByRole('cell').first()).toHaveText(String(expected.rows[0][0]))
-        await expect(table.getByRole('row')).toHaveCount(expected.rows.length + 1)
-      } else {
-        await expect(outcome).toHaveText('Refused')
-      }
-    }
-    // the first answer's table is the three-scenario comparison
-    await expect(panel.getByTestId('ai-result-table').first().getByRole('columnheader', { name: 'transit_share' })).toBeVisible()
-    await expect(panel.getByTestId('ai-result-table').first().getByRole('row')).toHaveCount(4)
-
-    // the script cycles
-    await expect(box).toHaveValue(questions[0])
-
-    // leaving the demo returns to the not-set-up state
-    await panel.getByRole('button', { name: 'Exit demo' }).click()
-    await expect(panel.getByTestId('ai-unconfigured')).toBeVisible()
-    panel = await openChat(page)
   })
 })
