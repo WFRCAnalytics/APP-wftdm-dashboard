@@ -182,6 +182,8 @@ export interface DashboardBranding {
   metrics?: Record<string, import('../charts/lib/metrics.ts').MetricOverride>
   /** `units.trips`: divisor and suffix for trip counts in the time-of-day charts (default thousands, "k"). */
   units?: { trips?: { divisor?: number; suffix?: string }; transit_share_max?: number }
+  mapRamp?: string
+  mapRampReverse?: boolean
   /** `export.footer`: the line under exported images. `true` (default) = source, scenarios, year and date; a string replaces
    * it; `false` leaves it out. */
   exportFooter?: boolean | string

@@ -13,6 +13,7 @@ import { useProtomapsSource } from '@/hooks/useProtomapsSource'
 import { ensureRegistered } from '@/services/tabDataLoader'
 import { resolveQueryAndPairs, isComparisonDiff, extractGlobalFilterIds } from '@/panels/panelQuery'
 import { loadZoneGeometry, type ZoneGeometry } from '@/panels/zoneGeometry'
+import { useColorScheme } from '@/hooks/useColorScheme'
 import { fitToBounds } from '@/panels/mapAutoFit'
 import { computeGeometryBounds } from '@/panels/mapBounds'
 import { computeAutoDomain, resolveZoneFillColor, resolveZoneHeightFraction } from '@/panels/zonemapColor'
@@ -136,12 +137,7 @@ export function ZoneMapPanel({ config }: { config: ZoneMapPanelConfig }) {
   // own dependency array below regardless, so a live baseline change
   // reactively re-triggers the fetch for a panel that uses it (FR-016).
   const baseline = useBaseline()
-  // 020-settings-modal — the viewer's Settings-modal Basemap-tab pick,
-  // threaded into resolveEffectiveBasemap() below. 021-basemap-catalog-
-  // redesign: this panel no longer reads useColorScheme() at all — this
-  // was its only use of that hook, confirmed dead once
-  // resolveEffectiveBasemap()'s bottom fallback tier stopped being
-  // theme-dependent (research.md §6).
+  // 020-settings-modal: the viewer's Basemap pick, threaded into resolveEffectiveBasemap() below.
   const globalBasemap = useGlobalBasemap()
   // 041-protomaps-pmtiles-basemap: same reasoning as FlowMapPanel.tsx's
   // own identical declaration — threaded into this effect's own
@@ -516,6 +512,7 @@ export function ZoneMapPanel({ config }: { config: ZoneMapPanelConfig }) {
   // style to wipe), and the post-style-ready trigger below re-ensures
   // AND re-populates this panel's native source/layer instead of a
   // deck.gl overlay's props.
+  useColorScheme() // re-render on a theme change: the unconfigured basemap follows it
   const effectiveBasemap = resolveEffectiveBasemap(config.basemap, config._tabDefaultBasemap, globalBasemap)
   const key = basemapKey(effectiveBasemap.selection)
 

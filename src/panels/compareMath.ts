@@ -1,5 +1,6 @@
 // The Values / Change / % change arithmetic and its formatting (project-docs/redesign/03-state-and-compare.md section
 // 5.1). Pure: no React, no stores.
+import { grouped } from '@/charts/lib/format'
 import type { DisplayMode } from '../state/compareState.ts'
 
 const MINUS = '−'
@@ -32,10 +33,10 @@ export interface FormatDeltaOptions {
 export function formatDelta(v: number | null, mode: DisplayMode, opts: FormatDeltaOptions = {}): string {
   if (v === null || !Number.isFinite(v)) return 'n/a'
   const decimals = opts.decimals ?? 1
-  if (mode === 'val') return v.toFixed(decimals)
+  if (mode === 'val') return grouped(v, decimals)
   const zero = Math.abs(v) < 0.005
   const sign = zero ? '' : v > 0 ? '+' : MINUS
-  const body = (zero ? 0 : Math.abs(v)).toFixed(decimals)
+  const body = grouped(zero ? 0 : Math.abs(v), decimals)
   if (mode === 'pct') return `${sign}${body}%`
   return `${sign}${body}${opts.share ? ' pts' : ''}`
 }

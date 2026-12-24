@@ -134,6 +134,8 @@ export interface LegendSpec {
 
 export interface ChartResult {
   legend?: LegendSpec
+  /** A node inside a zone map's own colour key; the panel puts the layer's opacity slider in it. */
+  opacitySlot?: HTMLElement
   dispose?: () => void
   /** Text for the chart region's aria-label. */
   label?: string

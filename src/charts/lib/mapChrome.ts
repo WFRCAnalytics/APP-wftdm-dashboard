@@ -48,7 +48,7 @@ const UNLINK_ICON =
 
 /** A colour key, bottom-right inside the map just above the attribution (where MapLibre puts its own controls): a gradient
  * bar of `width` px and end labels (two or three). */
-export function legend(gradient: string, labels: string[], width: number): HTMLDivElement {
+export function legend(gradient: string, labels: string[], width: number, caption?: string): HTMLDivElement {
   const el = document.createElement('div')
   el.className = 'wfz-legend'
   const bar = document.createElement('div')
@@ -62,6 +62,11 @@ export function legend(gradient: string, labels: string[], width: number): HTMLD
     ends.appendChild(s)
   }
   el.append(bar, ends)
+  if (caption) {
+    const head = document.createElement('div')
+    head.textContent = caption
+    el.prepend(head)
+  }
   return el
 }
 

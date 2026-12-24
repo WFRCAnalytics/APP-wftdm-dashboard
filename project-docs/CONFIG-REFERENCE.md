@@ -27,6 +27,8 @@ A wrong value is reported (in a note on the page and in the browser console) and
 | `metrics` | map | — | site only | Per-metric label, unit, decimals, scale and hidden overrides. |
 | `units.trips.divisor` | number | — | site only | Divisor for trip counts in the time-of-day charts. |
 | `units.trips.suffix` | string | — | site only | Suffix shown after a divided trip count. |
+| `maps.ramp` | `viridis` | `magma` | `inferno` | `plasma` | `cividis` | `ylgnbu` | `ylorrd` | `ylorbr` | `ylgn` | `gnbu` | `bupu` | `pubugn` | `blues` | `greens` | `oranges` | `reds` | `purples` | `greys` | — | site only | Colour ramp of the transit maps and the flow lines. A viewer may pick another in Settings > Appearance. |
+| `maps.reverse` | boolean | — | site only | Runs the map colour ramp the other way round. |
 | `units.transit_share_max` | number | — | site only | Fixed top of the transit-share map ramp, percent. Unset, it follows the data. |
 | `years.list` | list of values | — | site only | Model years in display order: a year, or { year, label }. |
 | `years.base` | integer | — | site only | The base year. |

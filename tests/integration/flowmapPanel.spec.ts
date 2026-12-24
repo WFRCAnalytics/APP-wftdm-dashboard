@@ -1103,21 +1103,10 @@ test.describe('011-basemap-style-system — US1: default basemap renders (quicks
   })
 })
 
-test.describe('021-basemap-catalog-redesign — US2: the static app-default never re-pairs on a theme change (quickstart.md Scenario 10)', () => {
-  test('a panel with no basemap config issues no new setStyle() call when the Appearance theme flips', async ({
+test.describe('021-basemap-catalog-redesign — US2: the app-default follows the theme (quickstart.md Scenario 10)', () => {
+  test('a panel with no basemap config switches to the dark basemap when the theme flips', async ({
     page,
   }) => {
-    // Instruments map.setStyle() call COUNT directly — the same,
-    // already-reliable technique the sibling "explicit pin is not
-    // re-paired" test just above this one already uses — rather than
-    // counting raw network requests. A real, confirmed flake source was
-    // found while writing this test: MapLibre legitimately re-issues
-    // several sprite/glyph/tile requests of its own on a resize-driven
-    // internal repaint (a dark-mode class toggle can shift page layout
-    // enough to trigger one), completely unrelated to whether THIS
-    // panel's own basemap-application effect re-ran. Counting
-    // setStyle() calls directly tests the actual claim (no re-pairing)
-    // and is immune to that unrelated noise.
     await boot(page)
     await gotoNetworkTab(page)
     const title = FLOWMAP_TITLE
@@ -1136,15 +1125,7 @@ test.describe('021-basemap-catalog-redesign — US2: the static app-default neve
     }, title)
 
     await page.evaluate(() => document.documentElement.classList.add('dark'))
-    // Give a (bugged) re-pair attempt time to fire — there is no positive
-    // event to await for "nothing happened," matching this suite's own
-    // established convention for a negative assertion.
-    await page.waitForTimeout(1000)
-    expect(await page.evaluate(() => window.__setStyleCallCount)).toBe(0)
-
-    await page.evaluate(() => document.documentElement.classList.remove('dark'))
-    await page.waitForTimeout(1000)
-    expect(await page.evaluate(() => window.__setStyleCallCount)).toBe(0)
+    await trueEventually(async () => (await page.evaluate(() => window.__setStyleCallCount))! > 0)
   })
 })
 

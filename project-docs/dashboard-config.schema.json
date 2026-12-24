@@ -140,6 +140,39 @@
         }
       }
     },
+    "maps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ramp": {
+          "enum": [
+            "viridis",
+            "magma",
+            "inferno",
+            "plasma",
+            "cividis",
+            "ylgnbu",
+            "ylorrd",
+            "ylorbr",
+            "ylgn",
+            "gnbu",
+            "bupu",
+            "pubugn",
+            "blues",
+            "greens",
+            "oranges",
+            "reds",
+            "purples",
+            "greys"
+          ],
+          "description": "Colour ramp of the transit maps and the flow lines. A viewer may pick another in Settings > Appearance."
+        },
+        "reverse": {
+          "type": "boolean",
+          "description": "Runs the map colour ramp the other way round."
+        }
+      }
+    },
     "years": {
       "type": "object",
       "additionalProperties": false,

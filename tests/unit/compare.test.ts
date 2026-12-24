@@ -34,7 +34,7 @@ describe('formatDelta', () => {
     expect(formatDelta(1.2, 'abs', { share: true })).toBe('+1.2 pts')
   })
   it('honours decimals and prints n/a for null', () => {
-    expect(formatDelta(1234, 'abs', { decimals: 0 })).toBe('+1234')
+    expect(formatDelta(1234, 'abs', { decimals: 0 })).toBe('+1,234')
     expect(formatDelta(null, 'pct')).toBe('n/a')
   })
 })

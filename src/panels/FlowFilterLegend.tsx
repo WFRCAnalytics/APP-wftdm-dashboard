@@ -1,3 +1,4 @@
+import { MapOpacity } from '@/components/MapOpacity'
 import { useMemo } from 'react'
 
 import { Slider } from '@/components/ui/slider'
@@ -126,6 +127,7 @@ export function FlowFilterLegend({ scale, magnitudes, colorAt, bounds, onChange 
         <span>{label(bounds.lo ?? scale.min)}</span>
         <span>{label(bounds.hi ?? scale.max)}</span>
       </div>
+      <MapOpacity layer="flows" />
     </div>
   )
 }

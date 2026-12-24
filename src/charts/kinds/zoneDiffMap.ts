@@ -18,6 +18,7 @@ import {
   trackMap,
   watchBasemap,
   zoneReference,
+  opacitySlot,
   zoneColors,
   zoneRows,
   type ZoneHost,
@@ -127,13 +128,15 @@ const kind: ChartKind = {
     const caption = `${focusLabel} minus ${ref.label}${ref.fellBack ? ' (Observed has no zone data)' : ''}`
     const cap = chip(caption, 'left')
     cap.style.maxWidth = 'calc(100% - 60px)'
+    const colourKey = legend(gradient([diverge(-1), diverge(0), diverge(1)]), [`−${f1(half)}${unit}`, '0', `+${f1(half)}${unit}`], 170)
+    const slot = opacitySlot(host, colourKey)
     host.chrome.replaceChildren(
       cap,
       controlGroup({ zoomIn: () => map.zoomBy(1.6), zoomOut: () => map.zoomBy(1 / 1.6), resetNorth: () => map.resetNorth(), reset: () => map.resetView() }),
-      legend(gradient([diverge(-1), diverge(0), diverge(1)]), [`−${f1(half)}${unit}`, '0', `+${f1(half)}${unit}`], 170),
+      colourKey,
     )
     if (host.chrome.parentElement !== host.wrap) host.wrap.appendChild(host.chrome)
-    return { ...out, dispose: shared.dispose }
+    return { ...out, opacitySlot: slot, dispose: shared.dispose }
   },
   destroy: destroyHost,
 }

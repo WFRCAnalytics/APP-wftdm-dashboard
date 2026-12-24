@@ -1,3 +1,4 @@
+import { MapOpacity } from '@/components/MapOpacity'
 import { PanelSkeleton } from '@/panels/PanelSkeleton'
 import { skeletonShape } from '@/panels/skeleton'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -61,6 +62,7 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
   const [status, setStatus] = useState<Status>('loading')
   const [message, setMessage] = useState<string>('')
   const [legend, setLegend] = useState<LegendSpec | undefined>()
+  const [opacitySlot, setOpacitySlot] = useState<HTMLElement>()
   const [tick, setTick] = useState(0)
   // chart motion (charts/lib/motion.ts): what was last drawn, and its marks, to move them from when the data changes
   const drawnRef = useRef<{ data: unknown; tick: number } | null>(null)
@@ -202,6 +204,7 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
         if (motion === 'enter') playEntrance(el)
         else if (motion === 'update') playUpdate(el, before ?? [], sceneRef.current)
         setLegend(result?.legend)
+        setOpacitySlot(result?.opacitySlot)
         if (result?.label) el.setAttribute('aria-label', result.label)
       } catch (err) {
         console.error(`ChartPanel: drawing "${config.kind}" failed`, err)
@@ -259,6 +262,7 @@ export function ChartPanel({ config: ownConfig }: PanelProps<ChartPanelConfig>) 
 
   return (
     <div className="flex flex-col" style={{ height: config.height ?? DEFAULT_HEIGHT }}>
+      {opacitySlot && createPortal(<MapOpacity layer="zones" />, opacitySlot)}
       {legendNode && (legendSlot ? createPortal(legendNode, legendSlot) : <div className="pb-2 text-meta text-[var(--mute)]">{legendNode}</div>)}
       {status === 'empty' && <PanelEmptyState icon={ChartNoAxesColumn} message={message || 'No data for this selection'} />}
       {status === 'error' && <PanelErrorState message={message || "Couldn't load this chart"} />}

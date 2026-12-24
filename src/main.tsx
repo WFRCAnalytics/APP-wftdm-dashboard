@@ -8,6 +8,7 @@ import ReactDOM from 'react-dom/client'
 import '@/styles/tokens.css'
 import { configureVocab } from '@/charts/vocab'
 import { configureMetrics } from '@/charts/lib/metrics'
+import { setSiteMapRamp } from '@/state/mapRampState'
 import { configureUnits } from '@/charts/units'
 import { configureExport } from '@/state/exportState'
 import { configureLayout } from '@/state/layoutState'
@@ -183,6 +184,7 @@ configureSettingsTabs(
 configureVocab(branding.vocab)
 configureMetrics(branding.metrics)
 configureUnits(branding.units)
+  setSiteMapRamp(branding.mapRamp, branding.mapRampReverse)
 setSiteSettings(site.settings)
 configureLayout(branding.layout)
 configureExport({ footer: branding.exportFooter, title: branding.title })

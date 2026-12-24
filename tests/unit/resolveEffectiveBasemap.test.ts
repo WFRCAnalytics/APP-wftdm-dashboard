@@ -53,7 +53,12 @@ describe('resolveEffectiveBasemap', () => {
   // 021-basemap-catalog-redesign: replaces the old "falls back to the
   // theme-paired app default" test — there is no theme parameter, and no
   // theme-dependent branch, to test anymore (research.md §6).
-  it('falls back to the single static APP_DEFAULT when nothing is set', () => {
+  it('follows the app theme only when nothing is configured or picked', () => {
+    expect(resolveEffectiveBasemap(undefined, undefined, undefined, undefined, true).selection).toBe('openfreemap-dark')
+    expect(resolveEffectiveBasemap(undefined, undefined, 'carto-positron', undefined, true).selection).toBe('carto-positron')
+  })
+
+  it('falls back to APP_DEFAULT in the light theme when nothing is set', () => {
     expect(resolveEffectiveBasemap(undefined, undefined)).toEqual({
       selection: APP_DEFAULT,
       source: 'app-default',

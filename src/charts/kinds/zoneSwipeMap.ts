@@ -3,8 +3,9 @@
 // camera. Each map is clipped with `clip-path`; the divider is a 3px ink line with a 30px round grip, a
 // `role="slider"`, arrow keys moving it 24px (clamped 24px from each edge). Wheel zooms both; dragging the divider does
 // not pan the map. Compare-only. Observed has no zone table: the baseline stands in and the chip says so.
-import { chip, controlGroup, gradient, legend, swipeHandle } from '@/charts/lib/mapChrome'
-import { CameraGroup, clampSwipe, sequentialT, shareLabel, shareTop, swipeKey } from '@/charts/lib/mapMath'
+import { shareClasses, shareColor, shareKey } from '@/charts/lib/mapRamps'
+import { chip, controlGroup, legend, swipeHandle } from '@/charts/lib/mapChrome'
+import { CameraGroup, SHARE_TOP, clampSwipe, swipeKey } from '@/charts/lib/mapMath'
 import {
   ZONE_TABLE,
   applyBasemaps,
@@ -17,6 +18,7 @@ import {
   trackMap,
   watchBasemap,
   zoneReference,
+  opacitySlot,
   zoneColors,
   zoneRows,
   type ZoneHost,
@@ -131,11 +133,12 @@ const kind: ChartKind = {
     const sw = (host.extra.swipe ??= build(host)) as Swipe
     const [mapRef, mapFocus] = host.maps
     const t = env.theme
-    const { low, noData } = zoneColors(env)
-    const top = shareTop([...focus.values(), ...base.values()].map((z) => z.share * 100))
+    const { noData, ramp, zero } = zoneColors(env)
+    const classes = shareClasses([...focus.values(), ...base.values()].map((z) => z.share * 100), SHARE_TOP.fixed)
+    const key = shareKey(classes, ramp, zero)
     const colors = (rows: typeof focus) => {
       const m = new Map<number, string>()
-      for (const [id, r] of rows) m.set(id, t.mix(low, t.tokens.c1, sequentialT(r.share * 100, [0, top])))
+      for (const [id, r] of rows) m.set(id, shareColor(r.share * 100, classes, ramp, zero))
       return m
     }
     for (const [m, rows] of [[mapRef, base], [mapFocus, focus]] as const) {
@@ -153,14 +156,16 @@ const kind: ChartKind = {
 
     const left = chip(ref.label + (ref.fellBack ? ' (Observed has no zone data)' : ''), 'left')
     const right = chip(focusLabel, 'right')
+    const colourKey = legend(key.bar, key.labels, 250, 'transit share')
+    const slot = opacitySlot(host, colourKey)
     host.chrome.replaceChildren(
       left,
       right,
       controlGroup({ zoomIn: () => mapFocus.zoomBy(1.6), zoomOut: () => mapFocus.zoomBy(1 / 1.6), resetNorth: () => mapFocus.resetNorth(), reset: () => mapFocus.resetView() }),
-      legend(gradient([low, t.tokens.c1]), ['0%', `${shareLabel(top, top)}+ transit share`], 150),
+      colourKey,
     )
     if (host.chrome.parentElement !== host.wrap) host.wrap.appendChild(host.chrome)
-    return out
+    return { ...out, opacitySlot: slot }
   },
   destroy: destroyHost,
 }
