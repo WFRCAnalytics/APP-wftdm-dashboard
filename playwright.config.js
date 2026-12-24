@@ -9,6 +9,8 @@ import { defineConfig, devices } from '@playwright/test'
 const REAL_SPECS = ['**/realDemo.spec.ts', '**/layout*.spec.ts', '**/aiChat.spec.ts', '**/exploreBuilder*.spec.ts']
 // 070-demo-build-flag: a normal build (no demo, no deployment folder), served by scripts/serve-first-run.ts on 5196.
 const FIRST_RUN_SPECS = ['**/firstRun.spec.ts']
+// The published demo as visitors get it (no WFTDM_DEMO), on 5195.
+const PUBLIC_SPECS = ['**/aiDemo.spec.ts']
 const REDESIGN_SPECS = [
   '**/chart*.spec.ts',
   '**/settingsRedesign.spec.ts',
@@ -45,6 +47,12 @@ export default defineConfig({
   // the pre-redesign pages for the real runs (5199, WFTDM_DEMO=legacy, tests/fixtures/legacy-demo).
   webServer: [
     {
+      command: 'npx vite --port 5195 --strictPort --host 127.0.0.1',
+      url: 'http://127.0.0.1:5195/APP-wftdm-dashboard/',
+      reuseExistingServer: !process.env.CI,
+      timeout: 240_000,
+    },
+    {
       command: 'npx vite --port 5199 --strictPort --host 127.0.0.1',
       env: { WFTDM_DEMO: 'legacy' },
       url: 'http://127.0.0.1:5199/APP-wftdm-dashboard/',
@@ -74,8 +82,13 @@ export default defineConfig({
   ],
   projects: [
     {
+      name: 'public',
+      testMatch: PUBLIC_SPECS,
+      use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:5195/APP-wftdm-dashboard/' },
+    },
+    {
       name: 'chromium',
-      testIgnore: [...REDESIGN_SPECS, ...REAL_SPECS, ...FIRST_RUN_SPECS],
+      testIgnore: [...REDESIGN_SPECS, ...REAL_SPECS, ...FIRST_RUN_SPECS, ...PUBLIC_SPECS],
       use: { ...devices['Desktop Chrome'] },
     },
     {

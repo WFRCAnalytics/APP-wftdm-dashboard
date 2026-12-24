@@ -647,6 +647,8 @@ before touching charts).
   runs, kept only as a test fixture (`tests/fixtures/mtc-demo`, served with `WFTDM_DEMO=mtc`; `legacy` and `synthetic` build on
   them). The synthetic Corridor Pro dataset (`public/demo-synthetic`, `scripts/build-demo-redesign-data.py`) serves the redesign
   Playwright project (`WFTDM_DEMO=synthetic`, `scripts/viteLegacyDemoPlugin.ts`); no build ships it.
+- **The assistant's offline Demo** (`services/ai/demoScript.ts`) queries the PUBLISHED demo tables; `aiDemo.spec.ts` runs it on
+  the Playwright `public` project (port 5195, no `WFTDM_DEMO`). Changing the demo data means recomputing its answers.
 - **Data adapters**: charts read logical tables (`trip_mode_share_by_purpose`, `trips_by_hour_purpose`, `zone_transit_share`,
   `population_age_sex`, ...); `charts/data/adapt.ts` derives them from the tables a deployment really publishes and maps raw
   category values onto the deployment's vocabulary. `dashboard-config.yaml` describes it: `vocab` (modes, purposes,

@@ -67,10 +67,3 @@ layout:
 basemap:
   protomaps:
     api_key: 2c497b58fdc8c210
-# The built-in offline "Demo" provider is left out: its scripted answers are about the earlier example runs.
-assistant:
-  providers:
-    - {id: openai, label: OpenAI, base_url: "https://api.openai.com/v1", protocol: openai, needs_key: true, models: [gpt-4.1, gpt-4.1-mini, gpt-4o, o4-mini]}
-    - {id: anthropic, label: Anthropic, base_url: "https://api.anthropic.com", protocol: anthropic, needs_key: true, models: [claude-sonnet-5-5, claude-opus-5-5, claude-haiku-5-5]}
-    - {id: deepseek, label: Deepseek, base_url: "https://api.deepseek.com", protocol: openai, needs_key: true, models: [deepseek-chat, deepseek-reasoner]}
-    - {id: ollama, label: Ollama, base_url: "http://localhost:11434/v1", protocol: openai, needs_key: false, models: [llama3.1, qwen3, mistral, gpt-oss]}
